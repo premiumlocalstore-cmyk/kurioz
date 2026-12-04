@@ -1,0 +1,132 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 4.1: Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidAgeRange(val) {
+      return val == null || (
+        val is string &&
+        val.size() <= 20 &&
+        (val == 'Di bawah 18' || val == '18–24' || val == '25–34' || val == '35–44' || val == '45+')
+      );
+    }
+
+    function isValidOptionalString(data, field, maxLen) {
+      return !(field in data) || data[field] == null || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isValidBoundedStringList(data, field, maxItems) {
+      return !(field in data) || (
+        data[field] is list &&
+        data[field].size() <= maxItems &&
+        (data[field].size() == 0 || data[field][0] is string)
+      );
+    }
+
+    function isValidReaderProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid',
+          'email',
+          'points',
+          'streakShields',
+          'currentStreak',
+          'longestStreak',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid',
+          'email',
+          'displayName',
+          'anonymousIds',
+          'ageRange',
+          'consentVersion',
+          'consentAt',
+          'points',
+          'streakShields',
+          'currentStreak',
+          'longestStreak',
+          'savedIds',
+          'ownedBadges',
+          'ownedAccessories',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.uid is string && data.uid == request.auth.uid && data.uid == userId && isValidId(data.uid) &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 160 && data.email == request.auth.token.email &&
+        isValidOptionalString(data, 'displayName', 120) &&
+        isValidBoundedStringList(data, 'anonymousIds', 20) &&
+        (!('ageRange' in data) || isValidAgeRange(data.ageRange)) &&
+        isValidOptionalString(data, 'consentVersion', 40) &&
+        isValidOptionalString(data, 'consentAt', 64) &&
+        data.points is number && data.points >= 0 && data.points <= 1000000 &&
+        data.streakShields is number && data.streakShields >= 0 && data.streakShields <= 100 &&
+        data.currentStreak is number && data.currentStreak >= 0 && data.currentStreak <= 10000 &&
+        data.longestStreak is number && data.longestStreak >= 0 && data.longestStreak <= 10000 &&
+        isValidBoundedStringList(data, 'savedIds', 200) &&
+        isValidBoundedStringList(data, 'ownedBadges', 20) &&
+        isValidBoundedStringList(data, 'ownedAccessories', 20);
+    }
+
+    // Strict PII-isolated user profile documents: owner-only get/create/update/delete, no collection listing
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isValidId(userId) &&
+        isOwner(userId) &&
+        isValidReaderProfile(incoming(), userId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId) &&
+        isOwner(userId) &&
+        isValidReaderProfile(incoming(), userId) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName',
+          'anonymousIds',
+          'ageRange',
+          'consentVersion',
+          'consentAt',
+          'points',
+          'streakShields',
+          'currentStreak',
+          'longestStreak',
+          'savedIds',
+          'ownedBadges',
+          'ownedAccessories',
+          'updatedAt'
+        ]);
+
+      allow delete: if isValidId(userId) && isOwner(userId);
+    }
+  }
+}

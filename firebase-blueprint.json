@@ -1,0 +1,92 @@
+{
+  "entities": {
+    "ReaderProfile": {
+      "title": "ReaderProfile",
+      "description": "Authenticated Kurioz reader synced state (points, streak, saved articles, voted polls, Kenalan age range, consent log, and in-app items). Strictly private to the owning user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth user UID matching the document ID."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160,
+          "description": "Verified Google account email."
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Display name from Google Auth."
+        },
+        "anonymousIds": {
+          "type": "array",
+          "description": "Linked device anonymous UUIDs (max 20)."
+        },
+        "ageRange": {
+          "type": "string",
+          "enum": ["Di bawah 18", "18–24", "25–34", "35–44", "45+"],
+          "description": "Optional self-reported age range from Kenalan card."
+        },
+        "consentVersion": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Version identifier of the Kenalan consent text."
+        },
+        "consentAt": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "ISO timestamp when consent was recorded."
+        },
+        "points": {
+          "type": "number",
+          "description": "Total non-monetary Kurioz in-app points balance."
+        },
+        "streakShields": {
+          "type": "number",
+          "description": "Count of owned streak shield items."
+        },
+        "currentStreak": {
+          "type": "number",
+          "description": "Current daily reading streak count."
+        },
+        "longestStreak": {
+          "type": "number",
+          "description": "Longest daily reading streak count."
+        },
+        "savedIds": {
+          "type": "array",
+          "description": "Bookmarked article IDs (max 200)."
+        },
+        "ownedBadges": {
+          "type": "array",
+          "description": "Unlocked profile badge IDs (max 20)."
+        },
+        "ownedAccessories": {
+          "type": "array",
+          "description": "Unlocked mascot accessory IDs (max 20)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of initial profile creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest sync."
+        }
+      },
+      "required": ["uid", "email", "points", "streakShields", "currentStreak", "longestStreak", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/ReaderProfile" },
+      "description": "Private synced profile for an authenticated Kurioz reader, accessible strictly by the owning user."
+    }
+  }
+}

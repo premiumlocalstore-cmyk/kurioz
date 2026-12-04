@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#231535" />
+  <!-- Two Amber light rays above k -->
+  <path fill="#FFBC2B" d="M262 110h22l-8 56h-14v-56Z" />
+  <path fill="#FFBC2B" d="M306 122l22 14-30 44-12-8 20-50Z" />
+  <!-- Crisp lowercase geometric k -->
+  <path fill="#FFFFFF" d="M168 112h48v144l76-78h60l-82 82 90 140h-58l-66-106-20 20v86h-48V112Z" />
+</svg>

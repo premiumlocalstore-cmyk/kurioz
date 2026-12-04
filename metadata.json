@@ -1,0 +1,6 @@
+{
+  "name": "The Clearline",
+  "description": "Real-time plain-language news portal with AI-generated summaries, personalized categories, live breaking alerts, comments, voting, bookmarks, and reading streaks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

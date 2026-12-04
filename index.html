@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      (function () {
+        try {
+          var isExtensionNoise = function (msg, stack, filename) {
+            var s = String(stack || '');
+            var f = String(filename || '');
+            var m = String(msg || '');
+            var fromExtension =
+              f.indexOf('chrome-extension://') === 0 ||
+              f.indexOf('moz-extension://') === 0 ||
+              f.indexOf('safari-extension://') === 0 ||
+              s.indexOf('chrome-extension://') !== -1 ||
+              s.indexOf('moz-extension://') !== -1 ||
+              s.indexOf('safari-extension://') !== -1;
+            return fromExtension || m.indexOf('Failed to connect to MetaMask') !== -1;
+          };
+
+          window.addEventListener(
+            'unhandledrejection',
+            function (event) {
+              var reason = event && event.reason;
+              var msg = reason && (reason.message || reason);
+              var stack = reason && reason.stack;
+              if (isExtensionNoise(msg, stack, '')) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+              }
+            },
+            true
+          );
+
+          window.addEventListener(
+            'error',
+            function (event) {
+              var err = event && event.error;
+              if (isExtensionNoise(event && event.message, err && err.stack, event && event.filename)) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+              }
+            },
+            true
+          );
+
+          if (typeof console !== 'undefined' && typeof console.error === 'function') {
+            var origConsoleError = console.error.bind(console);
+            console.error = function () {
+              for (var i = 0; i < arguments.length; i++) {
+                var arg = arguments[i];
+                var msg = arg && typeof arg === 'object' ? arg.message || String(arg) : String(arg || '');
+                var stack = arg && typeof arg === 'object' ? arg.stack : '';
+                if (isExtensionNoise(msg, stack, '')) {
+                  return;
+                }
+              }
+              return origConsoleError.apply(console, arguments);
+            };
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Kurioz: Opini ringan sehari-hari</title>
+    <meta
+      name="description"
+      content="Kurioz adalah tempat berbagi pendapat soal hal sehari-hari dan melihat pilihan orang lain, tanpa perlu daftar."
+    />
+    <meta property="og:site_name" content="Kurioz" />
+    <meta property="og:title" content="Kurioz: Opini ringan sehari-hari" />
+    <meta
+      property="og:description"
+      content="Kurioz adalah tempat berbagi pendapat soal hal sehari-hari dan melihat pilihan orang lain, tanpa perlu daftar."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/pwa-512x512.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Kurioz: Opini ringan sehari-hari" />
+    <meta
+      name="twitter:description"
+      content="Kurioz adalah tempat berbagi pendapat soal hal sehari-hari dan melihat pilihan orang lain, tanpa perlu daftar."
+    />
+    <meta name="twitter:image" content="/pwa-512x512.png" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAF8FF" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#120D1B" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Kurioz" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="preload" as="image" href="/assets/mascot/valo-melambai.webp" fetchpriority="high" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('paham_theme');
+          var prefersDark =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark =
+            saved === 'dark' || (saved !== 'light' && Boolean(prefersDark));
+          document.documentElement.classList.toggle('dark', isDark);
+          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+          var metas = document.querySelectorAll('meta[name="theme-color"]');
+          for (var i = 0; i < metas.length; i++) {
+            metas[i].setAttribute('content', isDark ? '#120D1B' : '#FAF8FF');
+          }
+        } catch (e) {
+          document.documentElement.classList.remove('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-[#FAF8FF] dark:bg-[#120D1B] text-[#16131F] dark:text-[#F8F6FB] antialiased selection:bg-[#C8B6FF] selection:text-[#16131F]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

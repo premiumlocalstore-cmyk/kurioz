@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 116" fill="none">
+  <!-- Two Amber light rays above k -->
+  <path fill="#FFBC2B" d="M40.5 8.5L51.5 9.2L47.8 33.8L39.8 33.2L40.5 8.5Z" />
+  <path fill="#FFBC2B" d="M62.5 14.5L72.8 20.6L57.5 39.2L51.2 35.1L62.5 14.5Z" />
+  <!-- Geometric lowercase wordmark: kurioz -->
+  <text x="6" y="96" fill="#FFFFFF" font-family="'Open Sans', Arial, sans-serif" font-weight="700" font-size="102" letter-spacing="-3.5">kurioz</text>
+</svg>

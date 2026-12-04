@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurioz: layar pembuka bersama Valo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16131F;--ink2:#6B6679;--v1:#9579FF;--v2:#6B4BF5;--v3:#4F2FD6;--c1:#FF8F78;--c2:#F05A3C;--c3:#C9401F;--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.5,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#EFEDF4;color:var(--ink);padding:32px 16px 64px;-webkit-font-smoothing:antialiased}
+.intro{max-width:760px;margin:0 auto 26px}
+.intro h1{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.intro p{color:var(--ink2);margin-top:6px;line-height:1.55}
+.row{display:flex;flex-wrap:wrap;gap:40px;justify-content:center}
+.col{width:320px}
+.col h2{font-size:16px;font-weight:800;margin-bottom:10px}
+.phone{width:320px;height:660px;border-radius:38px;border:8px solid #111;overflow:hidden;position:relative;box-shadow:0 22px 48px rgba(22,19,31,.22)}
+.replay{display:block;margin:12px auto 0;font:inherit;font-size:12px;color:var(--ink2);background:#fff;border:0;border-radius:999px;padding:7px 16px;cursor:pointer}
+button{font:inherit;-webkit-tap-highlight-color:transparent}
+
+/* ---------- Valo (SVG owl) ---------- */
+.valo .wing-r{transform-origin:118px 112px}
+.valo .lid{transform-origin:center;transform:scaleY(0);transform-box:fill-box;animation:blink 4.2s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(0)}96%,98%{transform:scaleY(1)}}
+.float{animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.wave .wing-r{animation:wave .9s var(--ease) 2 .5s}
+@keyframes wave{0%,100%{transform:rotate(0)}30%{transform:rotate(-38deg)}60%{transform:rotate(-18deg)}80%{transform:rotate(-34deg)}}
+
+/* ---------- Splash ---------- */
+.splash{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 35%,#B7A6FF 0%,#7B5CFF 55%,#5A3BE0 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+.splash .stage{position:relative;width:170px;height:170px}
+.splash .ring{position:absolute;inset:8px;border-radius:50%;background:rgba(255,255,255,.14)}
+.splash .ring.r2{inset:-14px;background:rgba(255,255,255,.07)}
+.splash svg{position:absolute;inset:0;margin:auto}
+.splash .pop{animation:pop .7s var(--spring) both}
+@keyframes pop{0%{transform:scale(.4) translateY(30px);opacity:0}100%{transform:scale(1);opacity:1}}
+.splash .word{font-size:34px;font-weight:800;letter-spacing:-.04em;margin-top:22px;animation:rise .5s var(--ease) .35s both}
+.splash .tag{font-size:14px;opacity:.85;margin-top:4px;animation:rise .5s var(--ease) .5s both}
+@keyframes rise{0%{transform:translateY(10px);opacity:0}100%{transform:none;opacity:1}}
+.splash .dots{position:absolute;bottom:56px;display:flex;gap:6px}
+.splash .dots i{width:6px;height:6px;border-radius:50%;background:#fff;opacity:.5;animation:dot 1s infinite}
+.splash .dots i:nth-child(2){animation-delay:.15s}.splash .dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
+
+/* ---------- Intro ---------- */
+.introS{position:absolute;inset:0;background:linear-gradient(180deg,#F1EDFF 0%,#FAF8FF 46%,#FFFFFF 100%);display:flex;flex-direction:column;padding:16px 20px 22px}
+.skip{align-self:flex-end;font-size:13px;color:var(--ink2);background:none;border:0;padding:6px 4px;cursor:pointer}
+.hello{display:flex;align-items:flex-end;gap:6px;margin-top:4px}
+.hello svg{flex:none}
+.bubble{position:relative;background:#fff;border-radius:18px 18px 18px 6px;padding:11px 13px;font-size:14px;line-height:1.42;box-shadow:0 6px 18px rgba(79,47,214,.12);margin-bottom:26px;animation:bub .45s var(--spring) .3s both;transform-origin:left bottom}
+.bubble b{color:var(--v3)}
+@keyframes bub{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.demo{margin-top:14px;background:#fff;border-radius:22px;padding:12px;box-shadow:0 10px 26px rgba(22,19,31,.08);position:relative;animation:rise .45s var(--ease) .55s both}
+.demo .ph{height:92px;border-radius:14px;background:radial-gradient(70px 40px at 35% 60%,#F4E3C1,transparent 70%),radial-gradient(90px 50px at 65% 55%,#E8C9A0,transparent 70%),linear-gradient(160deg,#5B4636,#2C211A);position:relative;overflow:hidden}
+.demo .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.6))}
+.demo .ph span{position:absolute;left:12px;bottom:9px;z-index:1;color:#fff;font-weight:800;font-size:15px}
+.demo .opts{display:flex;gap:8px;margin-top:10px}
+.demo .o{flex:1;height:44px;border-radius:14px;color:#fff;font-weight:800;font-size:13.5px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;transition:transform .1s,filter .3s,opacity .3s}
+.demo .o.a{background:linear-gradient(160deg,var(--v1),var(--v2));box-shadow:0 4px 0 var(--v3)}
+.demo .o.b{background:linear-gradient(160deg,var(--c1),var(--c2));box-shadow:0 4px 0 var(--c3)}
+.demo .o.press{transform:translateY(3px);box-shadow:0 1px 0 var(--v3)}
+.demo .o .bar{position:absolute;left:0;bottom:0;height:4px;background:rgba(255,255,255,.9);width:0;transition:width .6s var(--ease)}
+.demo.res .o.b{filter:saturate(.3);opacity:.6}
+.demo.res .o.a{outline:2.5px solid #fff;outline-offset:-2.5px}
+.demo.res .o.a .bar{width:64%}.demo.res .o.b .bar{width:36%}
+.demo .cap{font-size:12px;color:var(--ink2);margin-top:9px;height:16px;text-align:center;transition:opacity .2s}
+.finger{position:absolute;width:30px;height:30px;border-radius:50%;background:rgba(22,19,31,.18);border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.2);left:22%;top:150px;opacity:0;pointer-events:none}
+.finger.go{animation:tap 1s var(--ease) forwards}
+@keyframes tap{0%{opacity:0;transform:translate(30px,30px)}40%{opacity:1;transform:translate(0,0)}60%{transform:scale(.8)}100%{opacity:0;transform:scale(1)}}
+.steps{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:11px}
+.steps li{display:flex;align-items:center;gap:11px;font-size:14px;font-weight:600;opacity:.35;transform:translateX(-4px);transition:opacity .3s,transform .3s var(--ease)}
+.steps li.on{opacity:1;transform:none}
+.steps .ic{width:32px;height:32px;border-radius:11px;background:#EEEAFE;display:flex;align-items:center;justify-content:center;flex:none}
+.steps svg{width:17px;height:17px;stroke:var(--v3);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cta{margin-top:auto;height:56px;border:0;border-radius:18px;color:#fff;font-weight:800;font-size:16px;background:linear-gradient(160deg,var(--v1),var(--v2));box-shadow:0 5px 0 var(--v3),0 14px 24px -10px rgba(79,47,214,.6);cursor:pointer;transition:transform .1s,box-shadow .1s}
+.cta:active{transform:translateY(4px);box-shadow:0 1px 0 var(--v3)}
+.note{text-align:center;font-size:12px;color:var(--ink2);margin-top:10px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="intro">
+  <h1>Layar pembuka Kurioz bersama Valo</h1>
+  <p>Kiri: splash saat app memuat (maks. sekitar 1 detik). Kanan: layar perkenalan untuk pengunjung pertama, dengan demo kecil yang memperlihatkan cara main. Tekan Putar ulang untuk melihat animasinya lagi.</p>
+</div>
+
+<template id="owl">
+<svg class="valo" viewBox="0 0 200 200" width="SIZE" height="SIZE" aria-hidden="true">
+  <defs>
+    <radialGradient id="gb" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#B9A8FF"/><stop offset=".55" stop-color="#8466FF"/><stop offset="1" stop-color="#5B3BE6"/></radialGradient>
+    <radialGradient id="gbelly" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4DCFF"/></radialGradient>
+  </defs>
+  <ellipse cx="100" cy="186" rx="46" ry="7" fill="#16131F" opacity=".12"/>
+  <path d="M58 58 L50 26 L78 46 Z" fill="#6E4FF2"/>
+  <path d="M142 58 L150 26 L122 46 Z" fill="#6E4FF2"/>
+  <ellipse cx="100" cy="112" rx="64" ry="70" fill="url(#gb)"/>
+  <path class="wing-l" d="M40 108 C26 128 32 156 52 164 C54 140 52 122 40 108 Z" fill="#5E40E8"/>
+  <path class="wing-r" d="M160 108 C174 128 168 156 148 164 C146 140 148 122 160 108 Z" fill="#5E40E8"/>
+  <ellipse cx="100" cy="136" rx="38" ry="38" fill="url(#gbelly)"/>
+  <path d="M86 128 q6 5 12 0 M102 140 q6 5 12 0 M86 152 q6 5 12 0" stroke="#C9BDFF" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <circle cx="76" cy="88" r="25" fill="#fff"/><circle cx="124" cy="88" r="25" fill="#fff"/>
+  <circle cx="80" cy="91" r="12" fill="#16131F"/><circle cx="120" cy="91" r="12" fill="#16131F"/>
+  <circle cx="84" cy="86" r="4.2" fill="#fff"/><circle cx="124" cy="86" r="4.2" fill="#fff"/>
+  <circle cx="76" cy="96" r="1.8" fill="#fff" opacity=".7"/><circle cx="116" cy="96" r="1.8" fill="#fff" opacity=".7"/>
+  <rect class="lid" x="51" y="63" width="50" height="50" rx="25" fill="#7B5CFF"/>
+  <rect class="lid" x="99" y="63" width="50" height="50" rx="25" fill="#7B5CFF"/>
+  <ellipse cx="62" cy="108" rx="7" ry="4" fill="#FF9DB5" opacity=".7"/><ellipse cx="138" cy="108" rx="7" ry="4" fill="#FF9DB5" opacity=".7"/>
+  <path d="M93 104 L107 104 L100 116 Z" fill="#FFB547"/>
+  <path d="M84 178 q4 -8 8 0 M108 178 q4 -8 8 0" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/>
+</svg>
+</template>
+
+<div class="row">
+  <div class="col">
+    <h2>1. Splash (saat memuat)</h2>
+    <div class="phone"><div class="splash" id="splash">
+      <div class="stage"><div class="ring r2"></div><div class="ring"></div><div class="pop" id="spOwl"></div></div>
+      <div class="word">kurioz</div>
+      <div class="tag">Debat ringan sehari-hari</div>
+      <div class="dots"><i></i><i></i><i></i></div>
+    </div></div>
+    <button class="replay" onclick="replay('splash')">Putar ulang</button>
+  </div>
+
+  <div class="col">
+    <h2>2. Perkenalan (sekali, pengunjung pertama)</h2>
+    <div class="phone"><div class="introS" id="introS">
+      <button class="skip">Lewati</button>
+      <div class="hello"><div class="float wave" id="inOwl"></div>
+        <div class="bubble">Hai, aku <b>Valo</b>! Di Kurioz kita debat santai soal hal sehari-hari.</div>
+      </div>
+      <div class="demo" id="demo">
+        <div class="ph"><span>Bubur: diaduk atau nggak?</span></div>
+        <div class="opts"><div class="o a" id="oa">Tim Diaduk<span class="bar"></span></div><div class="o b">Tim Nggak<span class="bar"></span></div></div>
+        <div class="cap" id="cap">Contoh debat</div>
+        <div class="finger" id="finger"></div>
+      </div>
+      <ul class="steps">
+        <li id="s1"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 11V5a2 2 0 0 1 4 0v6M13 10a2 2 0 0 1 4 0v3M17 12a2 2 0 0 1 3 1.7V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L5 14a2 2 0 0 1 3-2.5l1 1.2"/></svg></span>Pilih kubumu</li>
+        <li id="s2"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Lihat pilihan orang lain</li>
+        <li id="s3"><span class="ic"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>Geser foto untuk baca alasan tiap tim</li>
+      </ul>
+      <button class="cta">Mulai debat pertama</button>
+      <div class="note">Tanpa daftar. Pilihanmu dihitung anonim.</div>
+    </div></div>
+    <button class="replay" onclick="replay('intro')">Putar ulang</button>
+  </div>
+</div>
+
+<script>
+const tpl=document.getElementById('owl').innerHTML;
+document.getElementById('spOwl').innerHTML=tpl.replace(/SIZE/g,150);
+document.getElementById('inOwl').innerHTML=tpl.replace(/SIZE/g,96);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function runDemo(){
+  const demo=document.getElementById('demo'),oa=document.getElementById('oa'),f=document.getElementById('finger'),cap=document.getElementById('cap');
+  ['s1','s2','s3'].forEach(s=>document.getElementById(s).classList.remove('on'));
+  demo.classList.remove('res');f.classList.remove('go');cap.textContent='Contoh debat';
+  if(reduced){demo.classList.add('res');['s1','s2','s3'].forEach(s=>document.getElementById(s).classList.add('on'));cap.textContent='Pilihanmu ditandai, porsi tiap tim terlihat';return}
+  setTimeout(()=>{document.getElementById('s1').classList.add('on');void f.offsetWidth;f.classList.add('go')},1100);
+  setTimeout(()=>{oa.classList.add('press')},1500);
+  setTimeout(()=>{oa.classList.remove('press');demo.classList.add('res');document.getElementById('s2').classList.add('on');cap.textContent='Pilihanmu ditandai, porsi tiap tim terlihat'},1650);
+  setTimeout(()=>{document.getElementById('s3').classList.add('on')},2700);
+}
+function replay(which){
+  if(which==='splash'){const s=document.getElementById('splash');const c=s.cloneNode(true);s.replaceWith(c);document.getElementById('spOwl').innerHTML=tpl.replace(/SIZE/g,150);}
+  else{const s=document.getElementById('introS');const c=s.cloneNode(true);s.replaceWith(c);document.getElementById('inOwl').innerHTML=tpl.replace(/SIZE/g,96);runDemo();}
+}
+runDemo();
+</script>
+</body>
+</html>

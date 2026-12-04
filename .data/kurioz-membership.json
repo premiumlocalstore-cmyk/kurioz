@@ -1,0 +1,271 @@
+{
+  "topicSuggestions": [],
+  "weeklyPollConfig": {
+    "weekKey": "2026-W49",
+    "candidates": [
+      {
+        "id": "cand-1",
+        "title": "Makan di Luar: Pilih Tempat Viral atau Langganan Lama?",
+        "category": "Makanan & Kebiasaan",
+        "description": "Mencoba tempat baru yang lagi ramai atau balik ke warung yang sudah pasti cocok."
+      },
+      {
+        "id": "cand-2",
+        "title": "Libur Panjang: Pergi Keluar Kota atau Istirahat di Rumah?",
+        "category": "Mobilitas & Gaya Hidup",
+        "description": "Menghabiskan long weekend dengan jalan-jalan meski macet, atau rebahan tenang di rumah."
+      },
+      {
+        "id": "cand-3",
+        "title": "Notifikasi Grup Kerja Setelah Jam Kantor: Baca atau Mute?",
+        "category": "Kota & Kerja",
+        "description": "Langsung cek pesan grup kerja malam hari supaya tidak ketinggalan, atau tunggu besok pagi."
+      }
+    ],
+    "votesByActor": {},
+    "updatedAt": "2026-12-03T13:41:38.591Z"
+  },
+  "pointTransactions": [
+    {
+      "id": "tx-1795940872561-0bc608",
+      "meta": {
+        "cardId": "test_c1"
+      },
+      "action": "card_complete",
+      "amount": 5,
+      "userId": null,
+      "actorKey": "anon:anon_test_verify_1795940872376",
+      "timestamp": "2026-11-29T08:27:52.561Z",
+      "dateKeyWib": "2026-11-29",
+      "anonymousId": "anon_test_verify_1795940872376",
+      "balanceAfter": 5,
+      "lifetimeAfter": 5
+    },
+    {
+      "id": "tx-1795940872561-0c0513",
+      "meta": {
+        "streak": 1
+      },
+      "action": "streak_up",
+      "amount": 10,
+      "userId": null,
+      "actorKey": "anon:anon_test_verify_1795940872376",
+      "timestamp": "2026-11-29T08:27:52.561Z",
+      "dateKeyWib": "2026-11-29",
+      "anonymousId": "anon_test_verify_1795940872376",
+      "balanceAfter": 15,
+      "lifetimeAfter": 15
+    },
+    {
+      "id": "tx-1795940872595-d64de7",
+      "meta": {
+        "cardId": "test_c2"
+      },
+      "action": "card_complete",
+      "amount": 5,
+      "userId": null,
+      "actorKey": "anon:anon_test_verify_1795940872376",
+      "timestamp": "2026-11-29T08:27:52.595Z",
+      "dateKeyWib": "2026-11-29",
+      "anonymousId": "anon_test_verify_1795940872376",
+      "balanceAfter": 20,
+      "lifetimeAfter": 20
+    },
+    {
+      "id": "tx-1795940872602-4f4953",
+      "meta": {
+        "cardId": "test_c3"
+      },
+      "action": "card_complete",
+      "amount": 5,
+      "userId": null,
+      "actorKey": "anon:anon_test_verify_1795940872376",
+      "timestamp": "2026-11-29T08:27:52.602Z",
+      "dateKeyWib": "2026-11-29",
+      "anonymousId": "anon_test_verify_1795940872376",
+      "balanceAfter": 25,
+      "lifetimeAfter": 25
+    },
+    {
+      "id": "tx-1795940872611-e12ac4",
+      "meta": {
+        "cardId": "test_c4"
+      },
+      "action": "card_complete",
+      "amount": 5,
+      "userId": null,
+      "actorKey": "anon:anon_test_verify_1795940872376",
+      "timestamp": "2026-11-29T08:27:52.611Z",
+      "dateKeyWib": "2026-11-29",
+      "anonymousId": "anon_test_verify_1795940872376",
+      "balanceAfter": 30,
+      "lifetimeAfter": 30
+    },
+    {
+      "id": "tx-1795940872616-c41839",
+      "meta": {
+        "cardId": "test_c5"
+      },
+      "action": "card_complete",
+      "amount": 5,
+      "userId": null,
+      "actorKey": "anon:anon_test_verify_1795940872376",
+      "timestamp": "2026-11-29T08:27:52.616Z",
+      "dateKeyWib": "2026-11-29",
+      "anonymousId": "anon_test_verify_1795940872376",
+      "balanceAfter": 35,
+      "lifetimeAfter": 35
+    },
+    {
+      "id": "tx-1795940872641-069fd6",
+      "action": "kenalan",
+      "amount": 20,
+      "userId": null,
+      "actorKey": "anon:anon_test_verify_1795940872376",
+      "timestamp": "2026-11-29T08:27:52.641Z",
+      "dateKeyWib": "2026-11-29",
+      "anonymousId": "anon_test_verify_1795940872376",
+      "balanceAfter": 55,
+      "lifetimeAfter": 55
+    },
+    {
+      "id": "tx-1795940872654-dc1819",
+      "action": "kenalan",
+      "amount": 20,
+      "userId": null,
+      "actorKey": "anon:anon_test_verify_1795940872376",
+      "timestamp": "2026-11-29T08:27:52.654Z",
+      "dateKeyWib": "2026-11-29",
+      "anonymousId": "anon_test_verify_1795940872376",
+      "balanceAfter": 75,
+      "lifetimeAfter": 75
+    },
+    {
+      "id": "tx-1795940872664-87efc1",
+      "action": "kenalan",
+      "amount": 20,
+      "userId": null,
+      "actorKey": "anon:anon_test_verify_1795940872376",
+      "timestamp": "2026-11-29T08:27:52.664Z",
+      "dateKeyWib": "2026-11-29",
+      "anonymousId": "anon_test_verify_1795940872376",
+      "balanceAfter": 95,
+      "lifetimeAfter": 95
+    },
+    {
+      "id": "tx-1795940872675-7571af",
+      "meta": {
+        "itemId": "acc-glasses-amber",
+        "itemType": "accessory"
+      },
+      "action": "shop_accessory",
+      "amount": -60,
+      "userId": null,
+      "actorKey": "anon:anon_test_verify_1795940872376",
+      "timestamp": "2026-11-29T08:27:52.675Z",
+      "dateKeyWib": "2026-11-29",
+      "anonymousId": "anon_test_verify_1795940872376",
+      "balanceAfter": 35,
+      "lifetimeAfter": 95
+    },
+    {
+      "id": "tx-1795941129945-274ca0",
+      "action": "kenalan",
+      "amount": 20,
+      "userId": null,
+      "actorKey": "anon:f3727dca-9a82-4fa3-ad3d-38abe7f56fb1",
+      "timestamp": "2026-11-29T08:32:09.945Z",
+      "dateKeyWib": "2026-11-29",
+      "anonymousId": "f3727dca-9a82-4fa3-ad3d-38abe7f56fb1",
+      "balanceAfter": 20,
+      "lifetimeAfter": 20
+    },
+    {
+      "id": "tx-1795941154045-405863",
+      "meta": {
+        "cardId": "poll-k06"
+      },
+      "action": "card_complete",
+      "amount": 5,
+      "userId": null,
+      "actorKey": "anon:f3727dca-9a82-4fa3-ad3d-38abe7f56fb1",
+      "timestamp": "2026-11-29T08:32:34.045Z",
+      "dateKeyWib": "2026-11-29",
+      "anonymousId": "f3727dca-9a82-4fa3-ad3d-38abe7f56fb1",
+      "balanceAfter": 25,
+      "lifetimeAfter": 25
+    },
+    {
+      "id": "tx-1795941154045-8f51d4",
+      "meta": {
+        "streak": 1
+      },
+      "action": "streak_up",
+      "amount": 10,
+      "userId": null,
+      "actorKey": "anon:f3727dca-9a82-4fa3-ad3d-38abe7f56fb1",
+      "timestamp": "2026-11-29T08:32:34.045Z",
+      "dateKeyWib": "2026-11-29",
+      "anonymousId": "f3727dca-9a82-4fa3-ad3d-38abe7f56fb1",
+      "balanceAfter": 35,
+      "lifetimeAfter": 35
+    },
+    {
+      "id": "tx-1795946709593-0b969d",
+      "meta": {
+        "cardId": "poll-k01"
+      },
+      "action": "card_complete",
+      "amount": 5,
+      "userId": null,
+      "actorKey": "anon:f3727dca-9a82-4fa3-ad3d-38abe7f56fb1",
+      "timestamp": "2026-11-29T10:05:09.593Z",
+      "dateKeyWib": "2026-11-29",
+      "anonymousId": "f3727dca-9a82-4fa3-ad3d-38abe7f56fb1",
+      "balanceAfter": 5,
+      "lifetimeAfter": 5
+    },
+    {
+      "id": "tx-1795946709594-5de0ea",
+      "meta": {
+        "streak": 1
+      },
+      "action": "streak_up",
+      "amount": 10,
+      "userId": null,
+      "actorKey": "anon:f3727dca-9a82-4fa3-ad3d-38abe7f56fb1",
+      "timestamp": "2026-11-29T10:05:09.594Z",
+      "dateKeyWib": "2026-11-29",
+      "anonymousId": "f3727dca-9a82-4fa3-ad3d-38abe7f56fb1",
+      "balanceAfter": 15,
+      "lifetimeAfter": 15
+    }
+  ],
+  "commentLikeRewards": [],
+  "abuseBlocks": [
+    {
+      "id": "ab-1795940872690-373350",
+      "type": "same_ip_share_open",
+      "detail": "Link share dibuka dari IP yang sama dengan pengirim (poll: test_c1)",
+      "actorKey": "anon:anon_test_verify_1795940872376",
+      "timestamp": "2026-11-29T08:27:52.690Z",
+      "relatedActorKey": "anon:anon_visitor_1795940872687"
+    },
+    {
+      "id": "ab-1795957960491-2c7161",
+      "type": "same_ip_share_open",
+      "actorKey": "anon:99b685d6-ceb4-42f0-a9a2-6c5d0be71005",
+      "relatedActorKey": "vid:Xxz_bQiuM1z-qfR3_Tx4ZQ",
+      "detail": "Link share dibuka dari IP yang sama dengan pengirim (poll: poll-k01)",
+      "timestamp": "2026-11-29T13:12:40.491Z"
+    },
+    {
+      "id": "ab-1795957960516-01aa81",
+      "type": "same_ip_share_open",
+      "actorKey": "anon:99b685d6-ceb4-42f0-a9a2-6c5d0be71005",
+      "relatedActorKey": "vid:Xxz_bQiuM1z-qfR3_Tx4ZQ",
+      "detail": "Link share dibuka dari IP yang sama dengan pengirim (poll: poll-k01)",
+      "timestamp": "2026-11-29T13:12:40.516Z"
+    }
+  ]
+}

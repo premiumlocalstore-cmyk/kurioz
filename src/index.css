@@ -1,0 +1,910 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   KURIOZ DESIGN SYSTEM v2.0 — Canvas (#FAF8FF), Ink (#16131F), Secondary (#6B6679)
+   Typography: Plus Jakarta Sans (400–800)
+   Motion Tokens: instant 100ms, fast 160ms, base 240ms, slow 320ms, reveal 650ms
+   ========================================================================== */
+
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Core Brand Tokens */
+  --color-paham-bg: #FAF8FF;
+  --color-paham-surface: #FFFFFF;
+  --color-paham-soft: #F2EFFA;
+  --color-paham-navy: #16131F;
+  --color-paham-muted: #6B6679;
+  --color-paham-caption: #6B6679;
+
+  /* Luminous Pastel Accents */
+  --color-paham-periwinkle: #C4CEFF;
+  --color-paham-orchid: #F9C6EE;
+  --color-paham-solar: #FFBC2B;
+  --color-paham-mint: #BCEFE4;
+  --color-paham-peach: #FCD5B8;
+  --color-paham-lavender: #C8B6FF;
+
+  /* Velvet Plum Dark Surfaces */
+  --color-paham-dark-bg: #120D1B;
+  --color-paham-dark-card: #1C1529;
+  --color-paham-dark-soft: #241A36;
+
+  /* Radii */
+  --radius-card: 26px;
+  --radius-media: 26px;
+  --radius-chip: 12px;
+  --radius-pill: 999px;
+}
+
+:root {
+  /* Semantic Color Tokens (Bagian A1: #FAF8FF canvas, #16131F primary, #6B6679 secondary) */
+  --bg-canvas: #FAF8FF;
+  --bg-canvas-gradient: linear-gradient(180deg, #FAF8FF 0%, #FAF8FF 100%);
+  --surface-card: #FFFFFF;
+  --surface-soft: #F2EFFA;
+  --surface-glass: rgba(250, 248, 255, 0.94);
+  --surface-row: rgba(255, 255, 255, 0.96);
+  --border-subtle: rgba(22, 19, 31, 0.08);
+  --border-strong: rgba(22, 19, 31, 0.16);
+
+  /* WCAG AA >= 4.5:1 verified against #FFFFFF & #FAF8FF */
+  --text-primary: #16131F;
+  --text-secondary: #6B6679;
+  --text-tertiary: #6B6679;
+
+  --cta-bg: #231535;
+  --cta-gradient: linear-gradient(180deg, #2E1C47 0%, #231535 100%);
+  --cta-text: #FFFFFF;
+  --cta-glow: 0 10px 26px rgba(35, 21, 53, 0.22);
+  --cta-glow-hover: 0 14px 30px rgba(35, 21, 53, 0.3);
+
+  /* Accent Pastels */
+  --accent-mint: #BCEFE4;
+  --accent-mint-soft: #E5FAF5;
+  --accent-sky: #C4CEFF;
+  --accent-sky-soft: #EEF1FF;
+  --accent-lavender: #C8B6FF;
+  --accent-lavender-soft: #F3EEFF;
+  --accent-peach: #FCD5B8;
+  --accent-peach-soft: #FFF1E6;
+  --accent-yellow-soft: #FFF4D6;
+
+  /* Typography Scale */
+  --type-display: 2.25rem;
+  --type-h1: 1.75rem;
+  --type-h2: 1.375rem;
+  --type-h3: 1.125rem;
+  --type-body: 1rem;
+  --type-label: 0.875rem;
+  --type-caption: 0.8125rem;
+
+  /* Soft Diffused Shadows */
+  --shadow-card: 0 8px 24px rgba(35, 21, 53, 0.06);
+  --shadow-card-hover: 0 14px 30px rgba(35, 21, 53, 0.11);
+  --shadow-nav: 0 14px 34px rgba(35, 21, 53, 0.12);
+  --shadow-float: 0 16px 36px rgba(35, 21, 53, 0.12);
+
+  /* Motion Tokens Kurioz (C1) */
+  --motion-instant: 100ms;
+  --motion-fast: 160ms;
+  --motion-normal: 240ms;
+  --motion-base: 240ms;
+  --motion-medium: 240ms;
+  --motion-slow: 320ms;
+  --motion-sheet: 320ms;
+  --motion-sheet-exit: 208ms;
+  --motion-reveal: 650ms;
+  --ease-enter: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-smooth: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.dark {
+  /* Semantic Color Tokens (Dark Mode — Velvet Plum #120D1B) */
+  --bg-canvas: #120D1B;
+  --bg-canvas-gradient:
+    radial-gradient(ellipse 90% 52% at 50% 10%, rgba(128, 72, 132, 0.28) 0%, rgba(62, 34, 68, 0.14) 44%, rgba(18, 13, 27, 0) 75%),
+    linear-gradient(180deg, #140E1F 0%, #120D1B 50%, #0D0914 100%);
+  --surface-card: #1C1529;
+  --surface-soft: rgba(255, 255, 255, 0.07);
+  --surface-glass: rgba(18, 13, 27, 0.94);
+  --surface-row: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.18);
+
+  /* WCAG AA >= 4.5:1 verified against #120D1B & #1C1529 */
+  --text-primary: #F8F7FB;
+  --text-secondary: #D4CEE3;
+  --text-tertiary: #C1BAD4;
+
+  /* Crisp Solid White Primary CTA Pill */
+  --cta-bg: #FFFFFF;
+  --cta-gradient: linear-gradient(180deg, #FFFFFF 0%, #F4F2FA 100%);
+  --cta-text: #12101A;
+  --cta-glow: 0 10px 28px rgba(0, 0, 0, 0.42);
+  --cta-glow-hover: 0 14px 34px rgba(255, 255, 255, 0.18);
+
+  /* Soft Luminous Pastels on Dark */
+  --accent-mint: #9CECE0;
+  --accent-mint-soft: rgba(156, 236, 224, 0.14);
+  --accent-sky: #BAC5FF;
+  --accent-sky-soft: rgba(186, 197, 255, 0.14);
+  --accent-lavender: #D3C1FF;
+  --accent-lavender-soft: rgba(211, 193, 255, 0.16);
+  --accent-peach: #F9C6EC;
+  --accent-peach-soft: rgba(249, 198, 236, 0.15);
+  --accent-yellow-soft: rgba(255, 226, 122, 0.16);
+
+  --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.44);
+  --shadow-card-hover: 0 18px 42px rgba(0, 0, 0, 0.56);
+  --shadow-nav: 0 18px 40px rgba(0, 0, 0, 0.62);
+  --shadow-float: 0 20px 44px rgba(0, 0, 0, 0.58);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  button,
+  a,
+  [role="button"],
+  [role="tab"],
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+
+  /* C2: Tactile press feedback (instant 100ms, GPU transform only) */
+  button:not(:disabled) {
+    transition-property: transform, opacity, background-color, border-color, color, filter, box-shadow;
+    transition-duration: var(--motion-instant);
+    transition-timing-function: var(--ease-enter);
+  }
+
+  button:not(:disabled):not(.kurioz-menu-row):not(.kurioz-btn-3d):not(.kurioz-icon-btn):not(.kurioz-no-scale):active {
+    transform: scale(0.97);
+  }
+
+  button:disabled {
+    opacity: 0.45;
+  }
+
+  /* C2: Small icon buttons shrink to 0.88 + subtle circular highlight */
+  .kurioz-icon-btn:not(:disabled):active {
+    transform: scale(0.88);
+    background-color: rgba(107, 75, 245, 0.12);
+  }
+
+  /* C2: Menu rows (Profil/Pengaturan) flash bg 100ms, NEVER scale */
+  .kurioz-menu-row {
+    transition: background-color var(--motion-instant) var(--ease-enter) !important;
+  }
+  .kurioz-menu-row:active {
+    transform: none !important;
+    background-color: rgba(107, 75, 245, 0.08);
+  }
+  .dark .kurioz-menu-row:active {
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+
+  /* B2 + C2: 3D option button presses down 4px and lip thins to 1px in 100ms */
+  .kurioz-btn-3d {
+    transform: translate3d(0, 0, 0);
+    transition:
+      transform var(--motion-instant) var(--ease-enter),
+      box-shadow var(--motion-instant) var(--ease-enter),
+      filter var(--motion-fast) var(--ease-enter),
+      opacity var(--motion-base) var(--ease-enter);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .kurioz-btn-3d:not(:disabled):hover {
+      filter: brightness(1.04);
+    }
+  }
+
+  .kurioz-btn-3d:not(:disabled):active,
+  .kurioz-btn-3d[data-pressed="true"]:not(:disabled) {
+    transform: translate3d(0, 4px, 0);
+    box-shadow: 0 1px 0 var(--lip-color, #4F2FD6), 0 4px 10px -2px var(--shadow-color, rgba(79, 47, 214, 0.22)) !important;
+  }
+
+  .kurioz-btn-3d:disabled {
+    opacity: 1;
+  }
+
+  .kurioz-btn-3d[data-disabled-muted="true"] {
+    opacity: 0.45;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  [role="button"]:focus-visible,
+  [role="slider"]:focus-visible,
+  [role="tab"]:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #6B4BF5;
+    outline-offset: 2px;
+  }
+
+  .dark body,
+  .dark {
+    letter-spacing: 0.005em;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+/* ==========================================================================
+   CORE SURFACES & GLASS PRIMITIVES
+   ========================================================================== */
+.bg-paham-canvas {
+  background-color: var(--bg-canvas);
+  background-image: var(--bg-canvas-gradient);
+  background-attachment: fixed;
+}
+
+.paham-card {
+  background-color: var(--surface-card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--border-subtle);
+}
+
+.dark .paham-card {
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.paham-card-soft {
+  background-color: var(--surface-soft);
+  border-radius: 20px;
+  border: 1px solid var(--border-subtle);
+}
+
+.paham-glass {
+  background-color: var(--surface-glass);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+/* Dark Frosted Plum-Glass List Row (Components & Variants / Auto Layout style) */
+.paham-glass-row {
+  background-color: var(--surface-row);
+  border: 1px solid var(--border-subtle);
+  border-radius: 22px;
+  transition: background-color var(--motion-fast) var(--ease-smooth),
+              border-color var(--motion-fast) var(--ease-smooth),
+              transform var(--motion-fast) var(--ease-smooth);
+}
+
+.dark .paham-glass-row {
+  background-image: linear-gradient(110deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.03) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.paham-glass-row:hover {
+  border-color: var(--border-strong);
+}
+
+.paham-icon-circle {
+  background-color: rgba(18, 16, 26, 0.06);
+  border: 1px solid rgba(18, 16, 26, 0.08);
+  color: #12101A;
+  transition: background-color var(--motion-fast) var(--ease-smooth), transform var(--motion-fast) var(--ease-smooth);
+}
+
+.dark .paham-icon-circle {
+  background-color: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #F8F7FB;
+}
+
+.paham-icon-circle:hover {
+  background-color: rgba(18, 16, 26, 0.11);
+}
+
+.dark .paham-icon-circle:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+/* Primary CTA Pill (White on Dark / Obsidian on Light) */
+.paham-cta-pill {
+  background-color: var(--cta-bg);
+  background-image: var(--cta-gradient);
+  color: var(--cta-text);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--cta-glow);
+  transition: transform var(--motion-fast) var(--ease-smooth),
+              box-shadow var(--motion-fast) var(--ease-smooth),
+              filter var(--motion-fast) var(--ease-smooth);
+}
+
+.paham-cta-pill:hover:not(:disabled) {
+  box-shadow: var(--cta-glow-hover);
+  filter: brightness(0.98);
+}
+
+.paham-cta-pill:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+/* ==========================================================================
+   SIGNATURE IRIDESCENT PASTEL FLUID-ORB CARDS (Dark Ink #12101A)
+   Matches reference UI: Periwinkle, Orchid Pink, Solar Amber, Aqua Mint, Lavender
+   ========================================================================== */
+.pastel-card-periwinkle {
+  background-color: #C7D4FF;
+  background-image:
+    radial-gradient(circle at 86% 64%, rgba(92, 108, 255, 0.88) 0%, rgba(124, 141, 255, 0.42) 34%, rgba(199, 212, 255, 0) 64%),
+    radial-gradient(circle at 64% 18%, rgba(168, 152, 255, 0.65) 0%, rgba(199, 212, 255, 0) 56%),
+    radial-gradient(circle at 14% 88%, rgba(226, 234, 255, 0.92) 0%, rgba(199, 212, 255, 0) 58%),
+    linear-gradient(135deg, #DDE5FF 0%, #BAC8FF 52%, #A9B8FF 100%);
+  color: #12101A;
+}
+
+.pastel-card-pink {
+  background-color: #FBD3F2;
+  background-image:
+    radial-gradient(circle at 76% 36%, rgba(244, 128, 232, 0.86) 0%, rgba(244, 156, 236, 0.42) 34%, rgba(251, 211, 242, 0) 66%),
+    radial-gradient(circle at 38% 12%, rgba(255, 198, 244, 0.95) 0%, rgba(251, 211, 242, 0) 54%),
+    radial-gradient(circle at 90% 88%, rgba(233, 150, 245, 0.62) 0%, rgba(251, 211, 242, 0) 58%),
+    linear-gradient(135deg, #FDE8F8 0%, #F9CCF0 52%, #F5B4EB 100%);
+  color: #12101A;
+}
+
+.pastel-card-amber {
+  background-color: #FFE47A;
+  background-image:
+    radial-gradient(circle at 74% 38%, rgba(255, 162, 26, 0.88) 0%, rgba(255, 192, 54, 0.46) 36%, rgba(255, 228, 122, 0) 66%),
+    radial-gradient(circle at 20% 24%, rgba(255, 246, 178, 0.96) 0%, rgba(255, 228, 122, 0) 58%),
+    radial-gradient(circle at 88% 88%, rgba(255, 184, 48, 0.56) 0%, rgba(255, 228, 122, 0) 54%),
+    linear-gradient(135deg, #FFF3B0 0%, #FFE066 52%, #FFD046 100%);
+  color: #12101A;
+}
+
+.pastel-card-mint {
+  background-color: #C3F4EC;
+  background-image:
+    radial-gradient(circle at 78% 58%, rgba(72, 212, 200, 0.82) 0%, rgba(124, 232, 222, 0.42) 36%, rgba(195, 244, 236, 0) 66%),
+    radial-gradient(circle at 22% 18%, rgba(226, 252, 247, 0.95) 0%, rgba(195, 244, 236, 0) 58%),
+    radial-gradient(circle at 60% 92%, rgba(114, 226, 218, 0.62) 0%, rgba(195, 244, 236, 0) 54%),
+    linear-gradient(135deg, #DDF9F4 0%, #B4EFE6 54%, #9AE7DC 100%);
+  color: #12101A;
+}
+
+.pastel-card-lavender {
+  background-color: #DFD2FF;
+  background-image:
+    radial-gradient(circle at 82% 42%, rgba(154, 118, 255, 0.78) 0%, rgba(192, 166, 255, 0.42) 36%, rgba(223, 210, 255, 0) 66%),
+    radial-gradient(circle at 24% 82%, rgba(248, 186, 224, 0.68) 0%, rgba(223, 210, 255, 0) 56%),
+    linear-gradient(135deg, #EDE5FF 0%, #D9C9FF 54%, #C9B5FF 100%);
+  color: #12101A;
+}
+
+.pastel-card-peach {
+  background-color: #FDDAC4;
+  background-image:
+    radial-gradient(circle at 78% 42%, rgba(248, 152, 118, 0.72) 0%, rgba(252, 192, 162, 0.4) 36%, rgba(253, 218, 196, 0) 66%),
+    radial-gradient(circle at 20% 24%, rgba(255, 241, 228, 0.95) 0%, rgba(253, 218, 196, 0) 56%),
+    linear-gradient(135deg, #FFEAD9 0%, #FCD3B8 54%, #F9C0A0 100%);
+  color: #12101A;
+}
+
+/* Calm Neutral Surface for Sensitive News (Zero Playful Pastels) */
+.pastel-card-neutral {
+  background-color: #E7E8EE;
+  background-image: linear-gradient(145deg, #ECEEF3 0%, #DFE2EA 100%);
+  color: #1E202B;
+}
+
+.dark .pastel-card-neutral {
+  background-color: #21222C;
+  background-image: linear-gradient(145deg, #272834 0%, #1C1D26 100%);
+  color: #F2F3F7;
+}
+
+/* Floating White Bottom Dock (Mobile Signature) */
+.paham-floating-dock {
+  background-color: #FFFFFF;
+  color: #12101A;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.44), 0 0 0 1px rgba(18, 16, 26, 0.06);
+}
+
+:root:not(.dark) .paham-floating-dock {
+  box-shadow: 0 14px 34px rgba(18, 16, 26, 0.16), 0 0 0 1px rgba(18, 16, 26, 0.07);
+}
+
+/* Smooth Decorative Floating Loops */
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(4deg);
+  }
+}
+
+@keyframes float-gentle-alt {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, 8px, 0) rotate(-5deg);
+  }
+}
+
+.animate-float-slow {
+  animation: float-gentle 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-float-slow-alt {
+  animation: float-gentle-alt 7.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ==========================================================================
+   KURIOZ MOTION SYSTEM v2 (Bagian C1–C12, GPU transform & opacity only)
+   ========================================================================== */
+
+@keyframes kurioz-card-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.kurioz-card-enter {
+  animation: kurioz-card-enter var(--motion-base) var(--ease-enter) both;
+  animation-delay: calc(var(--stagger-index, 0) * 50ms);
+}
+
+@keyframes kurioz-save-bounce {
+  0% {
+    transform: scale(0.75);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.kurioz-save-bounce {
+  animation: kurioz-save-bounce 240ms var(--ease-enter) both;
+}
+
+@keyframes kurioz-like-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.3);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.kurioz-like-pop {
+  animation: kurioz-like-pop 240ms var(--ease-enter) both;
+}
+
+@keyframes kurioz-shimmer-sweep {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+.kurioz-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.kurioz-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translate3d(-100%, 0, 0);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 100%
+  );
+  animation: kurioz-shimmer-sweep 1.4s linear infinite;
+}
+
+.dark .kurioz-shimmer::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.11) 50%,
+    transparent 100%
+  );
+}
+
+/* C8: One-time glint sweep on newly redeemed shop items */
+@keyframes kurioz-glint-sweep {
+  0% {
+    transform: translate3d(-130%, 0, 0) skewX(-20deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(230%, 0, 0) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+.kurioz-glint-once {
+  position: relative;
+  overflow: hidden;
+}
+
+.kurioz-glint-once::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.65) 50%,
+    transparent 100%
+  );
+  animation: kurioz-glint-sweep 680ms var(--ease-enter) 1 forwards;
+}
+
+/* C9: Form error shake 3x +-4px in 300ms */
+@keyframes kurioz-error-shake {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  16% {
+    transform: translate3d(-4px, 0, 0);
+  }
+  33% {
+    transform: translate3d(4px, 0, 0);
+  }
+  50% {
+    transform: translate3d(-4px, 0, 0);
+  }
+  66% {
+    transform: translate3d(4px, 0, 0);
+  }
+  83% {
+    transform: translate3d(-3px, 0, 0);
+  }
+}
+
+.kurioz-error-shake {
+  animation: kurioz-error-shake 300ms var(--ease-enter) 1;
+}
+
+/* C10: Empty-state mascot floats +-3px (3s cycle, stops after 3 cycles) */
+@keyframes kurioz-empty-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(0, -3px, 0);
+  }
+  75% {
+    transform: translate3d(0, 3px, 0);
+  }
+}
+
+.kurioz-empty-float {
+  animation: kurioz-empty-float 3s ease-in-out 3;
+}
+
+/* C6: New comment highlight fading from team tint to transparent over 1s */
+@keyframes kurioz-new-comment-highlight {
+  0% {
+    background-color: var(--comment-highlight-bg, rgba(107, 75, 245, 0.16));
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.kurioz-new-comment-highlight {
+  animation: kurioz-new-comment-highlight 1000ms var(--ease-enter) 1 forwards;
+}
+
+@keyframes kurioz-tab-crossfade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.kurioz-tab-crossfade {
+  animation: kurioz-tab-crossfade var(--motion-fast) var(--ease-enter) both;
+}
+
+@keyframes kurioz-toast-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.kurioz-toast-in {
+  animation: kurioz-toast-in var(--motion-base) var(--ease-enter) both;
+}
+
+/* C8: Points "+5" chip floats up 24px and fades out in 600ms */
+@keyframes kurioz-points-float {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.94);
+  }
+  20% {
+    opacity: 1;
+    transform: translate3d(0, -5px, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -24px, 0) scale(0.98);
+  }
+}
+
+.kurioz-points-float {
+  animation: kurioz-points-float 600ms var(--ease-enter) forwards;
+}
+
+@keyframes kurioz-confetti-fall {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.6);
+  }
+  35% {
+    opacity: 1;
+    transform: translate3d(var(--cx, 0px), var(--cy-peak, -46px), 0) rotate(var(--cr, 140deg)) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--cx, 0px) * 1.35), var(--cy-end, 32px), 0) rotate(calc(var(--cr, 140deg) * 1.8)) scale(0.75);
+  }
+}
+
+.kurioz-confetti-piece {
+  animation: kurioz-confetti-fall 1000ms var(--ease-enter) forwards;
+}
+
+/* C12: Low-end device performance guards (<=4 cores or <=2GB RAM) */
+.kurioz-low-end .kurioz-shimmer::after,
+.kurioz-low-end .kurioz-confetti-piece,
+.kurioz-low-end .kurioz-glint-once::after {
+  display: none !important;
+}
+
+.kurioz-low-end .kurioz-swipe-glow {
+  opacity: 0 !important;
+}
+
+/* C12: Reduced Motion — replace all motion/springs/bounce/confetti with clean 120ms opacity fade */
+@keyframes kurioz-reduced-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes kurioz-reduced-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Onboarding: subtle 2x pulse on first card's vote options after tapping "Mulai beri pendapat" */
+@keyframes kurioz-option-pulse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    transform: translate3d(0, -2px, 0) scale(1.028);
+    filter: brightness(1.08);
+  }
+}
+
+.kurioz-option-pulse-2x {
+  animation: kurioz-option-pulse 620ms cubic-bezier(0.22, 1, 0.36, 1) 2;
+}
+
+/* Full-screen snap card responsive guards for tight viewports (e.g. 360x640) */
+@media (max-height: 680px) {
+  .kurioz-fs-title {
+    font-size: 17px !important;
+    line-height: 1.18 !important;
+  }
+  .kurioz-fs-2opt-btn {
+    min-height: 44px !important;
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+  }
+  .kurioz-fs-swipe-track {
+    height: 46px !important;
+  }
+  .kurioz-fs-3opt-btn {
+    min-height: 44px !important;
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+  }
+  .kurioz-fs-4opt-tile {
+    min-height: 72px !important;
+    height: auto !important;
+    padding: 8px 10px !important;
+  }
+}
+
+/* ==========================================================================
+   KOLEKSI V2: WARGA KURIOZ GOLD SHIMMER & 600MS REVEAL FLIP
+   ========================================================================== */
+@keyframes warga-gold-sheen {
+  0% {
+    transform: translate3d(-140%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.48;
+  }
+  42% {
+    transform: translate3d(240%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(240%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.warga-gold-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 44%;
+  pointer-events: none;
+  z-index: 3;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 100%
+  );
+  animation: warga-gold-sheen 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.warga-flip-scene {
+  perspective: 1100px;
+}
+
+.warga-flip-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  transform-style: preserve-3d;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: rotateY(0deg);
+}
+
+.warga-flip-card[data-flipped="true"] {
+  transform: rotateY(180deg);
+}
+
+.warga-flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.warga-flip-front {
+  transform: rotateY(180deg);
+}
+
+.kurioz-low-end .warga-gold-shimmer::after {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kurioz-card-enter,
+  .kurioz-toast-in,
+  .kurioz-tab-crossfade {
+    animation: kurioz-reduced-fade 120ms linear both !important;
+    animation-delay: 0ms !important;
+  }
+
+  .kurioz-points-float {
+    animation: kurioz-reduced-fade-out 120ms linear forwards !important;
+  }
+
+  .kurioz-save-bounce,
+  .kurioz-like-pop,
+  .kurioz-error-shake,
+  .kurioz-empty-float,
+  .kurioz-option-pulse-2x,
+  .animate-float-slow,
+  .animate-float-slow-alt {
+    animation: none !important;
+  }
+
+  .kurioz-confetti-piece,
+  .kurioz-shimmer::after,
+  .kurioz-glint-once::after,
+  .warga-gold-shimmer::after {
+    display: none !important;
+  }
+
+  .warga-flip-card {
+    transition: none !important;
+  }
+
+  .kurioz-swipe-glow {
+    opacity: 0 !important;
+  }
+
+  button:not(:disabled):active,
+  .kurioz-btn-3d:not(:disabled):active,
+  .kurioz-icon-btn:not(:disabled):active {
+    transform: none !important;
+  }
+
+  * {
+    scroll-behavior: auto !important;
+  }
+}
