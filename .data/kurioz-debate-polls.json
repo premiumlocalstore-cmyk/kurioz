@@ -21,25 +21,25 @@
       "slides": [
         {
           "id": "cs1",
-          "body": "Uji coba polling arsip.",
           "type": "cover",
           "label": "Cover",
-          "heading": "Tes terisolasi arsip: apakah kerja empat hari cocok?"
+          "heading": "Tes terisolasi arsip: apakah kerja empat hari cocok?",
+          "body": "Uji coba polling arsip."
         },
         {
           "id": "cs2",
-          "body": "Beberapa perusahaan mencoba pekan kerja lebih pendek.",
           "type": "why_debated",
-          "label": "Konteks"
+          "label": "Konteks",
+          "body": "Beberapa perusahaan mencoba pekan kerja lebih pendek."
         },
         {
           "id": "cs3",
           "type": "side_a",
           "label": "Tim cocok",
+          "campName": "Tim cocok",
           "points": [
             "Waktu istirahat lebih panjang."
           ],
-          "campName": "Tim cocok",
           "linkedOptionIds": [
             "A"
           ]
@@ -48,10 +48,10 @@
           "id": "cs4",
           "type": "side_b",
           "label": "Tim tidak cocok",
+          "campName": "Tim tidak cocok",
           "points": [
             "Jam kerja harian bisa terasa terlalu padat."
           ],
-          "campName": "Tim tidak cocok",
           "linkedOptionIds": [
             "B"
           ]
@@ -79,7 +79,7 @@
       "createdAt": "2026-12-03T00:30:46.120Z",
       "createdBy": "qa@kurioz.id",
       "narrative": "Kartu uji coba berstatus arsip.",
-      "updatedAt": "2026-12-03T10:46:02.898Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "RINGAN",
       "savesCount": 0,
       "impressions": 0,
@@ -128,39 +128,39 @@
       "slides": [
         {
           "id": "ts1",
-          "body": "Memilih jadwal kerja pagi atau siang.",
           "type": "cover",
           "label": "Cover",
-          "heading": "Tes terisolasi: lebih suka kerja pagi atau siang?"
+          "heading": "Tes terisolasi: lebih suka kerja pagi atau siang?",
+          "body": "Memilih jadwal kerja pagi atau siang."
         },
         {
           "id": "ts2",
-          "body": "Banyak pekerja memilih jam kerja fleksibel sesuai ritme fokus masing-masing.",
           "type": "why_debated",
-          "label": "Konteks"
+          "label": "Konteks",
+          "body": "Banyak pekerja memilih jam kerja fleksibel sesuai ritme fokus masing-masing."
         },
         {
           "id": "ts3",
-          "body": "Sore bisa pulang lebih cepat.",
           "type": "side_a",
           "label": "Tim kerja pagi",
+          "campName": "Tim kerja pagi",
+          "body": "Sore bisa pulang lebih cepat.",
           "points": [
             "Pagi pikiran masih segar dan jalan belum terlalu macet."
           ],
-          "campName": "Tim kerja pagi",
           "linkedOptionIds": [
             "A"
           ]
         },
         {
           "id": "ts4",
-          "body": "Tidak terburu-buru di pagi hari.",
           "type": "side_b",
           "label": "Tim kerja siang",
+          "campName": "Tim kerja siang",
+          "body": "Tidak terburu-buru di pagi hari.",
           "points": [
             "Bisa olahraga atau mengurus urusan rumah sebelum mulai kerja."
           ],
-          "campName": "Tim kerja siang",
           "linkedOptionIds": [
             "B"
           ]
@@ -188,7 +188,7 @@
       "createdAt": "2026-12-03T00:30:45.982Z",
       "createdBy": "qa@kurioz.id",
       "narrative": "Kartu uji coba otomatis untuk memverifikasi alur suara.",
-      "updatedAt": "2026-12-03T10:46:02.898Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "RINGAN",
       "savesCount": 0,
       "impressions": 0,
@@ -237,25 +237,25 @@
       "slides": [
         {
           "id": "cs1",
-          "body": "Uji coba polling arsip.",
           "type": "cover",
           "label": "Cover",
-          "heading": "Tes terisolasi arsip: apakah kerja empat hari cocok?"
+          "heading": "Tes terisolasi arsip: apakah kerja empat hari cocok?",
+          "body": "Uji coba polling arsip."
         },
         {
           "id": "cs2",
-          "body": "Beberapa perusahaan mencoba pekan kerja lebih pendek.",
           "type": "why_debated",
-          "label": "Konteks"
+          "label": "Konteks",
+          "body": "Beberapa perusahaan mencoba pekan kerja lebih pendek."
         },
         {
           "id": "cs3",
           "type": "side_a",
           "label": "Tim cocok",
+          "campName": "Tim cocok",
           "points": [
             "Waktu istirahat lebih panjang."
           ],
-          "campName": "Tim cocok",
           "linkedOptionIds": [
             "A"
           ]
@@ -264,10 +264,10 @@
           "id": "cs4",
           "type": "side_b",
           "label": "Tim tidak cocok",
+          "campName": "Tim tidak cocok",
           "points": [
             "Jam kerja harian bisa terasa terlalu padat."
           ],
-          "campName": "Tim tidak cocok",
           "linkedOptionIds": [
             "B"
           ]
@@ -295,7 +295,7 @@
       "createdAt": "2026-12-03T00:29:36.555Z",
       "createdBy": "qa@kurioz.id",
       "narrative": "Kartu uji coba berstatus arsip.",
-      "updatedAt": "2026-12-03T10:46:02.898Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "RINGAN",
       "savesCount": 0,
       "impressions": 0,
@@ -344,39 +344,39 @@
       "slides": [
         {
           "id": "ts1",
-          "body": "Memilih jadwal kerja pagi atau siang.",
           "type": "cover",
           "label": "Cover",
-          "heading": "Tes terisolasi: lebih suka kerja pagi atau siang?"
+          "heading": "Tes terisolasi: lebih suka kerja pagi atau siang?",
+          "body": "Memilih jadwal kerja pagi atau siang."
         },
         {
           "id": "ts2",
-          "body": "Banyak pekerja memilih jam kerja fleksibel sesuai ritme fokus masing-masing.",
           "type": "why_debated",
-          "label": "Konteks"
+          "label": "Konteks",
+          "body": "Banyak pekerja memilih jam kerja fleksibel sesuai ritme fokus masing-masing."
         },
         {
           "id": "ts3",
-          "body": "Sore bisa pulang lebih cepat.",
           "type": "side_a",
           "label": "Tim kerja pagi",
+          "campName": "Tim kerja pagi",
+          "body": "Sore bisa pulang lebih cepat.",
           "points": [
             "Pagi pikiran masih segar dan jalan belum terlalu macet."
           ],
-          "campName": "Tim kerja pagi",
           "linkedOptionIds": [
             "A"
           ]
         },
         {
           "id": "ts4",
-          "body": "Tidak terburu-buru di pagi hari.",
           "type": "side_b",
           "label": "Tim kerja siang",
+          "campName": "Tim kerja siang",
+          "body": "Tidak terburu-buru di pagi hari.",
           "points": [
             "Bisa olahraga atau mengurus urusan rumah sebelum mulai kerja."
           ],
-          "campName": "Tim kerja siang",
           "linkedOptionIds": [
             "B"
           ]
@@ -404,7 +404,7 @@
       "createdAt": "2026-12-03T00:29:36.431Z",
       "createdBy": "qa@kurioz.id",
       "narrative": "Kartu uji coba otomatis untuk memverifikasi alur suara.",
-      "updatedAt": "2026-12-03T10:46:02.898Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "RINGAN",
       "savesCount": 0,
       "impressions": 0,
@@ -453,25 +453,25 @@
       "slides": [
         {
           "id": "cs1",
-          "body": "Uji coba polling arsip.",
           "type": "cover",
           "label": "Cover",
-          "heading": "Tes terisolasi arsip: apakah kerja empat hari cocok?"
+          "heading": "Tes terisolasi arsip: apakah kerja empat hari cocok?",
+          "body": "Uji coba polling arsip."
         },
         {
           "id": "cs2",
-          "body": "Beberapa perusahaan mencoba pekan kerja lebih pendek.",
           "type": "why_debated",
-          "label": "Konteks"
+          "label": "Konteks",
+          "body": "Beberapa perusahaan mencoba pekan kerja lebih pendek."
         },
         {
           "id": "cs3",
           "type": "side_a",
           "label": "Tim cocok",
+          "campName": "Tim cocok",
           "points": [
             "Waktu istirahat lebih panjang."
           ],
-          "campName": "Tim cocok",
           "linkedOptionIds": [
             "A"
           ]
@@ -480,10 +480,10 @@
           "id": "cs4",
           "type": "side_b",
           "label": "Tim tidak cocok",
+          "campName": "Tim tidak cocok",
           "points": [
             "Jam kerja harian bisa terasa terlalu padat."
           ],
-          "campName": "Tim tidak cocok",
           "linkedOptionIds": [
             "B"
           ]
@@ -511,7 +511,7 @@
       "createdAt": "2026-12-03T00:27:35.882Z",
       "createdBy": "qa@kurioz.id",
       "narrative": "Kartu uji coba berstatus arsip.",
-      "updatedAt": "2026-12-03T10:46:02.898Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "RINGAN",
       "savesCount": 0,
       "impressions": 0,
@@ -560,39 +560,39 @@
       "slides": [
         {
           "id": "ts1",
-          "body": "Memilih jadwal kerja pagi atau siang.",
           "type": "cover",
           "label": "Cover",
-          "heading": "Tes terisolasi: lebih suka kerja pagi atau siang?"
+          "heading": "Tes terisolasi: lebih suka kerja pagi atau siang?",
+          "body": "Memilih jadwal kerja pagi atau siang."
         },
         {
           "id": "ts2",
-          "body": "Banyak pekerja memilih jam kerja fleksibel sesuai ritme fokus masing-masing.",
           "type": "why_debated",
-          "label": "Konteks"
+          "label": "Konteks",
+          "body": "Banyak pekerja memilih jam kerja fleksibel sesuai ritme fokus masing-masing."
         },
         {
           "id": "ts3",
-          "body": "Sore bisa pulang lebih cepat.",
           "type": "side_a",
           "label": "Tim kerja pagi",
+          "campName": "Tim kerja pagi",
+          "body": "Sore bisa pulang lebih cepat.",
           "points": [
             "Pagi pikiran masih segar dan jalan belum terlalu macet."
           ],
-          "campName": "Tim kerja pagi",
           "linkedOptionIds": [
             "A"
           ]
         },
         {
           "id": "ts4",
-          "body": "Tidak terburu-buru di pagi hari.",
           "type": "side_b",
           "label": "Tim kerja siang",
+          "campName": "Tim kerja siang",
+          "body": "Tidak terburu-buru di pagi hari.",
           "points": [
             "Bisa olahraga atau mengurus urusan rumah sebelum mulai kerja."
           ],
-          "campName": "Tim kerja siang",
           "linkedOptionIds": [
             "B"
           ]
@@ -620,7 +620,7 @@
       "createdAt": "2026-12-03T00:27:35.757Z",
       "createdBy": "qa@kurioz.id",
       "narrative": "Kartu uji coba otomatis untuk memverifikasi alur suara.",
-      "updatedAt": "2026-12-03T10:46:02.898Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "RINGAN",
       "savesCount": 0,
       "impressions": 0,
@@ -669,25 +669,25 @@
       "slides": [
         {
           "id": "cs1",
-          "body": "Uji coba polling arsip.",
           "type": "cover",
           "label": "Cover",
-          "heading": "Tes terisolasi arsip: apakah kerja empat hari cocok?"
+          "heading": "Tes terisolasi arsip: apakah kerja empat hari cocok?",
+          "body": "Uji coba polling arsip."
         },
         {
           "id": "cs2",
-          "body": "Beberapa perusahaan mencoba pekan kerja lebih pendek.",
           "type": "why_debated",
-          "label": "Konteks"
+          "label": "Konteks",
+          "body": "Beberapa perusahaan mencoba pekan kerja lebih pendek."
         },
         {
           "id": "cs3",
           "type": "side_a",
           "label": "Tim cocok",
+          "campName": "Tim cocok",
           "points": [
             "Waktu istirahat lebih panjang."
           ],
-          "campName": "Tim cocok",
           "linkedOptionIds": [
             "a"
           ]
@@ -696,10 +696,10 @@
           "id": "cs4",
           "type": "side_b",
           "label": "Tim tidak cocok",
+          "campName": "Tim tidak cocok",
           "points": [
             "Jam kerja harian bisa terasa terlalu padat."
           ],
-          "campName": "Tim tidak cocok",
           "linkedOptionIds": [
             "b"
           ]
@@ -727,7 +727,7 @@
       "createdAt": "2026-12-03T00:26:25.709Z",
       "createdBy": "qa@kurioz.id",
       "narrative": "Kartu uji coba berstatus arsip.",
-      "updatedAt": "2026-12-03T10:46:02.898Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "RINGAN",
       "savesCount": 0,
       "impressions": 0,
@@ -776,39 +776,39 @@
       "slides": [
         {
           "id": "ts1",
-          "body": "Memilih jadwal kerja pagi atau siang.",
           "type": "cover",
           "label": "Cover",
-          "heading": "Tes terisolasi: lebih suka kerja pagi atau siang?"
+          "heading": "Tes terisolasi: lebih suka kerja pagi atau siang?",
+          "body": "Memilih jadwal kerja pagi atau siang."
         },
         {
           "id": "ts2",
-          "body": "Banyak pekerja memilih jam kerja fleksibel sesuai ritme fokus masing-masing.",
           "type": "why_debated",
-          "label": "Konteks"
+          "label": "Konteks",
+          "body": "Banyak pekerja memilih jam kerja fleksibel sesuai ritme fokus masing-masing."
         },
         {
           "id": "ts3",
-          "body": "Sore bisa pulang lebih cepat.",
           "type": "side_a",
           "label": "Tim kerja pagi",
+          "campName": "Tim kerja pagi",
+          "body": "Sore bisa pulang lebih cepat.",
           "points": [
             "Pagi pikiran masih segar dan jalan belum terlalu macet."
           ],
-          "campName": "Tim kerja pagi",
           "linkedOptionIds": [
             "a"
           ]
         },
         {
           "id": "ts4",
-          "body": "Tidak terburu-buru di pagi hari.",
           "type": "side_b",
           "label": "Tim kerja siang",
+          "campName": "Tim kerja siang",
+          "body": "Tidak terburu-buru di pagi hari.",
           "points": [
             "Bisa olahraga atau mengurus urusan rumah sebelum mulai kerja."
           ],
-          "campName": "Tim kerja siang",
           "linkedOptionIds": [
             "b"
           ]
@@ -836,7 +836,7 @@
       "createdAt": "2026-12-03T00:26:25.586Z",
       "createdBy": "qa@kurioz.id",
       "narrative": "Kartu uji coba otomatis untuk memverifikasi alur suara.",
-      "updatedAt": "2026-12-03T10:46:02.898Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "RINGAN",
       "savesCount": 0,
       "impressions": 0,
@@ -893,20 +893,20 @@
         },
         {
           "id": "slide-2",
-          "body": "Banyak gerai martabak kini menjual loyang khusus tipis kering terpisah dari versi klasik karena dua tim tekstur ini sama-sama laris.",
           "type": "why_debated",
           "label": "Konteks",
+          "body": "Banyak gerai martabak kini menjual loyang khusus tipis kering terpisah dari versi klasik karena dua tim tekstur ini sama-sama laris.",
           "source": null
         },
         {
           "id": "slide-3",
           "type": "side_a",
           "label": "Tim tebal",
+          "campName": "Tim tebal",
           "points": [
             "Adonan bersarang menyerap mentega dan topping lebih maksimal.",
             "Satu dua potong sudah kenyang dan tetap empuk saat dihangatkan."
           ],
-          "campName": "Tim tebal",
           "linkedOptionIds": [
             "A"
           ]
@@ -915,11 +915,11 @@
           "id": "slide-4",
           "type": "side_b",
           "label": "Tim kriuk",
+          "campName": "Tim kriuk",
           "points": [
             "Tekstur renyah terasa ringan seperti camilan dan nggak bikin enek.",
             "Rasa karamelisasi pinggiran lebih keluar dan praktis dimakan ramai-ramai."
           ],
-          "campName": "Tim kriuk",
           "linkedOptionIds": [
             "B"
           ]
@@ -940,49 +940,47 @@
       "options": [
         {
           "id": "A",
-          "label": "Tebal empuk",
-          "optionIcon": "utensils"
+          "label": "Tebal empuk"
         },
         {
           "id": "B",
-          "label": "Tipis kering",
-          "optionIcon": "utensils"
+          "label": "Tipis kering"
         }
       ],
       "category": "Makanan",
       "pairRole": null,
       "question": "Kalau topping-nya sama persis, potongan mana yang duluan kamu comot?",
       "research": {
+        "pemicuTerkini": "Banyak gerai martabak kini menjual loyang khusus tipis kering terpisah dari versi klasik karena dua tim tekstur ini sama-sama laris.",
         "fakta": [],
+        "argumenPerOpsi": [
+          {
+            "optionId": "A",
+            "teamName": "Tim tebal",
+            "alasan": [
+              "Adonan bersarang menyerap mentega dan topping lebih maksimal.",
+              "Satu dua potong sudah kenyang dan tetap empuk saat dihangatkan."
+            ]
+          },
+          {
+            "optionId": "B",
+            "teamName": "Tim kriuk",
+            "alasan": [
+              "Tekstur renyah terasa ringan seperti camilan dan nggak bikin enek.",
+              "Rasa karamelisasi pinggiran lebih keluar dan praktis dimakan ramai-ramai."
+            ]
+          }
+        ],
         "takeaway": [
           "Hangatkan martabak tebal di teflon tertutup api kecil dua menit agar empuk lagi.",
           "Martabak tipker paling pas disantap sebelum uap kotak bikin kulitnya melempem."
         ],
-        "researchedAt": "2026-11-28T00:00:00.000Z",
-        "pemicuTerkini": "Banyak gerai martabak kini menjual loyang khusus tipis kering terpisah dari versi klasik karena dua tim tekstur ini sama-sama laris.",
-        "argumenPerOpsi": [
-          {
-            "alasan": [
-              "Adonan bersarang menyerap mentega dan topping lebih maksimal.",
-              "Satu dua potong sudah kenyang dan tetap empuk saat dihangatkan."
-            ],
-            "optionId": "A",
-            "teamName": "Tim tebal"
-          },
-          {
-            "alasan": [
-              "Tekstur renyah terasa ringan seperti camilan dan nggak bikin enek.",
-              "Rasa karamelisasi pinggiran lebih keluar dan praktis dimakan ramai-ramai."
-            ],
-            "optionId": "B",
-            "teamName": "Tim kriuk"
-          }
-        ]
+        "researchedAt": "2026-11-28T00:00:00.000Z"
       },
       "createdAt": "2026-11-29T04:29:14.068Z",
       "createdBy": "editorial-seed",
       "narrative": "Sekotak martabak manis baru dibuka dan aromanya langsung semerbak. Ada yang ngincer potongan tengah yang empuk, ada juga yang berburu pinggiran kriuk.",
-      "updatedAt": "2026-12-03T10:46:02.898Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "RINGAN",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k01@1x.webp",
@@ -1044,20 +1042,20 @@
         },
         {
           "id": "slide-2",
-          "body": "Tren ngopi rumahan makin ramai di tengah naiknya harga kopi kafe, bikin metode seduh cepat dan cold brew sering dibanding-bandingkan.",
           "type": "why_debated",
           "label": "Konteks",
+          "body": "Tren ngopi rumahan makin ramai di tengah naiknya harga kopi kafe, bikin metode seduh cepat dan cold brew sering dibanding-bandingkan.",
           "source": null
         },
         {
           "id": "slide-3",
           "type": "side_a",
           "label": "Tim sat-set",
+          "campName": "Tim sat-set",
           "points": [
             "Langsung jadi dalam lima menit tanpa harus direncanakan dari malam.",
             "Aroma wangi biji kopi lebih tajam karena diseduh air panas dulu."
           ],
-          "campName": "Tim sat-set",
           "linkedOptionIds": [
             "A"
           ]
@@ -1066,11 +1064,11 @@
           "id": "slide-4",
           "type": "side_b",
           "label": "Tim prep malam",
+          "campName": "Tim prep malam",
           "points": [
             "Pagi hari tinggal tuang ke gelas saat buru-buru berangkat kerja.",
             "Rasanya lebih halus dan satu botol cukup untuk stok beberapa hari."
           ],
-          "campName": "Tim prep malam",
           "linkedOptionIds": [
             "B"
           ]
@@ -1079,11 +1077,11 @@
           "id": "slide-5",
           "type": "side_c",
           "label": "Tim lewat dulu",
+          "campName": "Tim lewat dulu",
           "points": [
             "Beli jadi di kedai atau minimarket bebas repot cuci alat seduh.",
             "Sebagian orang menghindari kafein atau lebih suka teh dan minuman lain."
           ],
-          "campName": "Tim lewat dulu",
           "linkedOptionIds": [
             "C"
           ]
@@ -1122,44 +1120,44 @@
       "pairRole": null,
       "question": "Kalau lagi bikin es kopi sendiri, kamu tim yang mana?",
       "research": {
+        "pemicuTerkini": "Tren ngopi rumahan makin ramai di tengah naiknya harga kopi kafe, bikin metode seduh cepat dan cold brew sering dibanding-bandingkan.",
         "fakta": [],
+        "argumenPerOpsi": [
+          {
+            "optionId": "A",
+            "teamName": "Tim sat-set",
+            "alasan": [
+              "Langsung jadi dalam lima menit tanpa harus direncanakan dari malam.",
+              "Aroma wangi biji kopi lebih tajam karena diseduh air panas dulu."
+            ]
+          },
+          {
+            "optionId": "B",
+            "teamName": "Tim prep malam",
+            "alasan": [
+              "Pagi hari tinggal tuang ke gelas saat buru-buru berangkat kerja.",
+              "Rasanya lebih halus dan satu botol cukup untuk stok beberapa hari."
+            ]
+          },
+          {
+            "optionId": "C",
+            "teamName": "Tim lewat dulu",
+            "alasan": [
+              "Beli jadi di kedai atau minimarket bebas repot cuci alat seduh.",
+              "Sebagian orang menghindari kafein atau lebih suka teh dan minuman lain."
+            ]
+          }
+        ],
         "takeaway": [
           "Kurangi sepertiga air panas dan ganti es batu agar kopi seduh cepat nggak hambar.",
           "Cold brew paling pas direndam semalaman; terlalu lama rasanya mudah jadi pahit."
         ],
-        "researchedAt": "2026-11-28T00:00:00.000Z",
-        "pemicuTerkini": "Tren ngopi rumahan makin ramai di tengah naiknya harga kopi kafe, bikin metode seduh cepat dan cold brew sering dibanding-bandingkan.",
-        "argumenPerOpsi": [
-          {
-            "alasan": [
-              "Langsung jadi dalam lima menit tanpa harus direncanakan dari malam.",
-              "Aroma wangi biji kopi lebih tajam karena diseduh air panas dulu."
-            ],
-            "optionId": "A",
-            "teamName": "Tim sat-set"
-          },
-          {
-            "alasan": [
-              "Pagi hari tinggal tuang ke gelas saat buru-buru berangkat kerja.",
-              "Rasanya lebih halus dan satu botol cukup untuk stok beberapa hari."
-            ],
-            "optionId": "B",
-            "teamName": "Tim prep malam"
-          },
-          {
-            "alasan": [
-              "Beli jadi di kedai atau minimarket bebas repot cuci alat seduh.",
-              "Sebagian orang menghindari kafein atau lebih suka teh dan minuman lain."
-            ],
-            "optionId": "C",
-            "teamName": "Tim lewat dulu"
-          }
-        ]
+        "researchedAt": "2026-11-28T00:00:00.000Z"
       },
       "createdAt": "2026-11-29T04:28:14.068Z",
       "createdBy": "editorial-seed",
       "narrative": "Lagi pengin es kopi racikan sendiri di rumah. Kamu bisa seduh kopi panas langsung ke atas es batu biar instan, atau rendam bubuk kopi dari malam supaya paginya tinggal tuang.",
-      "updatedAt": "2026-12-03T10:46:02.898Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "RINGAN",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k02@1x.webp",
@@ -1221,20 +1219,20 @@
         },
         {
           "id": "slide-2",
-          "body": "Etika split bill sering ramai dibahas saat makan ramai-ramai di kafe dengan selisih harga menu dan pajak layanan yang cukup besar.",
           "type": "why_debated",
           "label": "Konteks",
+          "body": "Etika split bill sering ramai dibahas saat makan ramai-ramai di kafe dengan selisih harga menu dan pajak layanan yang cukup besar.",
           "source": null
         },
         {
           "id": "slide-3",
           "type": "side_a",
           "label": "Tim bagi rata",
+          "campName": "Tim bagi rata",
           "points": [
             "Bayar di kasir jauh lebih cepat tanpa membedah struk panjang satu per satu.",
             "Cocok saat banyak menu tengah yang dicicipi bareng dan suasana santai."
           ],
-          "campName": "Tim bagi rata",
           "linkedOptionIds": [
             "A"
           ]
@@ -1243,11 +1241,11 @@
           "id": "slide-4",
           "type": "side_b",
           "label": "Tim hitung detail",
+          "campName": "Tim hitung detail",
           "points": [
             "Lebih adil buat teman yang sedang berhemat atau porsinya sedikit.",
             "Semua bebas pesan menu favorit tanpa merasa membebani teman lain."
           ],
-          "campName": "Tim hitung detail",
           "linkedOptionIds": [
             "B"
           ]
@@ -1281,36 +1279,36 @@
       "pairRole": null,
       "question": "Kalau harga pesanan beda jauh, kamu paling nyaman split bill pakai cara apa?",
       "research": {
+        "pemicuTerkini": "Etika split bill sering ramai dibahas saat makan ramai-ramai di kafe dengan selisih harga menu dan pajak layanan yang cukup besar.",
         "fakta": [],
+        "argumenPerOpsi": [
+          {
+            "optionId": "A",
+            "teamName": "Tim bagi rata",
+            "alasan": [
+              "Bayar di kasir jauh lebih cepat tanpa membedah struk panjang satu per satu.",
+              "Cocok saat banyak menu tengah yang dicicipi bareng dan suasana santai."
+            ]
+          },
+          {
+            "optionId": "B",
+            "teamName": "Tim hitung detail",
+            "alasan": [
+              "Lebih adil buat teman yang sedang berhemat atau porsinya sedikit.",
+              "Semua bebas pesan menu favorit tanpa merasa membebani teman lain."
+            ]
+          }
+        ],
         "takeaway": [
           "Sepakati cara bayar sebelum memesan jika ada menu berbagi dan menu personal.",
           "Saat hitung detail, bagi pajak dan service charge proporsional sesuai subtotal."
         ],
-        "researchedAt": "2026-11-28T00:00:00.000Z",
-        "pemicuTerkini": "Etika split bill sering ramai dibahas saat makan ramai-ramai di kafe dengan selisih harga menu dan pajak layanan yang cukup besar.",
-        "argumenPerOpsi": [
-          {
-            "alasan": [
-              "Bayar di kasir jauh lebih cepat tanpa membedah struk panjang satu per satu.",
-              "Cocok saat banyak menu tengah yang dicicipi bareng dan suasana santai."
-            ],
-            "optionId": "A",
-            "teamName": "Tim bagi rata"
-          },
-          {
-            "alasan": [
-              "Lebih adil buat teman yang sedang berhemat atau porsinya sedikit.",
-              "Semua bebas pesan menu favorit tanpa merasa membebani teman lain."
-            ],
-            "optionId": "B",
-            "teamName": "Tim hitung detail"
-          }
-        ]
+        "researchedAt": "2026-11-28T00:00:00.000Z"
       },
       "createdAt": "2026-11-29T04:27:14.068Z",
       "createdBy": "editorial-seed",
       "narrative": "Lagi makan bareng di satu meja, ada teman yang cuma pesan nasi sama telur, sementara yang lain kalap tambah lauk dan minuman. Pas bon datang, muncul dua cara bayar yang sama-sama masuk akal.",
-      "updatedAt": "2026-12-03T10:46:02.898Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "RINGAN",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k03@1x.webp",
@@ -1372,20 +1370,20 @@
         },
         {
           "id": "slide-2",
-          "body": "Libur panjang dan tren staycation rombongan sering memicu drama klasik soal anggota yang batal mendadak atau telat melunasi talangan.",
           "type": "why_debated",
           "label": "Konteks",
+          "body": "Libur panjang dan tren staycation rombongan sering memicu drama klasik soal anggota yang batal mendadak atau telat melunasi talangan.",
           "source": null
         },
         {
           "id": "slide-3",
           "type": "side_a",
           "label": "Tim kumpul dulu",
+          "campName": "Tim kumpul dulu",
           "points": [
             "Komitmen semua peserta jelas sejak awal sehingga risiko batal kecil.",
             "Tidak membebani arus kas satu orang dan bebas sungkan menagih teman."
           ],
-          "campName": "Tim kumpul dulu",
           "linkedOptionIds": [
             "A"
           ]
@@ -1394,11 +1392,11 @@
           "id": "slide-4",
           "type": "side_b",
           "label": "Tim ganti belakangan",
+          "campName": "Tim ganti belakangan",
           "points": [
             "Vila bagus di tanggal favorit cepat penuh, jadi harus segera dikunci.",
             "Nominal patungan sudah pasti sesuai invoice resmi dan promo masuk."
           ],
-          "campName": "Tim ganti belakangan",
           "linkedOptionIds": [
             "B"
           ]
@@ -1432,36 +1430,36 @@
       "pairRole": null,
       "question": "Kalau urusan patungan penginapan bareng, kamu lebih nyaman transfer kapan?",
       "research": {
+        "pemicuTerkini": "Libur panjang dan tren staycation rombongan sering memicu drama klasik soal anggota yang batal mendadak atau telat melunasi talangan.",
         "fakta": [],
+        "argumenPerOpsi": [
+          {
+            "optionId": "A",
+            "teamName": "Tim kumpul dulu",
+            "alasan": [
+              "Komitmen semua peserta jelas sejak awal sehingga risiko batal kecil.",
+              "Tidak membebani arus kas satu orang dan bebas sungkan menagih teman."
+            ]
+          },
+          {
+            "optionId": "B",
+            "teamName": "Tim ganti belakangan",
+            "alasan": [
+              "Vila bagus di tanggal favorit cepat penuh, jadi harus segera dikunci.",
+              "Nominal patungan sudah pasti sesuai invoice resmi dan promo masuk."
+            ]
+          }
+        ],
         "takeaway": [
           "Pasang tenggat transfer tegas di grup dan sepakati aturan batal sebelum bayar.",
           "Kalau ditalangi dulu, minta semua peserta kirim konfirmasi tertulis di grup."
         ],
-        "researchedAt": "2026-11-28T00:00:00.000Z",
-        "pemicuTerkini": "Libur panjang dan tren staycation rombongan sering memicu drama klasik soal anggota yang batal mendadak atau telat melunasi talangan.",
-        "argumenPerOpsi": [
-          {
-            "alasan": [
-              "Komitmen semua peserta jelas sejak awal sehingga risiko batal kecil.",
-              "Tidak membebani arus kas satu orang dan bebas sungkan menagih teman."
-            ],
-            "optionId": "A",
-            "teamName": "Tim kumpul dulu"
-          },
-          {
-            "alasan": [
-              "Vila bagus di tanggal favorit cepat penuh, jadi harus segera dikunci.",
-              "Nominal patungan sudah pasti sesuai invoice resmi dan promo masuk."
-            ],
-            "optionId": "B",
-            "teamName": "Tim ganti belakangan"
-          }
-        ]
+        "researchedAt": "2026-11-28T00:00:00.000Z"
       },
       "createdAt": "2026-11-29T04:26:14.068Z",
       "createdBy": "editorial-seed",
       "narrative": "Vila buat staycation bareng teman akhirnya ketemu! Ada yang lebih tenang kalau patungan dikumpulkan sebelum booking, ada juga yang santai ditalangi satu orang dulu baru ditransfer belakangan.",
-      "updatedAt": "2026-12-03T10:46:02.898Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "RINGAN",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k04@1x.webp",
@@ -1523,20 +1521,20 @@
         },
         {
           "id": "slide-2",
-          "body": "Pola kerja hybrid dan remote membuat keluhan soal rapat yang sebenarnya cukup lewat chat terus jadi obrolan pekerja kantoran.",
           "type": "why_debated",
           "label": "Konteks",
+          "body": "Pola kerja hybrid dan remote membuat keluhan soal rapat yang sebenarnya cukup lewat chat terus jadi obrolan pekerja kantoran.",
           "source": null
         },
         {
           "id": "slide-3",
           "type": "side_a",
           "label": "Tim chat grup",
+          "campName": "Tim chat grup",
           "points": [
             "Fokus kerja tidak terpotong karena tiap orang bisa balas di sela tugas.",
             "Semua update terdokumentasi tertulis sehingga gampang dicari ulang."
           ],
-          "campName": "Tim chat grup",
           "linkedOptionIds": [
             "A"
           ]
@@ -1545,11 +1543,11 @@
           "id": "slide-4",
           "type": "side_b",
           "label": "Tim ngobrol langsung",
+          "campName": "Tim ngobrol langsung",
           "points": [
             "Hambatan cepat terurai dalam sepuluh menit daripada chat saling tunggu.",
             "Nada bicara dan konteks lebih jelas sehingga minim salah tangkap."
           ],
-          "campName": "Tim ngobrol langsung",
           "linkedOptionIds": [
             "B"
           ]
@@ -1583,36 +1581,36 @@
       "pairRole": null,
       "question": "Untuk update rutin yang nggak darurat, kamu lebih milih lewat apa?",
       "research": {
+        "pemicuTerkini": "Pola kerja hybrid dan remote membuat keluhan soal rapat yang sebenarnya cukup lewat chat terus jadi obrolan pekerja kantoran.",
         "fakta": [],
+        "argumenPerOpsi": [
+          {
+            "optionId": "A",
+            "teamName": "Tim chat grup",
+            "alasan": [
+              "Fokus kerja tidak terpotong karena tiap orang bisa balas di sela tugas.",
+              "Semua update terdokumentasi tertulis sehingga gampang dicari ulang."
+            ]
+          },
+          {
+            "optionId": "B",
+            "teamName": "Tim ngobrol langsung",
+            "alasan": [
+              "Hambatan cepat terurai dalam sepuluh menit daripada chat saling tunggu.",
+              "Nada bicara dan konteks lebih jelas sehingga minim salah tangkap."
+            ]
+          }
+        ],
         "takeaway": [
           "Pakai chat untuk laporan satu arah, dan rapat singkat saat butuh keputusan cepat.",
           "Batasi rapat update maksimal 15 menit dengan agenda jelas agar tidak melebar."
         ],
-        "researchedAt": "2026-11-28T00:00:00.000Z",
-        "pemicuTerkini": "Pola kerja hybrid dan remote membuat keluhan soal rapat yang sebenarnya cukup lewat chat terus jadi obrolan pekerja kantoran.",
-        "argumenPerOpsi": [
-          {
-            "alasan": [
-              "Fokus kerja tidak terpotong karena tiap orang bisa balas di sela tugas.",
-              "Semua update terdokumentasi tertulis sehingga gampang dicari ulang."
-            ],
-            "optionId": "A",
-            "teamName": "Tim chat grup"
-          },
-          {
-            "alasan": [
-              "Hambatan cepat terurai dalam sepuluh menit daripada chat saling tunggu.",
-              "Nada bicara dan konteks lebih jelas sehingga minim salah tangkap."
-            ],
-            "optionId": "B",
-            "teamName": "Tim ngobrol langsung"
-          }
-        ]
+        "researchedAt": "2026-11-28T00:00:00.000Z"
       },
       "createdAt": "2026-11-29T04:25:14.068Z",
       "createdBy": "editorial-seed",
       "narrative": "Tim cuma butuh update soal mana kerjaan yang sudah beres dan mana yang lagi macet. Lewat chat bisa dibaca pas senggang, tapi meeting singkat bikin semua bisa langsung tanya-jawab.",
-      "updatedAt": "2026-12-03T10:46:02.898Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "RINGAN",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k05@1x.webp",
@@ -1674,20 +1672,20 @@
         },
         {
           "id": "slide-2",
-          "body": "Batas sehat antara jam kerja dan istirahat makin sering dibahas karena aplikasi chat kerja aktif seharian di ponsel pribadi.",
           "type": "why_debated",
           "label": "Konteks",
+          "body": "Batas sehat antara jam kerja dan istirahat makin sering dibahas karena aplikasi chat kerja aktif seharian di ponsel pribadi.",
           "source": null
         },
         {
           "id": "slide-3",
           "type": "side_a",
           "label": "Tim lepas beban",
+          "campName": "Tim lepas beban",
           "points": [
             "Detail penting tidak keburu lupa besok pagi saat agenda mulai padat.",
             "Bisa tulis catatan untuk dibalas besok jam kerja agar penerima santai."
           ],
-          "campName": "Tim lepas beban",
           "linkedOptionIds": [
             "A"
           ]
@@ -1696,11 +1694,11 @@
           "id": "slide-4",
           "type": "side_b",
           "label": "Tim tunggu pagi",
+          "campName": "Tim tunggu pagi",
           "points": [
             "Notifikasi kerja malam tetap bikin kepikiran meski tidak mendesak.",
             "Menghargai waktu istirahat rekan membantu budaya tim lebih sehat."
           ],
-          "campName": "Tim tunggu pagi",
           "linkedOptionIds": [
             "B"
           ]
@@ -1734,36 +1732,36 @@
       "pairRole": null,
       "question": "Kalau pesannya nggak mendesak, kapan biasanya kamu kirim?",
       "research": {
+        "pemicuTerkini": "Batas sehat antara jam kerja dan istirahat makin sering dibahas karena aplikasi chat kerja aktif seharian di ponsel pribadi.",
         "fakta": [],
+        "argumenPerOpsi": [
+          {
+            "optionId": "A",
+            "teamName": "Tim lepas beban",
+            "alasan": [
+              "Detail penting tidak keburu lupa besok pagi saat agenda mulai padat.",
+              "Bisa tulis catatan untuk dibalas besok jam kerja agar penerima santai."
+            ]
+          },
+          {
+            "optionId": "B",
+            "teamName": "Tim tunggu pagi",
+            "alasan": [
+              "Notifikasi kerja malam tetap bikin kepikiran meski tidak mendesak.",
+              "Menghargai waktu istirahat rekan membantu budaya tim lebih sehat."
+            ]
+          }
+        ],
         "takeaway": [
           "Pakai fitur jadwal kirim di chat atau email agar masuk tepat saat jam kantor.",
           "Jika terpaksa kirim malam, tulis \"balas besok aja\" di baris paling pertama."
         ],
-        "researchedAt": "2026-11-28T00:00:00.000Z",
-        "pemicuTerkini": "Batas sehat antara jam kerja dan istirahat makin sering dibahas karena aplikasi chat kerja aktif seharian di ponsel pribadi.",
-        "argumenPerOpsi": [
-          {
-            "alasan": [
-              "Detail penting tidak keburu lupa besok pagi saat agenda mulai padat.",
-              "Bisa tulis catatan untuk dibalas besok jam kerja agar penerima santai."
-            ],
-            "optionId": "A",
-            "teamName": "Tim lepas beban"
-          },
-          {
-            "alasan": [
-              "Notifikasi kerja malam tetap bikin kepikiran meski tidak mendesak.",
-              "Menghargai waktu istirahat rekan membantu budaya tim lebih sehat."
-            ],
-            "optionId": "B",
-            "teamName": "Tim tunggu pagi"
-          }
-        ]
+        "researchedAt": "2026-11-28T00:00:00.000Z"
       },
       "createdAt": "2026-11-29T04:24:14.068Z",
       "createdBy": "editorial-seed",
       "narrative": "Jam kantor sudah kelar, tapi kamu baru keinget satu hal buat rekan kerja, padahal jawabannya baru dibutuhin besok siang. Kirim sekarang mumpung ingat, atau tahan dulu biar nggak ganggu istirahatnya?",
-      "updatedAt": "2026-12-03T10:46:02.898Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "RINGAN",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k06@1x.webp",
@@ -1825,20 +1823,20 @@
         },
         {
           "id": "slide-2",
-          "body": "Banyak pelajar belajar bahasa asing mandiri lewat podcast dan aplikasi yang sudah menyediakan transkrip otomatis di layar.",
           "type": "why_debated",
           "label": "Konteks",
+          "body": "Banyak pelajar belajar bahasa asing mandiri lewat podcast dan aplikasi yang sudah menyediakan transkrip otomatis di layar.",
           "source": null
         },
         {
           "id": "slide-3",
           "type": "side_a",
           "label": "Tim sambil baca",
+          "campName": "Tim sambil baca",
           "points": [
             "Otak langsung mencocokkan bentuk tulisan kata dengan pelafalan asli.",
             "Lebih cepat paham alur cerita sehingga tidak mudah frustrasi di tengah."
           ],
-          "campName": "Tim sambil baca",
           "linkedOptionIds": [
             "A"
           ]
@@ -1847,11 +1845,11 @@
           "id": "slide-4",
           "type": "side_b",
           "label": "Tim tes kuping",
+          "campName": "Tim tes kuping",
           "points": [
             "Melatih telinga menangkap makna konteks seperti obrolan nyata.",
             "Kata yang gagal ditebak lebih nempel di ingatan saat dicek belakangan."
           ],
-          "campName": "Tim tes kuping",
           "linkedOptionIds": [
             "B"
           ]
@@ -1885,36 +1883,36 @@
       "pairRole": null,
       "question": "Pas mutar rekaman audio baru, kapan kamu mulai baca teksnya?",
       "research": {
+        "pemicuTerkini": "Banyak pelajar belajar bahasa asing mandiri lewat podcast dan aplikasi yang sudah menyediakan transkrip otomatis di layar.",
         "fakta": [],
+        "argumenPerOpsi": [
+          {
+            "optionId": "A",
+            "teamName": "Tim sambil baca",
+            "alasan": [
+              "Otak langsung mencocokkan bentuk tulisan kata dengan pelafalan asli.",
+              "Lebih cepat paham alur cerita sehingga tidak mudah frustrasi di tengah."
+            ]
+          },
+          {
+            "optionId": "B",
+            "teamName": "Tim tes kuping",
+            "alasan": [
+              "Melatih telinga menangkap makna konteks seperti obrolan nyata.",
+              "Kata yang gagal ditebak lebih nempel di ingatan saat dicek belakangan."
+            ]
+          }
+        ],
         "takeaway": [
           "Coba 3 putaran: dengar tanpa teks, ulangi sambil cek transkrip, lalu tutup lagi.",
           "Memperlambat audio sedikit membantu menangkap bunyi kata sambung yang cepat."
         ],
-        "researchedAt": "2026-11-28T00:00:00.000Z",
-        "pemicuTerkini": "Banyak pelajar belajar bahasa asing mandiri lewat podcast dan aplikasi yang sudah menyediakan transkrip otomatis di layar.",
-        "argumenPerOpsi": [
-          {
-            "alasan": [
-              "Otak langsung mencocokkan bentuk tulisan kata dengan pelafalan asli.",
-              "Lebih cepat paham alur cerita sehingga tidak mudah frustrasi di tengah."
-            ],
-            "optionId": "A",
-            "teamName": "Tim sambil baca"
-          },
-          {
-            "alasan": [
-              "Melatih telinga menangkap makna konteks seperti obrolan nyata.",
-              "Kata yang gagal ditebak lebih nempel di ingatan saat dicek belakangan."
-            ],
-            "optionId": "B",
-            "teamName": "Tim tes kuping"
-          }
-        ]
+        "researchedAt": "2026-11-28T00:00:00.000Z"
       },
       "createdAt": "2026-11-29T04:23:14.068Z",
       "createdBy": "editorial-seed",
       "narrative": "Pas lagi latihan listening, ada satu kalimat yang pelafalannya susah banget ketangkap. Transkrip teksnya memang ada, tapi kapan kamu membukanya bakal ngaruh ke cara belajarmu.",
-      "updatedAt": "2026-12-03T10:46:02.898Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "RINGAN",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k07@1x.webp",
@@ -1976,20 +1974,20 @@
         },
         {
           "id": "slide-2",
-          "body": "Banyak anak muda perantau mulai mendokumentasikan masakan rumahan orang tua agar cita rasa khas keluarga tetap bisa dibuat ulang.",
           "type": "why_debated",
           "label": "Konteks",
+          "body": "Banyak anak muda perantau mulai mendokumentasikan masakan rumahan orang tua agar cita rasa khas keluarga tetap bisa dibuat ulang.",
           "source": null
         },
         {
           "id": "slide-3",
           "type": "side_a",
           "label": "Tim catat detail",
+          "campName": "Tim catat detail",
           "points": [
             "Daftar bahan dan takaran langsung terbaca sekilas saat belanja.",
             "Praktis dibuka saat tangan sibuk memasak tanpa bolak-balik jeda video."
           ],
-          "campName": "Tim catat detail",
           "linkedOptionIds": [
             "A"
           ]
@@ -1998,11 +1996,11 @@
           "id": "slide-4",
           "type": "side_b",
           "label": "Tim rekam aksi",
+          "campName": "Tim rekam aksi",
           "points": [
             "Menangkap detail yang susah ditulis: warna tumisan, tekstur, dan api.",
             "Langsung terlihat ukuran \"secukupnya\" versi tangan orang tua sendiri."
           ],
-          "campName": "Tim rekam aksi",
           "linkedOptionIds": [
             "B"
           ]
@@ -2036,36 +2034,36 @@
       "pairRole": null,
       "question": "Kalau cuma bisa simpan satu versi resep andalan keluarga, kamu pilih format apa?",
       "research": {
+        "pemicuTerkini": "Banyak anak muda perantau mulai mendokumentasikan masakan rumahan orang tua agar cita rasa khas keluarga tetap bisa dibuat ulang.",
         "fakta": [],
+        "argumenPerOpsi": [
+          {
+            "optionId": "A",
+            "teamName": "Tim catat detail",
+            "alasan": [
+              "Daftar bahan dan takaran langsung terbaca sekilas saat belanja.",
+              "Praktis dibuka saat tangan sibuk memasak tanpa bolak-balik jeda video."
+            ]
+          },
+          {
+            "optionId": "B",
+            "teamName": "Tim rekam aksi",
+            "alasan": [
+              "Menangkap detail yang susah ditulis: warna tumisan, tekstur, dan api.",
+              "Langsung terlihat ukuran \"secukupnya\" versi tangan orang tua sendiri."
+            ]
+          }
+        ],
         "takeaway": [
           "Tuang bumbu ke sendok dulu sebelum masuk wajan agar takarannya bisa dicatat.",
           "Simpan salinan resep di cloud atau grup keluarga agar aman saat ganti HP."
         ],
-        "researchedAt": "2026-11-28T00:00:00.000Z",
-        "pemicuTerkini": "Banyak anak muda perantau mulai mendokumentasikan masakan rumahan orang tua agar cita rasa khas keluarga tetap bisa dibuat ulang.",
-        "argumenPerOpsi": [
-          {
-            "alasan": [
-              "Daftar bahan dan takaran langsung terbaca sekilas saat belanja.",
-              "Praktis dibuka saat tangan sibuk memasak tanpa bolak-balik jeda video."
-            ],
-            "optionId": "A",
-            "teamName": "Tim catat detail"
-          },
-          {
-            "alasan": [
-              "Menangkap detail yang susah ditulis: warna tumisan, tekstur, dan api.",
-              "Langsung terlihat ukuran \"secukupnya\" versi tangan orang tua sendiri."
-            ],
-            "optionId": "B",
-            "teamName": "Tim rekam aksi"
-          }
-        ]
+        "researchedAt": "2026-11-28T00:00:00.000Z"
       },
       "createdAt": "2026-11-29T04:22:14.068Z",
       "createdBy": "editorial-seed",
       "narrative": "Perkedel bikinan rumah teksturnya selalu pas, tapi pas ditanya resepnya jawabannya cuma \"seikhlasnya\" atau \"secukupnya\". Biar nggak hilang ditelan zaman, kamu mau abadikan cara bikinnya.",
-      "updatedAt": "2026-12-03T10:46:02.898Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "RINGAN",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k08@1x.webp",
@@ -2127,20 +2125,20 @@
         },
         {
           "id": "slide-2",
-          "body": "Platform streaming besar kini rutin merilis sulih suara bahasa Indonesia untuk film, anime, dan drama populer sejak hari pertama tayang.",
           "type": "why_debated",
           "label": "Konteks",
+          "body": "Platform streaming besar kini rutin merilis sulih suara bahasa Indonesia untuk film, anime, dan drama populer sejak hari pertama tayang.",
           "source": null
         },
         {
           "id": "slide-3",
           "type": "side_a",
           "label": "Tim audio original",
+          "campName": "Tim audio original",
           "points": [
             "Emosi, intonasi, dan kualitas akting suara asli terasa paling natural.",
             "Nuansa lelucon budaya tetap utuh sambil melatih telinga bahasa asing."
           ],
-          "campName": "Tim audio original",
           "linkedOptionIds": [
             "A"
           ]
@@ -2149,11 +2147,11 @@
           "id": "slide-4",
           "type": "side_b",
           "label": "Tim sulih suara",
+          "campName": "Tim sulih suara",
           "points": [
             "Mata fokus penuh ke visual dan ekspresi tanpa melirik teks bawah.",
             "Lebih santai diputar sambil makan, beberes rumah, atau bareng orang tua."
           ],
-          "campName": "Tim sulih suara",
           "linkedOptionIds": [
             "B"
           ]
@@ -2174,53 +2172,51 @@
       "options": [
         {
           "id": "A",
-          "label": "Subtitle",
-          "optionIcon": "sparkles"
+          "label": "Subtitle"
         },
         {
           "id": "B",
-          "label": "Dubbing Indonesia",
-          "optionIcon": "zap"
+          "label": "Dubbing Indonesia"
         }
       ],
       "category": "Hiburan",
       "pairRole": null,
       "question": "Kalau dua-duanya tersedia, versi mana yang langsung kamu putar?",
       "research": {
+        "pemicuTerkini": "Platform streaming besar kini rutin merilis sulih suara bahasa Indonesia untuk film, anime, dan drama populer sejak hari pertama tayang.",
         "fakta": [],
+        "argumenPerOpsi": [
+          {
+            "optionId": "A",
+            "teamName": "Tim audio original",
+            "alasan": [
+              "Emosi, intonasi, dan kualitas akting suara asli terasa paling natural.",
+              "Nuansa lelucon budaya tetap utuh sambil melatih telinga bahasa asing."
+            ]
+          },
+          {
+            "optionId": "B",
+            "teamName": "Tim sulih suara",
+            "alasan": [
+              "Mata fokus penuh ke visual dan ekspresi tanpa melirik teks bawah.",
+              "Lebih santai diputar sambil makan, beberes rumah, atau bareng orang tua."
+            ]
+          }
+        ],
         "takeaway": [
           "Atur ukuran dan latar subtitle di setelan aplikasi supaya mata tidak cepat lelah.",
           "Pada film animasi, gerak bibir dubbing lokal umumnya terasa lebih mulus."
         ],
-        "researchedAt": "2026-11-28T00:00:00.000Z",
-        "pemicuTerkini": "Platform streaming besar kini rutin merilis sulih suara bahasa Indonesia untuk film, anime, dan drama populer sejak hari pertama tayang.",
-        "argumenPerOpsi": [
-          {
-            "alasan": [
-              "Emosi, intonasi, dan kualitas akting suara asli terasa paling natural.",
-              "Nuansa lelucon budaya tetap utuh sambil melatih telinga bahasa asing."
-            ],
-            "optionId": "A",
-            "teamName": "Tim audio original"
-          },
-          {
-            "alasan": [
-              "Mata fokus penuh ke visual dan ekspresi tanpa melirik teks bawah.",
-              "Lebih santai diputar sambil makan, beberes rumah, atau bareng orang tua."
-            ],
-            "optionId": "B",
-            "teamName": "Tim sulih suara"
-          }
-        ]
+        "researchedAt": "2026-11-28T00:00:00.000Z"
       },
       "createdAt": "2026-11-29T04:21:14.068Z",
       "createdBy": "editorial-seed",
       "narrative": "Film yang mau kamu tonton punya opsi audio asli dan dubbing bahasa Indonesia. Ceritanya sama persis, tapi fokus matamu bisa beda antara baca teks bawah layar atau mantengin ekspresi aktornya.",
-      "updatedAt": "2026-12-03T10:46:02.898Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "RINGAN",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k09@1x.webp",
-      "impressions": 11,
+      "impressions": 12,
       "isSensitive": false,
       "isSponsored": false,
       "publishedAt": "2026-11-29T04:21:14.068Z",
@@ -2278,20 +2274,20 @@
         },
         {
           "id": "slide-2",
-          "body": "Fitur percepat video dan pesan suara makin sering dipakai penonton yang ingin menuntaskan obrolan panjang di sela waktu luang.",
           "type": "why_debated",
           "label": "Konteks",
+          "body": "Fitur percepat video dan pesan suara makin sering dipakai penonton yang ingin menuntaskan obrolan panjang di sela waktu luang.",
           "source": null
         },
         {
           "id": "slide-3",
           "type": "side_a",
           "label": "Tim nikmati alur",
+          "campName": "Tim nikmati alur",
           "points": [
             "Tempo bercerita, jeda komedi, dan suasana santai tetap terasa natural.",
             "Nyaman jadi teman kerja tanpa bikin kepala terasa diburu-buru."
           ],
-          "campName": "Tim nikmati alur",
           "linkedOptionIds": [
             "A"
           ]
@@ -2300,11 +2296,11 @@
           "id": "slide-4",
           "type": "side_b",
           "label": "Tim gaspol",
+          "campName": "Tim gaspol",
           "points": [
             "Video sejam selesai lebih cepat sehingga makin banyak topik tersimak.",
             "Tempo rapat menjaga fokus saat pembicara bertutur pelan dan banyak jeda."
           ],
-          "campName": "Tim gaspol",
           "linkedOptionIds": [
             "B"
           ]
@@ -2313,11 +2309,11 @@
           "id": "slide-5",
           "type": "side_c",
           "label": "Tim fleksibel",
+          "campName": "Tim fleksibel",
           "points": [
             "Intro dicepetin, lalu balik normal begitu masuk cerita inti yang seru.",
             "Menyesuaikan gaya bicara narasumber karena tidak semua enak dicepetin."
           ],
-          "campName": "Tim fleksibel",
           "linkedOptionIds": [
             "C"
           ]
@@ -2356,44 +2352,44 @@
       "pairRole": null,
       "question": "Biar makin asyik nonton video durasi panjang, kamu biasa atur kecepatannya gimana?",
       "research": {
+        "pemicuTerkini": "Fitur percepat video dan pesan suara makin sering dipakai penonton yang ingin menuntaskan obrolan panjang di sela waktu luang.",
         "fakta": [],
+        "argumenPerOpsi": [
+          {
+            "optionId": "A",
+            "teamName": "Tim nikmati alur",
+            "alasan": [
+              "Tempo bercerita, jeda komedi, dan suasana santai tetap terasa natural.",
+              "Nyaman jadi teman kerja tanpa bikin kepala terasa diburu-buru."
+            ]
+          },
+          {
+            "optionId": "B",
+            "teamName": "Tim gaspol",
+            "alasan": [
+              "Video sejam selesai lebih cepat sehingga makin banyak topik tersimak.",
+              "Tempo rapat menjaga fokus saat pembicara bertutur pelan dan banyak jeda."
+            ]
+          },
+          {
+            "optionId": "C",
+            "teamName": "Tim fleksibel",
+            "alasan": [
+              "Intro dicepetin, lalu balik normal begitu masuk cerita inti yang seru.",
+              "Menyesuaikan gaya bicara narasumber karena tidak semua enak dicepetin."
+            ]
+          }
+        ],
         "takeaway": [
           "Kecepatan 1.25x–1.5x umumnya masih nyaman dicerna; di atas 2x detail mudah lewat.",
           "Di YouTube, tahan layar atau spasi untuk percepat 2x sementara tanpa ubah setelan."
         ],
-        "researchedAt": "2026-11-28T00:00:00.000Z",
-        "pemicuTerkini": "Fitur percepat video dan pesan suara makin sering dipakai penonton yang ingin menuntaskan obrolan panjang di sela waktu luang.",
-        "argumenPerOpsi": [
-          {
-            "alasan": [
-              "Tempo bercerita, jeda komedi, dan suasana santai tetap terasa natural.",
-              "Nyaman jadi teman kerja tanpa bikin kepala terasa diburu-buru."
-            ],
-            "optionId": "A",
-            "teamName": "Tim nikmati alur"
-          },
-          {
-            "alasan": [
-              "Video sejam selesai lebih cepat sehingga makin banyak topik tersimak.",
-              "Tempo rapat menjaga fokus saat pembicara bertutur pelan dan banyak jeda."
-            ],
-            "optionId": "B",
-            "teamName": "Tim gaspol"
-          },
-          {
-            "alasan": [
-              "Intro dicepetin, lalu balik normal begitu masuk cerita inti yang seru.",
-              "Menyesuaikan gaya bicara narasumber karena tidak semua enak dicepetin."
-            ],
-            "optionId": "C",
-            "teamName": "Tim fleksibel"
-          }
-        ]
+        "researchedAt": "2026-11-28T00:00:00.000Z"
       },
       "createdAt": "2026-11-29T04:20:14.068Z",
       "createdBy": "editorial-seed",
       "narrative": "Podcast atau video obrolan yang ditunggu-tunggu akhirnya tayang! Topiknya seru abis, tapi pembicaranya ngomong pelan dan banyak jeda.",
-      "updatedAt": "2026-12-03T10:46:02.898Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "RINGAN",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k10@1x.webp",
@@ -2455,15 +2451,15 @@
         },
         {
           "id": "slide-2",
-          "body": "Survei Jakpat mencatat 71%–79% konsumen muda Indonesia menjadikan diskon langsung sebagai pemicu utama checkout.",
           "type": "why_debated",
           "label": "Konteks",
+          "body": "Survei Jakpat mencatat 71%–79% konsumen muda Indonesia menjadikan diskon langsung sebagai pemicu utama checkout.",
           "source": "Jakpat via Katadata, 2025",
           "sources": [
             {
-              "url": "https://katadata.co.id/",
               "nama": "Jakpat via Katadata",
-              "tahun": "2025"
+              "tahun": "2025",
+              "url": "https://katadata.co.id/"
             }
           ]
         },
@@ -2471,11 +2467,11 @@
           "id": "slide-3",
           "type": "side_a",
           "label": "Tim hemat sekarang",
+          "campName": "Tim hemat sekarang",
           "points": [
             "Total bayar hari ini langsung turun tanpa harus belanja lagi nanti.",
             "Bebas risiko poin kedaluwarsa atau lupa dipakai di toko yang sama."
           ],
-          "campName": "Tim hemat sekarang",
           "linkedOptionIds": [
             "A"
           ]
@@ -2484,11 +2480,11 @@
           "id": "slide-4",
           "type": "side_b",
           "label": "Tim nabung poin",
+          "campName": "Tim nabung poin",
           "points": [
             "Kalau rutin belanja di aplikasi sama, poin terasa seperti tabungan.",
             "Tumpukan poin bisa digabung promo lain saat belanja bulanan."
           ],
-          "campName": "Tim nabung poin",
           "linkedOptionIds": [
             "B"
           ]
@@ -2497,11 +2493,11 @@
           "id": "slide-5",
           "type": "side_c",
           "label": "Tim skip promo",
+          "campName": "Tim skip promo",
           "points": [
             "Malas klaim voucher atau daftar member demi potongan yang terasa kecil.",
             "Ingin checkout cepat dan nggak mau terdorong belanja ulang demi poin."
           ],
-          "campName": "Tim skip promo",
           "linkedOptionIds": [
             "C"
           ]
@@ -2540,57 +2536,57 @@
       "pairRole": null,
       "question": "Kalau cuma boleh ambil satu, promo mana yang paling menggoda buatmu?",
       "research": {
+        "pemicuTerkini": "Platform belanja terus menguji potongan harga langsung dibanding koin loyalitas untuk mendorong checkout.",
         "fakta": [
           {
-            "url": "https://katadata.co.id",
             "teks": "Survei Jakpat mencatat 71%–79% konsumen muda Indonesia menjadikan diskon langsung sebagai pemicu utama checkout.",
+            "sumber": "Jakpat via Katadata",
             "tahun": "2025",
-            "sumber": "Jakpat via Katadata"
+            "url": "https://katadata.co.id"
           },
           {
-            "url": "https://jakpat.net",
             "teks": "Cashback poin lebih efektif memicu belanja ulang karena pembeli enggan membiarkan poinnya hangus.",
+            "sumber": "Jakpat",
             "tahun": "2025",
-            "sumber": "Jakpat"
+            "url": "https://jakpat.net"
+          }
+        ],
+        "argumenPerOpsi": [
+          {
+            "optionId": "A",
+            "teamName": "Tim hemat sekarang",
+            "alasan": [
+              "Total bayar hari ini langsung turun tanpa harus belanja lagi nanti.",
+              "Bebas risiko poin kedaluwarsa atau lupa dipakai di toko yang sama."
+            ]
+          },
+          {
+            "optionId": "B",
+            "teamName": "Tim nabung poin",
+            "alasan": [
+              "Kalau rutin belanja di aplikasi sama, poin terasa seperti tabungan.",
+              "Tumpukan poin bisa digabung promo lain saat belanja bulanan."
+            ]
+          },
+          {
+            "optionId": "C",
+            "teamName": "Tim skip promo",
+            "alasan": [
+              "Malas klaim voucher atau daftar member demi potongan yang terasa kecil.",
+              "Ingin checkout cepat dan nggak mau terdorong belanja ulang demi poin."
+            ]
           }
         ],
         "takeaway": [
           "Diskon langsung lebih fleksibel daripada poin setara karena bebas tanggal hangus.",
           "Jika pilih poin, cek masa berlaku dan batas pemakaian maksimal per transaksi."
         ],
-        "researchedAt": "2026-11-28T00:00:00.000Z",
-        "pemicuTerkini": "Platform belanja terus menguji potongan harga langsung dibanding koin loyalitas untuk mendorong checkout.",
-        "argumenPerOpsi": [
-          {
-            "alasan": [
-              "Total bayar hari ini langsung turun tanpa harus belanja lagi nanti.",
-              "Bebas risiko poin kedaluwarsa atau lupa dipakai di toko yang sama."
-            ],
-            "optionId": "A",
-            "teamName": "Tim hemat sekarang"
-          },
-          {
-            "alasan": [
-              "Kalau rutin belanja di aplikasi sama, poin terasa seperti tabungan.",
-              "Tumpukan poin bisa digabung promo lain saat belanja bulanan."
-            ],
-            "optionId": "B",
-            "teamName": "Tim nabung poin"
-          },
-          {
-            "alasan": [
-              "Malas klaim voucher atau daftar member demi potongan yang terasa kecil.",
-              "Ingin checkout cepat dan nggak mau terdorong belanja ulang demi poin."
-            ],
-            "optionId": "C",
-            "teamName": "Tim skip promo"
-          }
-        ]
+        "researchedAt": "2026-11-28T00:00:00.000Z"
       },
       "createdAt": "2026-11-29T04:19:14.068Z",
       "createdBy": "editorial-seed",
       "narrative": "Anggap total belanjaanmu pas Rp100.000 tanpa syarat tambahan. Kamu ditawari diskon langsung Rp10.000 hari ini, atau poin Rp10.000 buat belanja berikutnya.",
-      "updatedAt": "2026-12-03T10:46:02.898Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "INSIGHT",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k11@1x.webp",
@@ -2652,15 +2648,15 @@
         },
         {
           "id": "slide-2",
-          "body": "Riset Katadata dan Jakpat mencatat diskon langsung dan gratis ongkir masih mendominasi checkout e-commerce Indonesia.",
           "type": "why_debated",
           "label": "Konteks",
+          "body": "Riset Katadata dan Jakpat mencatat diskon langsung dan gratis ongkir masih mendominasi checkout e-commerce Indonesia.",
           "source": "Katadata & Jakpat, 2025",
           "sources": [
             {
-              "url": "https://katadata.co.id/",
               "nama": "Katadata & Jakpat",
-              "tahun": "2025"
+              "tahun": "2025",
+              "url": "https://katadata.co.id/"
             }
           ]
         },
@@ -2668,11 +2664,11 @@
           "id": "slide-3",
           "type": "side_a",
           "label": "Tim pakai potongan",
+          "campName": "Tim pakai potongan",
           "points": [
             "Langsung pilih voucher yang memangkas total bayar di layar akhir.",
             "Tidak mau pusing kapan lagi belanja di aplikasi yang sama."
           ],
-          "campName": "Tim pakai potongan",
           "linkedOptionIds": [
             "A"
           ]
@@ -2681,11 +2677,11 @@
           "id": "slide-4",
           "type": "side_b",
           "label": "Tim ambil poin",
+          "campName": "Tim ambil poin",
           "points": [
             "Kuota cashback poin sering masih ada saat diskon langsung habis.",
             "Biasa kumpulkan koin untuk bayar pulsa, listrik, atau belanja rutin."
           ],
-          "campName": "Tim ambil poin",
           "linkedOptionIds": [
             "B"
           ]
@@ -2694,11 +2690,11 @@
           "id": "slide-5",
           "type": "side_c",
           "label": "Tim tanpa promo",
+          "campName": "Tim tanpa promo",
           "points": [
             "Buru-buru beli barang mendesak jadi langsung bayar tanpa cek voucher.",
             "Syarat minimal belanja atau metode bayar voucher tidak cocok."
           ],
-          "campName": "Tim tanpa promo",
           "linkedOptionIds": [
             "C"
           ]
@@ -2707,11 +2703,11 @@
           "id": "slide-6",
           "type": "side_d",
           "label": "Tim lupa promo",
+          "campName": "Tim lupa promo",
           "points": [
             "Marketplace memasang voucher otomatis sehingga lupa jenis promonya.",
             "Belum menemui kedua opsi promo bersamaan dalam sebulan terakhir."
           ],
-          "campName": "Tim lupa promo",
           "linkedOptionIds": [
             "D"
           ]
@@ -2755,65 +2751,65 @@
       "pairRole": null,
       "question": "Pas kejadian itu, opsi mana yang akhirnya kamu klik?",
       "research": {
+        "pemicuTerkini": "Kuota harian dan voucher otomatis di checkout sering bikin promo terpilih berbeda dari niat awal.",
         "fakta": [
           {
-            "url": "https://katadata.co.id",
             "teks": "Riset Katadata dan Jakpat mencatat diskon langsung dan gratis ongkir masih mendominasi checkout e-commerce Indonesia.",
+            "sumber": "Katadata & Jakpat",
             "tahun": "2025",
-            "sumber": "Katadata & Jakpat"
+            "url": "https://katadata.co.id"
           },
           {
-            "url": "https://goodstats.id",
             "teks": "Cashback poin sering jadi pilihan saat kuota voucher diskon langsung habis atau terbatas metode bayar.",
+            "sumber": "GoodStats",
             "tahun": "2025",
-            "sumber": "GoodStats"
+            "url": "https://goodstats.id"
+          }
+        ],
+        "argumenPerOpsi": [
+          {
+            "optionId": "A",
+            "teamName": "Tim pakai potongan",
+            "alasan": [
+              "Langsung pilih voucher yang memangkas total bayar di layar akhir.",
+              "Tidak mau pusing kapan lagi belanja di aplikasi yang sama."
+            ]
+          },
+          {
+            "optionId": "B",
+            "teamName": "Tim ambil poin",
+            "alasan": [
+              "Kuota cashback poin sering masih ada saat diskon langsung habis.",
+              "Biasa kumpulkan koin untuk bayar pulsa, listrik, atau belanja rutin."
+            ]
+          },
+          {
+            "optionId": "C",
+            "teamName": "Tim tanpa promo",
+            "alasan": [
+              "Buru-buru beli barang mendesak jadi langsung bayar tanpa cek voucher.",
+              "Syarat minimal belanja atau metode bayar voucher tidak cocok."
+            ]
+          },
+          {
+            "optionId": "D",
+            "teamName": "Tim lupa promo",
+            "alasan": [
+              "Marketplace memasang voucher otomatis sehingga lupa jenis promonya.",
+              "Belum menemui kedua opsi promo bersamaan dalam sebulan terakhir."
+            ]
           }
         ],
         "takeaway": [
           "Bandingkan total akhir plus ongkir, karena gratis ongkir sering lebih hemat dari diskon kecil.",
           "Cek ulang voucher otomatis sebelum bayar; voucher toko kadang lebih murah."
         ],
-        "researchedAt": "2026-11-28T00:00:00.000Z",
-        "pemicuTerkini": "Kuota harian dan voucher otomatis di checkout sering bikin promo terpilih berbeda dari niat awal.",
-        "argumenPerOpsi": [
-          {
-            "alasan": [
-              "Langsung pilih voucher yang memangkas total bayar di layar akhir.",
-              "Tidak mau pusing kapan lagi belanja di aplikasi yang sama."
-            ],
-            "optionId": "A",
-            "teamName": "Tim pakai potongan"
-          },
-          {
-            "alasan": [
-              "Kuota cashback poin sering masih ada saat diskon langsung habis.",
-              "Biasa kumpulkan koin untuk bayar pulsa, listrik, atau belanja rutin."
-            ],
-            "optionId": "B",
-            "teamName": "Tim ambil poin"
-          },
-          {
-            "alasan": [
-              "Buru-buru beli barang mendesak jadi langsung bayar tanpa cek voucher.",
-              "Syarat minimal belanja atau metode bayar voucher tidak cocok."
-            ],
-            "optionId": "C",
-            "teamName": "Tim tanpa promo"
-          },
-          {
-            "alasan": [
-              "Marketplace memasang voucher otomatis sehingga lupa jenis promonya.",
-              "Belum menemui kedua opsi promo bersamaan dalam sebulan terakhir."
-            ],
-            "optionId": "D",
-            "teamName": "Tim lupa promo"
-          }
-        ]
+        "researchedAt": "2026-11-28T00:00:00.000Z"
       },
       "createdAt": "2026-11-29T04:18:14.068Z",
       "createdBy": "editorial-seed",
       "narrative": "Niat di awal kadang beda sama kenyataan pas checkout. Coba ingat belanja online terakhirmu dalam 30 hari terakhir saat diskon langsung dan cashback poin sama-sama muncul.",
-      "updatedAt": "2026-12-03T10:46:02.898Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "INSIGHT",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k12@1x.webp",
@@ -2875,15 +2871,15 @@
         },
         {
           "id": "slide-2",
-          "body": "Survei Populix mencatat 42% Gen Z dan Milenial memisahkan pos tabungan, namun 31% masih sering belanja impulsif.",
           "type": "why_debated",
           "label": "Konteks",
+          "body": "Survei Populix mencatat 42% Gen Z dan Milenial memisahkan pos tabungan, namun 31% masih sering belanja impulsif.",
           "source": "Populix via Katadata, 2025",
           "sources": [
             {
-              "url": "https://katadata.co.id/",
               "nama": "Populix via Katadata",
-              "tahun": "2025"
+              "tahun": "2025",
+              "url": "https://katadata.co.id/"
             }
           ]
         },
@@ -2891,11 +2887,11 @@
           "id": "slide-3",
           "type": "side_a",
           "label": "Tim catat manual",
+          "campName": "Tim catat manual",
           "points": [
             "Jajan tunai seperti parkir dan warung ikut tercatat rapi.",
             "Menulis nominal sendiri bikin cepat sadar saat mulai boros."
           ],
-          "campName": "Tim catat manual",
           "linkedOptionIds": [
             "A"
           ]
@@ -2904,11 +2900,11 @@
           "id": "slide-4",
           "type": "side_b",
           "label": "Tim cek riwayat",
+          "campName": "Tim cek riwayat",
           "points": [
             "Otomatis terekam tanpa repot input tiap habis scan QRIS.",
             "Aplikasi bank dan e-wallet sudah punya ringkasan kategori belanja."
           ],
-          "campName": "Tim cek riwayat",
           "linkedOptionIds": [
             "B"
           ]
@@ -2917,11 +2913,11 @@
           "id": "slide-5",
           "type": "side_c",
           "label": "Tim kombinasi",
+          "campName": "Tim kombinasi",
           "points": [
             "Riwayat aplikasi merekam nontunai, catatan menambal jajan tunai.",
             "Evaluasi mingguan akurat tanpa dana hilang tanpa jejak."
           ],
-          "campName": "Tim kombinasi",
           "linkedOptionIds": [
             "C"
           ]
@@ -2930,11 +2926,11 @@
           "id": "slide-6",
           "type": "side_d",
           "label": "Tim tutup mata",
+          "campName": "Tim tutup mata",
           "points": [
             "Asal tabungan sudah disisihkan di awal, sisa jajan dinikmati saja.",
             "Lebih tenang tidak melihat total jajan kecil yang sudah keluar."
           ],
-          "campName": "Tim tutup mata",
           "linkedOptionIds": [
             "D"
           ]
@@ -2978,65 +2974,65 @@
       "pairRole": null,
       "question": "Kalau mau ngecek total pengeluaran jajanmu, cara andalan mana yang bakal kamu pakai?",
       "research": {
+        "pemicuTerkini": "Transaksi QRIS dan e-wallet yang serba cepat bikin jajan harian baru terasa besarnya di akhir pekan.",
         "fakta": [
           {
-            "url": "https://katadata.co.id",
             "teks": "Survei Populix mencatat 42% Gen Z dan Milenial memisahkan pos tabungan, namun 31% masih sering belanja impulsif.",
+            "sumber": "Populix via Katadata",
             "tahun": "2025",
-            "sumber": "Populix via Katadata"
+            "url": "https://katadata.co.id"
           },
           {
-            "url": "https://ojk.go.id",
             "teks": "Survei Nasional OJK–BPS mencatat indeks literasi keuangan Indonesia berada di kisaran 65%–66%.",
+            "sumber": "OJK & BPS",
             "tahun": "2025",
-            "sumber": "OJK & BPS"
+            "url": "https://ojk.go.id"
+          }
+        ],
+        "argumenPerOpsi": [
+          {
+            "optionId": "A",
+            "teamName": "Tim catat manual",
+            "alasan": [
+              "Jajan tunai seperti parkir dan warung ikut tercatat rapi.",
+              "Menulis nominal sendiri bikin cepat sadar saat mulai boros."
+            ]
+          },
+          {
+            "optionId": "B",
+            "teamName": "Tim cek riwayat",
+            "alasan": [
+              "Otomatis terekam tanpa repot input tiap habis scan QRIS.",
+              "Aplikasi bank dan e-wallet sudah punya ringkasan kategori belanja."
+            ]
+          },
+          {
+            "optionId": "C",
+            "teamName": "Tim kombinasi",
+            "alasan": [
+              "Riwayat aplikasi merekam nontunai, catatan menambal jajan tunai.",
+              "Evaluasi mingguan akurat tanpa dana hilang tanpa jejak."
+            ]
+          },
+          {
+            "optionId": "D",
+            "teamName": "Tim tutup mata",
+            "alasan": [
+              "Asal tabungan sudah disisihkan di awal, sisa jajan dinikmati saja.",
+              "Lebih tenang tidak melihat total jajan kecil yang sudah keluar."
+            ]
           }
         ],
         "takeaway": [
           "Pisahkan satu e-wallet khusus jajan mingguan agar batasnya langsung kelihatan.",
           "Luangkan lima menit tiap Minggu malam cek mutasi untuk rem belanja impulsif."
         ],
-        "researchedAt": "2026-11-28T00:00:00.000Z",
-        "pemicuTerkini": "Transaksi QRIS dan e-wallet yang serba cepat bikin jajan harian baru terasa besarnya di akhir pekan.",
-        "argumenPerOpsi": [
-          {
-            "alasan": [
-              "Jajan tunai seperti parkir dan warung ikut tercatat rapi.",
-              "Menulis nominal sendiri bikin cepat sadar saat mulai boros."
-            ],
-            "optionId": "A",
-            "teamName": "Tim catat manual"
-          },
-          {
-            "alasan": [
-              "Otomatis terekam tanpa repot input tiap habis scan QRIS.",
-              "Aplikasi bank dan e-wallet sudah punya ringkasan kategori belanja."
-            ],
-            "optionId": "B",
-            "teamName": "Tim cek riwayat"
-          },
-          {
-            "alasan": [
-              "Riwayat aplikasi merekam nontunai, catatan menambal jajan tunai.",
-              "Evaluasi mingguan akurat tanpa dana hilang tanpa jejak."
-            ],
-            "optionId": "C",
-            "teamName": "Tim kombinasi"
-          },
-          {
-            "alasan": [
-              "Asal tabungan sudah disisihkan di awal, sisa jajan dinikmati saja.",
-              "Lebih tenang tidak melihat total jajan kecil yang sudah keluar."
-            ],
-            "optionId": "D",
-            "teamName": "Tim tutup mata"
-          }
-        ]
+        "researchedAt": "2026-11-28T00:00:00.000Z"
       },
       "createdAt": "2026-11-29T04:17:14.068Z",
       "createdBy": "editorial-seed",
       "narrative": "Lagi penasaran seberapa banyak uang yang lari buat jajan dan ngopi selama seminggu. Ada yang rajin nyatet manual, ada juga yang tinggal scroll riwayat transaksi di aplikasi.",
-      "updatedAt": "2026-12-03T10:46:02.898Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "INSIGHT",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k13@1x.webp",
@@ -3098,15 +3094,15 @@
         },
         {
           "id": "slide-2",
-          "body": "Riset Katadata mencatat 74% belanja bulanan anak muda untuk kebutuhan pokok dan 17% untuk gaya hidup termasuk jajan.",
           "type": "why_debated",
           "label": "Konteks",
+          "body": "Riset Katadata mencatat 74% belanja bulanan anak muda untuk kebutuhan pokok dan 17% untuk gaya hidup termasuk jajan.",
           "source": "Katadata Insight Center, 2025",
           "sources": [
             {
-              "url": "https://katadata.co.id/",
               "nama": "Katadata Insight Center",
-              "tahun": "2025"
+              "tahun": "2025",
+              "url": "https://katadata.co.id/"
             }
           ]
         },
@@ -3114,11 +3110,11 @@
           "id": "slide-3",
           "type": "side_a",
           "label": "Tim pakai catatan",
+          "campName": "Tim pakai catatan",
           "points": [
             "Sudah rutin buka aplikasi pencatat atau spreadsheet tiap malam.",
             "Lebih gampang memantau pos jajan terpisah dari tagihan bulanan."
           ],
-          "campName": "Tim pakai catatan",
           "linkedOptionIds": [
             "A"
           ]
@@ -3127,11 +3123,11 @@
           "id": "slide-4",
           "type": "side_b",
           "label": "Tim lihat riwayat",
+          "campName": "Tim lihat riwayat",
           "points": [
             "Paling realistis saat sibuk karena tinggal cek riwayat m-banking.",
             "Cukup pantau sisa saldo dan transaksi terbesar tujuh hari terakhir."
           ],
-          "campName": "Tim lihat riwayat",
           "linkedOptionIds": [
             "B"
           ]
@@ -3140,11 +3136,11 @@
           "id": "slide-5",
           "type": "side_c",
           "label": "Tim cocokkan data",
+          "campName": "Tim cocokkan data",
           "points": [
             "Cocokkan catatan dengan mutasi mencegah biaya admin terlewat.",
             "Bantu susun anggaran minggu berikutnya dengan angka presisi."
           ],
-          "campName": "Tim cocokkan data",
           "linkedOptionIds": [
             "C"
           ]
@@ -3153,11 +3149,11 @@
           "id": "slide-6",
           "type": "side_d",
           "label": "Tim nggak ngecek",
+          "campName": "Tim nggak ngecek",
           "points": [
             "Jadwal pekan ini terlalu padat sehingga lupa rekap pengeluaran.",
             "Baru benar-benar cek rincian belanja mendekati tanggal gajian."
           ],
-          "campName": "Tim nggak ngecek",
           "linkedOptionIds": [
             "D"
           ]
@@ -3201,65 +3197,65 @@
       "pairRole": null,
       "question": "Dalam seminggu terakhir, gimana caramu ngecek total jajanmu?",
       "research": {
+        "pemicuTerkini": "Kesibukan harian sering bikin niat mengevaluasi pengeluaran mingguan tertunda sampai saldo menipis.",
         "fakta": [
           {
-            "url": "https://katadata.co.id",
             "teks": "Riset Katadata mencatat 74% belanja bulanan anak muda untuk kebutuhan pokok dan 17% untuk gaya hidup termasuk jajan.",
+            "sumber": "Katadata Insight Center",
             "tahun": "2025",
-            "sumber": "Katadata Insight Center"
+            "url": "https://katadata.co.id"
           },
           {
-            "url": "https://goodstats.id",
             "teks": "Laporan Jakpat mencatat pengguna muda makin mengandalkan riwayat e-wallet untuk memantau arus kas harian.",
+            "sumber": "Jakpat via GoodStats",
             "tahun": "2025",
-            "sumber": "Jakpat via GoodStats"
+            "url": "https://goodstats.id"
+          }
+        ],
+        "argumenPerOpsi": [
+          {
+            "optionId": "A",
+            "teamName": "Tim pakai catatan",
+            "alasan": [
+              "Sudah rutin buka aplikasi pencatat atau spreadsheet tiap malam.",
+              "Lebih gampang memantau pos jajan terpisah dari tagihan bulanan."
+            ]
+          },
+          {
+            "optionId": "B",
+            "teamName": "Tim lihat riwayat",
+            "alasan": [
+              "Paling realistis saat sibuk karena tinggal cek riwayat m-banking.",
+              "Cukup pantau sisa saldo dan transaksi terbesar tujuh hari terakhir."
+            ]
+          },
+          {
+            "optionId": "C",
+            "teamName": "Tim cocokkan data",
+            "alasan": [
+              "Cocokkan catatan dengan mutasi mencegah biaya admin terlewat.",
+              "Bantu susun anggaran minggu berikutnya dengan angka presisi."
+            ]
+          },
+          {
+            "optionId": "D",
+            "teamName": "Tim nggak ngecek",
+            "alasan": [
+              "Jadwal pekan ini terlalu padat sehingga lupa rekap pengeluaran.",
+              "Baru benar-benar cek rincian belanja mendekati tanggal gajian."
+            ]
           }
         ],
         "takeaway": [
           "Aktifkan ringkasan pengeluaran mingguan di bank digital agar terpantau otomatis.",
           "Cek 3 transaksi jajan terbesar minggu ini untuk menemukan kebocoran tercepat."
         ],
-        "researchedAt": "2026-11-28T00:00:00.000Z",
-        "pemicuTerkini": "Kesibukan harian sering bikin niat mengevaluasi pengeluaran mingguan tertunda sampai saldo menipis.",
-        "argumenPerOpsi": [
-          {
-            "alasan": [
-              "Sudah rutin buka aplikasi pencatat atau spreadsheet tiap malam.",
-              "Lebih gampang memantau pos jajan terpisah dari tagihan bulanan."
-            ],
-            "optionId": "A",
-            "teamName": "Tim pakai catatan"
-          },
-          {
-            "alasan": [
-              "Paling realistis saat sibuk karena tinggal cek riwayat m-banking.",
-              "Cukup pantau sisa saldo dan transaksi terbesar tujuh hari terakhir."
-            ],
-            "optionId": "B",
-            "teamName": "Tim lihat riwayat"
-          },
-          {
-            "alasan": [
-              "Cocokkan catatan dengan mutasi mencegah biaya admin terlewat.",
-              "Bantu susun anggaran minggu berikutnya dengan angka presisi."
-            ],
-            "optionId": "C",
-            "teamName": "Tim cocokkan data"
-          },
-          {
-            "alasan": [
-              "Jadwal pekan ini terlalu padat sehingga lupa rekap pengeluaran.",
-              "Baru benar-benar cek rincian belanja mendekati tanggal gajian."
-            ],
-            "optionId": "D",
-            "teamName": "Tim nggak ngecek"
-          }
-        ]
+        "researchedAt": "2026-11-28T00:00:00.000Z"
       },
       "createdAt": "2026-11-29T04:16:14.068Z",
       "createdBy": "editorial-seed",
       "narrative": "Coba flashback 7 hari ke belakang. Sempat nggak kamu ngejumlahin pengeluaran jajan dari catatan, ngecek mutasi e-wallet/m-banking, atau dibiarin lewat gitu aja?",
-      "updatedAt": "2026-12-03T10:46:02.898Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "INSIGHT",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k14@1x.webp",
@@ -3321,20 +3317,20 @@
         },
         {
           "id": "slide-2",
-          "body": "Integrasi KRL, MRT, LRT, dan bus kota memberi komuter pilihan nyata antara hemat waktu dan nyaman tanpa pindah armada.",
           "type": "why_debated",
           "label": "Konteks",
+          "body": "Integrasi KRL, MRT, LRT, dan bus kota memberi komuter pilihan nyata antara hemat waktu dan nyaman tanpa pindah armada.",
           "source": null
         },
         {
           "id": "slide-3",
           "type": "side_a",
           "label": "Tim kejar waktu",
+          "campName": "Tim kejar waktu",
           "points": [
             "Hemat 10 menit sekali jalan berarti hemat hampir 1,5 jam seminggu.",
             "Cocok saat mengejar jam masuk kantor, rapat pagi, atau janji ketat."
           ],
-          "campName": "Tim kejar waktu",
           "linkedOptionIds": [
             "A"
           ]
@@ -3343,11 +3339,11 @@
           "id": "slide-4",
           "type": "side_b",
           "label": "Tim anti ribet",
+          "campName": "Tim anti ribet",
           "points": [
             "Bisa duduk tenang membaca atau istirahat tanpa naik-turun tangga.",
             "Aman dari antre panjang saat transit, terutama saat bawa tas berat."
           ],
-          "campName": "Tim anti ribet",
           "linkedOptionIds": [
             "B"
           ]
@@ -3381,36 +3377,36 @@
       "pairRole": null,
       "question": "Kalau lagi di posisi ini, rute mana yang kamu pilih?",
       "research": {
+        "pemicuTerkini": "Integrasi KRL, MRT, LRT, dan bus kota memberi komuter pilihan nyata antara hemat waktu dan nyaman tanpa pindah armada.",
         "fakta": [],
+        "argumenPerOpsi": [
+          {
+            "optionId": "A",
+            "teamName": "Tim kejar waktu",
+            "alasan": [
+              "Hemat 10 menit sekali jalan berarti hemat hampir 1,5 jam seminggu.",
+              "Cocok saat mengejar jam masuk kantor, rapat pagi, atau janji ketat."
+            ]
+          },
+          {
+            "optionId": "B",
+            "teamName": "Tim anti ribet",
+            "alasan": [
+              "Bisa duduk tenang membaca atau istirahat tanpa naik-turun tangga.",
+              "Aman dari antre panjang saat transit, terutama saat bawa tas berat."
+            ]
+          }
+        ],
         "takeaway": [
           "Saat jam sibuk, rute transit berisiko nambah waktu tunggu jika ketinggalan sambungan.",
           "Banyak komuter pilih cepat saat berangkat pagi, dan langsung saat pulang kerja."
         ],
-        "researchedAt": "2026-11-28T00:00:00.000Z",
-        "pemicuTerkini": "Integrasi KRL, MRT, LRT, dan bus kota memberi komuter pilihan nyata antara hemat waktu dan nyaman tanpa pindah armada.",
-        "argumenPerOpsi": [
-          {
-            "alasan": [
-              "Hemat 10 menit sekali jalan berarti hemat hampir 1,5 jam seminggu.",
-              "Cocok saat mengejar jam masuk kantor, rapat pagi, atau janji ketat."
-            ],
-            "optionId": "A",
-            "teamName": "Tim kejar waktu"
-          },
-          {
-            "alasan": [
-              "Bisa duduk tenang membaca atau istirahat tanpa naik-turun tangga.",
-              "Aman dari antre panjang saat transit, terutama saat bawa tas berat."
-            ],
-            "optionId": "B",
-            "teamName": "Tim anti ribet"
-          }
-        ]
+        "researchedAt": "2026-11-28T00:00:00.000Z"
       },
       "createdAt": "2026-11-29T04:15:14.068Z",
       "createdBy": "editorial-seed",
       "narrative": "Ada dua rute dengan ongkos dan jarak jalan kaki yang identik. Rute pertama cuma 35 menit tapi sekali transit, rute kedua 45 menit tapi duduk anteng tanpa pindah kendaraan.",
-      "updatedAt": "2026-12-03T10:46:02.898Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "RINGAN",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k15@1x.webp",
@@ -3472,20 +3468,20 @@
         },
         {
           "id": "slide-2",
-          "body": "Pelacakan posisi bus real-time di peta bikin penumpang sering menimbang akurasi estimasi tiba dibanding kondisi macet di jalan.",
           "type": "why_debated",
           "label": "Konteks",
+          "body": "Pelacakan posisi bus real-time di peta bikin penumpang sering menimbang akurasi estimasi tiba dibanding kondisi macet di jalan.",
           "source": null
         },
         {
           "id": "slide-3",
           "type": "side_a",
           "label": "Tim standby halte",
+          "campName": "Tim standby halte",
           "points": [
             "Estimasi bisa tiba-tiba lebih cepat saat lancar, jadi anti ketinggalan.",
             "Bisa jalan santai tanpa keringatan dan dapat posisi antre di depan."
           ],
-          "campName": "Tim standby halte",
           "linkedOptionIds": [
             "A"
           ]
@@ -3494,11 +3490,11 @@
           "id": "slide-4",
           "type": "side_b",
           "label": "Tim santai dulu",
+          "campName": "Tim santai dulu",
           "points": [
             "Lebih nyaman menunggu di ruang adem daripada kepanasan di halte.",
             "Estimasi bus kota sering molor sedikit sehingga datang mepet malah pas."
           ],
-          "campName": "Tim santai dulu",
           "linkedOptionIds": [
             "B"
           ]
@@ -3532,36 +3528,36 @@
       "pairRole": null,
       "question": "Dalam situasi kayak gini, kapan kamu mulai jalan ke halte?",
       "research": {
+        "pemicuTerkini": "Pelacakan posisi bus real-time di peta bikin penumpang sering menimbang akurasi estimasi tiba dibanding kondisi macet di jalan.",
         "fakta": [],
+        "argumenPerOpsi": [
+          {
+            "optionId": "A",
+            "teamName": "Tim standby halte",
+            "alasan": [
+              "Estimasi bisa tiba-tiba lebih cepat saat lancar, jadi anti ketinggalan.",
+              "Bisa jalan santai tanpa keringatan dan dapat posisi antre di depan."
+            ]
+          },
+          {
+            "optionId": "B",
+            "teamName": "Tim santai dulu",
+            "alasan": [
+              "Lebih nyaman menunggu di ruang adem daripada kepanasan di halte.",
+              "Estimasi bus kota sering molor sedikit sehingga datang mepet malah pas."
+            ]
+          }
+        ],
         "takeaway": [
           "Estimasi GPS bus mudah bergeser 2–3 menit karena lampu merah; sisakan cadangan 3 menit.",
           "Cek posisi ikon bus di peta, bukan cuma menitnya, untuk tahu lancar atau macet."
         ],
-        "researchedAt": "2026-11-28T00:00:00.000Z",
-        "pemicuTerkini": "Pelacakan posisi bus real-time di peta bikin penumpang sering menimbang akurasi estimasi tiba dibanding kondisi macet di jalan.",
-        "argumenPerOpsi": [
-          {
-            "alasan": [
-              "Estimasi bisa tiba-tiba lebih cepat saat lancar, jadi anti ketinggalan.",
-              "Bisa jalan santai tanpa keringatan dan dapat posisi antre di depan."
-            ],
-            "optionId": "A",
-            "teamName": "Tim standby halte"
-          },
-          {
-            "alasan": [
-              "Lebih nyaman menunggu di ruang adem daripada kepanasan di halte.",
-              "Estimasi bus kota sering molor sedikit sehingga datang mepet malah pas."
-            ],
-            "optionId": "B",
-            "teamName": "Tim santai dulu"
-          }
-        ]
+        "researchedAt": "2026-11-28T00:00:00.000Z"
       },
       "createdAt": "2026-11-29T04:14:14.068Z",
       "createdBy": "editorial-seed",
       "narrative": "Di aplikasi, bus perkiraannya tiba 12 menit lagi, sedangkan jalan kaki ke halte cuma butuh 5 menit. Kamu bisa langsung jalan sekarang, atau santai dulu di tempat yang adem.",
-      "updatedAt": "2026-12-03T10:46:02.898Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "RINGAN",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k16@1x.webp",
@@ -3623,15 +3619,15 @@
         },
         {
           "id": "slide-2",
-          "body": "Katadata mencatat produk rumah tangga ramah lingkungan sudah dibeli 47,8% konsumen Indonesia.",
           "type": "why_debated",
           "label": "Konteks",
+          "body": "Katadata mencatat produk rumah tangga ramah lingkungan sudah dibeli 47,8% konsumen Indonesia.",
           "source": "Katadata Insight Center, 2024",
           "sources": [
             {
-              "url": "https://katadata.co.id/",
               "nama": "Katadata Insight Center",
-              "tahun": "2024"
+              "tahun": "2024",
+              "url": "https://katadata.co.id/"
             }
           ]
         },
@@ -3639,11 +3635,11 @@
           "id": "slide-3",
           "type": "side_a",
           "label": "Tim bawa botol",
+          "campName": "Tim bawa botol",
           "points": [
             "Memangkas sampah plastik baru hingga nol karena botol dipakai ulang.",
             "Isi sesuai kebutuhan dapur tanpa menumpuk kantong bekas di sampah."
           ],
-          "campName": "Tim bawa botol",
           "linkedOptionIds": [
             "A"
           ]
@@ -3652,11 +3648,11 @@
           "id": "slide-4",
           "type": "side_b",
           "label": "Tim beli refill",
+          "campName": "Tim beli refill",
           "points": [
             "Praktis dibeli di minimarket sambil mengurangi plastik botol tebal.",
             "Tidak perlu repot mencuci dan menenteng botol kosong dari rumah."
           ],
-          "campName": "Tim beli refill",
           "linkedOptionIds": [
             "B"
           ]
@@ -3665,11 +3661,11 @@
           "id": "slide-5",
           "type": "side_c",
           "label": "Tim botol baru",
+          "campName": "Tim botol baru",
           "points": [
             "Langsung siap pakai di wastafel tanpa risiko tumpah saat menuang.",
             "Botol lama sering kusam atau pompanya macet jadi lebih bersih ganti."
           ],
-          "campName": "Tim botol baru",
           "linkedOptionIds": [
             "C"
           ]
@@ -3708,57 +3704,57 @@
       "pairRole": null,
       "question": "Kalau kondisinya setara semua, cara mana yang paling pengin kamu pilih?",
       "research": {
+        "pemicuTerkini": "Gerai isi ulang produk rumah tangga mulai muncul di kota besar di tengah dorongan mengurangi sampah plastik sekali pakai.",
         "fakta": [
           {
-            "url": "https://katadata.co.id",
             "teks": "Katadata mencatat produk rumah tangga ramah lingkungan sudah dibeli 47,8% konsumen Indonesia.",
+            "sumber": "Katadata Insight Center",
             "tahun": "2024",
-            "sumber": "Katadata Insight Center"
+            "url": "https://katadata.co.id"
           },
           {
-            "url": "https://goodstats.id",
             "teks": "Survei Snapcart mencatat 84% konsumen pernah membeli produk ramah lingkungan dan 50% suka kemasan minim limbah.",
+            "sumber": "Snapcart via GoodStats",
             "tahun": "2025",
-            "sumber": "Snapcart via GoodStats"
+            "url": "https://goodstats.id"
+          }
+        ],
+        "argumenPerOpsi": [
+          {
+            "optionId": "A",
+            "teamName": "Tim bawa botol",
+            "alasan": [
+              "Memangkas sampah plastik baru hingga nol karena botol dipakai ulang.",
+              "Isi sesuai kebutuhan dapur tanpa menumpuk kantong bekas di sampah."
+            ]
+          },
+          {
+            "optionId": "B",
+            "teamName": "Tim beli refill",
+            "alasan": [
+              "Praktis dibeli di minimarket sambil mengurangi plastik botol tebal.",
+              "Tidak perlu repot mencuci dan menenteng botol kosong dari rumah."
+            ]
+          },
+          {
+            "optionId": "C",
+            "teamName": "Tim botol baru",
+            "alasan": [
+              "Langsung siap pakai di wastafel tanpa risiko tumpah saat menuang.",
+              "Botol lama sering kusam atau pompanya macet jadi lebih bersih ganti."
+            ]
           }
         ],
         "takeaway": [
           "Pouch berlapis masih sulit didaur ulang di banyak bank sampah karena bahannya campuran.",
           "Bilas dan keringkan botol dispenser sebelum isi ulang agar tidak licin di dasar."
         ],
-        "researchedAt": "2026-11-28T00:00:00.000Z",
-        "pemicuTerkini": "Gerai isi ulang produk rumah tangga mulai muncul di kota besar di tengah dorongan mengurangi sampah plastik sekali pakai.",
-        "argumenPerOpsi": [
-          {
-            "alasan": [
-              "Memangkas sampah plastik baru hingga nol karena botol dipakai ulang.",
-              "Isi sesuai kebutuhan dapur tanpa menumpuk kantong bekas di sampah."
-            ],
-            "optionId": "A",
-            "teamName": "Tim bawa botol"
-          },
-          {
-            "alasan": [
-              "Praktis dibeli di minimarket sambil mengurangi plastik botol tebal.",
-              "Tidak perlu repot mencuci dan menenteng botol kosong dari rumah."
-            ],
-            "optionId": "B",
-            "teamName": "Tim beli refill"
-          },
-          {
-            "alasan": [
-              "Langsung siap pakai di wastafel tanpa risiko tumpah saat menuang.",
-              "Botol lama sering kusam atau pompanya macet jadi lebih bersih ganti."
-            ],
-            "optionId": "C",
-            "teamName": "Tim botol baru"
-          }
-        ]
+        "researchedAt": "2026-11-28T00:00:00.000Z"
       },
       "createdAt": "2026-11-29T04:13:14.068Z",
       "createdBy": "editorial-seed",
       "narrative": "Sabun cuci piring di dapur udah sekarat. Anggap merek, ukuran, dan harga per liternya sama persis, kamu bisa isi di gerai refill, beli pouch isi ulang, atau ambil botol baru.",
-      "updatedAt": "2026-12-03T10:46:02.898Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "INSIGHT",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k17@1x.webp",
@@ -3820,15 +3816,15 @@
         },
         {
           "id": "slide-2",
-          "body": "Survei Katadata mencatat minat pada kemasan isi ulang tinggi, namun gerai refill fisik masih jauh lebih terbatas.",
           "type": "why_debated",
           "label": "Konteks",
+          "body": "Survei Katadata mencatat minat pada kemasan isi ulang tinggi, namun gerai refill fisik masih jauh lebih terbatas.",
           "source": "Katadata Insight Center, 2024",
           "sources": [
             {
-              "url": "https://katadata.co.id/",
               "nama": "Katadata Insight Center",
-              "tahun": "2024"
+              "tahun": "2024",
+              "url": "https://katadata.co.id/"
             }
           ]
         },
@@ -3836,11 +3832,11 @@
           "id": "slide-3",
           "type": "side_a",
           "label": "Tim isi gerai",
+          "campName": "Tim isi gerai",
           "points": [
             "Dekat rumah atau kantor ada stasiun isi ulang jadi rutin bawa wadah.",
             "Konsisten memangkas sampah plastik rumah tangga secara langsung."
           ],
-          "campName": "Tim isi gerai",
           "linkedOptionIds": [
             "A"
           ]
@@ -3849,11 +3845,11 @@
           "id": "slide-4",
           "type": "side_b",
           "label": "Tim beli refill",
+          "campName": "Tim beli refill",
           "points": [
             "Paling gampang dicari di warung dan minimarket dengan ukuran hemat.",
             "Wadah dispenser di dapur masih bagus sehingga tinggal tuang saja."
           ],
-          "campName": "Tim beli refill",
           "linkedOptionIds": [
             "B"
           ]
@@ -3862,11 +3858,11 @@
           "id": "slide-5",
           "type": "side_c",
           "label": "Tim ambil botol",
+          "campName": "Tim ambil botol",
           "points": [
             "Butuh botol baru karena wadah lama bocor, baru pindah kos, atau promo.",
             "Langsung taruh di samping wastafel tanpa repot menuang dulu."
           ],
-          "campName": "Tim ambil botol",
           "linkedOptionIds": [
             "C"
           ]
@@ -3875,11 +3871,11 @@
           "id": "slide-6",
           "type": "side_d",
           "label": "Tim lainnya",
+          "campName": "Tim lainnya",
           "points": [
             "Stok jerigen besar masih awet atau belanja dapur diurus keluarga lain.",
             "Pakai sabun batangan atau memang belum beli sabun bulan ini."
           ],
-          "campName": "Tim lainnya",
           "linkedOptionIds": [
             "D"
           ]
@@ -3923,65 +3919,65 @@
       "pairRole": null,
       "question": "Terakhir kali beli sabun cuci piring dalam 30 hari ini, bentuk mana yang kamu beli?",
       "research": {
+        "pemicuTerkini": "Jarak antara niat ramah lingkungan dan aksi di rak toko sering dipengaruhi stok, promo, dan lokasi gerai.",
         "fakta": [
           {
-            "url": "https://katadata.co.id",
             "teks": "Survei Katadata mencatat minat pada kemasan isi ulang tinggi, namun gerai refill fisik masih jauh lebih terbatas.",
+            "sumber": "Katadata Insight Center",
             "tahun": "2024",
-            "sumber": "Katadata Insight Center"
+            "url": "https://katadata.co.id"
           },
           {
-            "url": "https://goodstats.id",
             "teks": "Kemasan pouch refill mendominasi rak ritel modern Indonesia karena harga per mililiternya lebih hemat.",
+            "sumber": "GoodStats",
             "tahun": "2025",
-            "sumber": "GoodStats"
+            "url": "https://goodstats.id"
+          }
+        ],
+        "argumenPerOpsi": [
+          {
+            "optionId": "A",
+            "teamName": "Tim isi gerai",
+            "alasan": [
+              "Dekat rumah atau kantor ada stasiun isi ulang jadi rutin bawa wadah.",
+              "Konsisten memangkas sampah plastik rumah tangga secara langsung."
+            ]
+          },
+          {
+            "optionId": "B",
+            "teamName": "Tim beli refill",
+            "alasan": [
+              "Paling gampang dicari di warung dan minimarket dengan ukuran hemat.",
+              "Wadah dispenser di dapur masih bagus sehingga tinggal tuang saja."
+            ]
+          },
+          {
+            "optionId": "C",
+            "teamName": "Tim ambil botol",
+            "alasan": [
+              "Butuh botol baru karena wadah lama bocor, baru pindah kos, atau promo.",
+              "Langsung taruh di samping wastafel tanpa repot menuang dulu."
+            ]
+          },
+          {
+            "optionId": "D",
+            "teamName": "Tim lainnya",
+            "alasan": [
+              "Stok jerigen besar masih awet atau belanja dapur diurus keluarga lain.",
+              "Pakai sabun batangan atau memang belum beli sabun bulan ini."
+            ]
           }
         ],
         "takeaway": [
           "Satu refill ukuran besar lebih hemat per ml dan kurangi jumlah bungkus plastik.",
           "Botol plastik kaku lebih mudah diterima bank sampah dibanding pouch berlapis."
         ],
-        "researchedAt": "2026-11-28T00:00:00.000Z",
-        "pemicuTerkini": "Jarak antara niat ramah lingkungan dan aksi di rak toko sering dipengaruhi stok, promo, dan lokasi gerai.",
-        "argumenPerOpsi": [
-          {
-            "alasan": [
-              "Dekat rumah atau kantor ada stasiun isi ulang jadi rutin bawa wadah.",
-              "Konsisten memangkas sampah plastik rumah tangga secara langsung."
-            ],
-            "optionId": "A",
-            "teamName": "Tim isi gerai"
-          },
-          {
-            "alasan": [
-              "Paling gampang dicari di warung dan minimarket dengan ukuran hemat.",
-              "Wadah dispenser di dapur masih bagus sehingga tinggal tuang saja."
-            ],
-            "optionId": "B",
-            "teamName": "Tim beli refill"
-          },
-          {
-            "alasan": [
-              "Butuh botol baru karena wadah lama bocor, baru pindah kos, atau promo.",
-              "Langsung taruh di samping wastafel tanpa repot menuang dulu."
-            ],
-            "optionId": "C",
-            "teamName": "Tim ambil botol"
-          },
-          {
-            "alasan": [
-              "Stok jerigen besar masih awet atau belanja dapur diurus keluarga lain.",
-              "Pakai sabun batangan atau memang belum beli sabun bulan ini."
-            ],
-            "optionId": "D",
-            "teamName": "Tim lainnya"
-          }
-        ]
+        "researchedAt": "2026-11-28T00:00:00.000Z"
       },
       "createdAt": "2026-11-29T04:12:14.068Z",
       "createdBy": "editorial-seed",
       "narrative": "Sekarang balik ke realita belanja terakhir. Entah karena stok di warung cuma ada itu atau botol lama udah rusak, pilihan di rak toko kadang beda sama rencana awal.",
-      "updatedAt": "2026-12-03T10:46:02.898Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "INSIGHT",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k18@1x.webp",
@@ -4043,20 +4039,20 @@
         },
         {
           "id": "slide-2",
-          "body": "Layanan pelanggan digital makin mengandalkan live chat dan bot otomatis, sementara sebagian pembeli tetap merasa telepon lebih meyakinkan.",
           "type": "why_debated",
           "label": "Konteks",
+          "body": "Layanan pelanggan digital makin mengandalkan live chat dan bot otomatis, sementara sebagian pembeli tetap merasa telepon lebih meyakinkan.",
           "source": null
         },
         {
           "id": "slide-3",
           "type": "side_a",
           "label": "Tim ngomong langsung",
+          "campName": "Tim ngomong langsung",
           "points": [
             "Kronologi rumit lebih cepat dijelaskan lewat suara tanpa pegal ketik.",
             "Bicara langsung memberi kepastian tukar barang atau refund lebih cepat."
           ],
-          "campName": "Tim ngomong langsung",
           "linkedOptionIds": [
             "A"
           ]
@@ -4065,11 +4061,11 @@
           "id": "slide-4",
           "type": "side_b",
           "label": "Tim ketik pesan",
+          "campName": "Tim ketik pesan",
           "points": [
             "Foto paket, resi, dan video unboxing bisa langsung dilampirkan.",
             "Riwayat percakapan tersimpan tertulis kalau sewaktu-waktu perlu bukti."
           ],
-          "campName": "Tim ketik pesan",
           "linkedOptionIds": [
             "B"
           ]
@@ -4103,36 +4099,36 @@
       "pairRole": null,
       "question": "Biar masalahnya cepat beres, kamu lebih nyaman hubungi CS lewat mana?",
       "research": {
+        "pemicuTerkini": "Layanan pelanggan digital makin mengandalkan live chat dan bot otomatis, sementara sebagian pembeli tetap merasa telepon lebih meyakinkan.",
         "fakta": [],
+        "argumenPerOpsi": [
+          {
+            "optionId": "A",
+            "teamName": "Tim ngomong langsung",
+            "alasan": [
+              "Kronologi rumit lebih cepat dijelaskan lewat suara tanpa pegal ketik.",
+              "Bicara langsung memberi kepastian tukar barang atau refund lebih cepat."
+            ]
+          },
+          {
+            "optionId": "B",
+            "teamName": "Tim ketik pesan",
+            "alasan": [
+              "Foto paket, resi, dan video unboxing bisa langsung dilampirkan.",
+              "Riwayat percakapan tersimpan tertulis kalau sewaktu-waktu perlu bukti."
+            ]
+          }
+        ],
         "takeaway": [
           "Siapkan nomor pesanan, foto label, dan video unboxing tanpa jeda sebelum melapor.",
           "Jika lapor lewat telepon, minta nomor tiket dikirim juga ke email atau aplikasi."
         ],
-        "researchedAt": "2026-11-28T00:00:00.000Z",
-        "pemicuTerkini": "Layanan pelanggan digital makin mengandalkan live chat dan bot otomatis, sementara sebagian pembeli tetap merasa telepon lebih meyakinkan.",
-        "argumenPerOpsi": [
-          {
-            "alasan": [
-              "Kronologi rumit lebih cepat dijelaskan lewat suara tanpa pegal ketik.",
-              "Bicara langsung memberi kepastian tukar barang atau refund lebih cepat."
-            ],
-            "optionId": "A",
-            "teamName": "Tim ngomong langsung"
-          },
-          {
-            "alasan": [
-              "Foto paket, resi, dan video unboxing bisa langsung dilampirkan.",
-              "Riwayat percakapan tersimpan tertulis kalau sewaktu-waktu perlu bukti."
-            ],
-            "optionId": "B",
-            "teamName": "Tim ketik pesan"
-          }
-        ]
+        "researchedAt": "2026-11-28T00:00:00.000Z"
       },
       "createdAt": "2026-11-29T04:11:14.068Z",
       "createdBy": "editorial-seed",
       "narrative": "Paket yang ditunggu akhirnya sampai, tapi pas dibuka isinya keliru. Layanan customer service tersedia lewat telepon maupun live chat dengan waktu tunggu yang sama cepatnya.",
-      "updatedAt": "2026-12-03T10:46:02.898Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "RINGAN",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k19@1x.webp",
@@ -4194,20 +4190,20 @@
         },
         {
           "id": "slide-2",
-          "body": "Banyak sistem tiket komplain memberi batas waktu balas singkat sehingga sebagian pengguna memilih aktif mengecek sendiri.",
           "type": "why_debated",
           "label": "Konteks",
+          "body": "Banyak sistem tiket komplain memberi batas waktu balas singkat sehingga sebagian pengguna memilih aktif mengecek sendiri.",
           "source": null
         },
         {
           "id": "slide-3",
           "type": "side_a",
           "label": "Tim tunggu kabar",
+          "campName": "Tim tunggu kabar",
           "points": [
             "Hemat waktu daripada menyegarkan halaman yang belum tentu berubah.",
             "Selama notifikasi aktif, kabar balasan tetap masuk begitu ada progres."
           ],
-          "campName": "Tim tunggu kabar",
           "linkedOptionIds": [
             "A"
           ]
@@ -4216,11 +4212,11 @@
           "id": "slide-4",
           "type": "side_b",
           "label": "Tim pantau sendiri",
+          "campName": "Tim pantau sendiri",
           "points": [
             "Notifikasi kadang terselip, padahal tiket bisa tutup otomatis jika telat balas.",
             "Melihat perubahan status bikin tenang bahwa laporan sedang dikerjakan."
           ],
-          "campName": "Tim pantau sendiri",
           "linkedOptionIds": [
             "B"
           ]
@@ -4254,36 +4250,36 @@
       "pairRole": null,
       "question": "Setelah kirim laporan, gaya follow-up mana yang paling menggambarkan kamu?",
       "research": {
+        "pemicuTerkini": "Banyak sistem tiket komplain memberi batas waktu balas singkat sehingga sebagian pengguna memilih aktif mengecek sendiri.",
         "fakta": [],
+        "argumenPerOpsi": [
+          {
+            "optionId": "A",
+            "teamName": "Tim tunggu kabar",
+            "alasan": [
+              "Hemat waktu daripada menyegarkan halaman yang belum tentu berubah.",
+              "Selama notifikasi aktif, kabar balasan tetap masuk begitu ada progres."
+            ]
+          },
+          {
+            "optionId": "B",
+            "teamName": "Tim pantau sendiri",
+            "alasan": [
+              "Notifikasi kadang terselip, padahal tiket bisa tutup otomatis jika telat balas.",
+              "Melihat perubahan status bikin tenang bahwa laporan sedang dikerjakan."
+            ]
+          }
+        ],
         "takeaway": [
           "Banyak platform menutup tiket otomatis jika tidak dibalas 1–2 hari; cek rutin.",
           "Catat estimasi selesai di pengingat HP agar tahu kapan tepat untuk follow-up."
         ],
-        "researchedAt": "2026-11-28T00:00:00.000Z",
-        "pemicuTerkini": "Banyak sistem tiket komplain memberi batas waktu balas singkat sehingga sebagian pengguna memilih aktif mengecek sendiri.",
-        "argumenPerOpsi": [
-          {
-            "alasan": [
-              "Hemat waktu daripada menyegarkan halaman yang belum tentu berubah.",
-              "Selama notifikasi aktif, kabar balasan tetap masuk begitu ada progres."
-            ],
-            "optionId": "A",
-            "teamName": "Tim tunggu kabar"
-          },
-          {
-            "alasan": [
-              "Notifikasi kadang terselip, padahal tiket bisa tutup otomatis jika telat balas.",
-              "Melihat perubahan status bikin tenang bahwa laporan sedang dikerjakan."
-            ],
-            "optionId": "B",
-            "teamName": "Tim pantau sendiri"
-          }
-        ]
+        "researchedAt": "2026-11-28T00:00:00.000Z"
       },
       "createdAt": "2026-11-29T04:10:14.068Z",
       "createdBy": "editorial-seed",
       "narrative": "Laporan kendalamu sudah masuk dan kamu udah pegang nomor tiketnya. Kamu bisa santai nunggu notifikasi balasan masuk, atau bolak-balik buka halaman status tiket secara berkala.",
-      "updatedAt": "2026-12-03T10:46:02.898Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "RINGAN",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k20@1x.webp",
@@ -4343,20 +4339,20 @@
         },
         {
           "id": "slide-2",
-          "body": "Cara masukin telur ke mie kuah hampir selalu bikin dua kubu di rumah atau kosan, soalnya hasil tekstur kuah dan sensasi makannya beda jauh.",
           "type": "why_debated",
           "label": "Konteks",
+          "body": "Cara masukin telur ke mie kuah hampir selalu bikin dua kubu di rumah atau kosan, soalnya hasil tekstur kuah dan sensasi makannya beda jauh.",
           "source": null
         },
         {
           "id": "slide-3",
           "type": "side_a",
           "label": "Tim kuah kental",
+          "campName": "Tim kuah kental",
           "points": [
             "Kuah jadi lebih gurih, kental, dan rasa telur merata di tiap suapan.",
             "Nggak perlu hati-hati saat menuang ke mangkuk biar kuningnya nggak pecah."
           ],
-          "campName": "Tim kuah kental",
           "linkedOptionIds": [
             "A"
           ]
@@ -4365,11 +4361,11 @@
           "id": "slide-4",
           "type": "side_b",
           "label": "Tim telur utuh",
+          "campName": "Tim telur utuh",
           "points": [
             "Kuah tetap bening dan rasa bumbu asli mie kuah nggak berubah.",
             "Sensasi memecahkan kuning telur setengah matang pas suapan pertama paling juara."
           ],
-          "campName": "Tim telur utuh",
           "linkedOptionIds": [
             "B"
           ]
@@ -4431,7 +4427,7 @@
       "createdAt": "2026-12-03T10:44:16.435Z",
       "createdBy": "editorial-batch2-seed",
       "narrative": "Lagi bikin mie instan kuah malam-malam. Ada yang suka telurnya diaduk biar kuahnya kental dan gurih, ada juga yang maunya kuning telurnya tetap utuh biar bisa dipecahin pas makan.",
-      "updatedAt": "2026-12-03T12:15:55.316Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "RINGAN",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k21@1x.webp",
@@ -4493,20 +4489,20 @@
         },
         {
           "id": "slide-2",
-          "body": "Porsi bungkus yang melimpah versus nikmatnya lauk hangat dan kuah bebas di meja makan bikin pilihan bungkus atau dine-in selalu menarik.",
           "type": "why_debated",
           "label": "Konteks",
+          "body": "Porsi bungkus yang melimpah versus nikmatnya lauk hangat dan kuah bebas di meja makan bikin pilihan bungkus atau dine-in selalu menarik.",
           "source": null
         },
         {
           "id": "slide-3",
           "type": "side_a",
           "label": "Tim bungkus karet dua",
+          "campName": "Tim bungkus karet dua",
           "points": [
             "Porsi nasinya sering lebih penuh dan bumbu meresap selama perjalanan pulang.",
             "Bisa makan santai di rumah sambil nonton tanpa buru-buru."
           ],
-          "campName": "Tim bungkus karet dua",
           "linkedOptionIds": [
             "A"
           ]
@@ -4515,11 +4511,11 @@
           "id": "slide-4",
           "type": "side_b",
           "label": "Tim makan di tempat",
+          "campName": "Tim makan di tempat",
           "points": [
             "Lauk masih hangat, sambal ijo segar, dan gampang minta tambah kuah gulai.",
             "Bisa lihat langsung pilihan lauk di etalase sebelum memutuskan."
           ],
-          "campName": "Tim makan di tempat",
           "linkedOptionIds": [
             "B"
           ]
@@ -4581,7 +4577,7 @@
       "createdAt": "2026-12-03T10:43:16.435Z",
       "createdBy": "editorial-batch2-seed",
       "narrative": "Sudah jadi rahasia umum kalau nasi padang yang dibungkus porsinya sering terasa lebih banyak. Tapi makan langsung di tempat juga nikmat karena lauknya masih hangat dan bebas tambah kuah.",
-      "updatedAt": "2026-12-03T12:15:55.318Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "RINGAN",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k22@1x.webp",
@@ -4644,20 +4640,20 @@
         },
         {
           "id": "slide-2",
-          "body": "Saat sahabat dekat menikah, pilihan antara memberi amplop yang fleksibel atau kado barang yang personal sering bikin bingung.",
           "type": "why_debated",
           "label": "Konteks",
+          "body": "Saat sahabat dekat menikah, pilihan antara memberi amplop yang fleksibel atau kado barang yang personal sering bikin bingung.",
           "source": null
         },
         {
           "id": "slide-3",
           "type": "side_a",
           "label": "Tim praktis",
+          "campName": "Tim praktis",
           "points": [
             "Pengantin bebas memakai uangnya sesuai kebutuhan paling mendesak setelah resepsi.",
             "Ringkas dibawa ke lokasi acara tanpa risiko kadonya kembar dengan tamu lain."
           ],
-          "campName": "Tim praktis",
           "linkedOptionIds": [
             "A"
           ]
@@ -4666,11 +4662,11 @@
           "id": "slide-4",
           "type": "side_b",
           "label": "Tim kado fisik",
+          "campName": "Tim kado fisik",
           "points": [
             "Terasa lebih personal dan bakal terus diingat tiap kali barangnya dipakai di rumah baru.",
             "Cocok buat sahabat dekat apalagi kalau mereka sudah membagikan daftar wishlist."
           ],
-          "campName": "Tim kado fisik",
           "linkedOptionIds": [
             "B"
           ]
@@ -4732,7 +4728,7 @@
       "createdAt": "2026-12-03T10:42:16.435Z",
       "createdBy": "editorial-batch2-seed",
       "narrative": "Sahabat dekat mau menikah. Kasih amplop memang paling praktis dan pasti kepakai, tapi ngasih kado barang dari wishlist mereka rasanya lebih berkesan.",
-      "updatedAt": "2026-12-03T12:15:55.318Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "RINGAN",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k23@1x.webp",
@@ -4795,20 +4791,20 @@
         },
         {
           "id": "slide-2",
-          "body": "Uang talangan kecil sering jadi dilema pertemanan: ditagih terasa sungkan, tapi dibiarkan kadang bikin ganjalan kalau kejadian berulang.",
           "type": "why_debated",
           "label": "Konteks",
+          "body": "Uang talangan kecil sering jadi dilema pertemanan: ditagih terasa sungkan, tapi dibiarkan kadang bikin ganjalan kalau kejadian berulang.",
           "source": null
         },
         {
           "id": "slide-3",
           "type": "side_a",
           "label": "Tim tetap catat",
+          "campName": "Tim tetap catat",
           "points": [
             "Nominal kecil tetap soal komitmen, dan teman yang lupa biasanya justru bersyukur diingatkan.",
             "Mencegah kebiasaan lupa bayar terulang di nominal yang lebih besar nanti."
           ],
-          "campName": "Tim tetap catat",
           "linkedOptionIds": [
             "A"
           ]
@@ -4817,11 +4813,11 @@
           "id": "slide-4",
           "type": "side_b",
           "label": "Tim ikhlasin aja",
+          "campName": "Tim ikhlasin aja",
           "points": [
             "Nominalnya masih ringan dan menjaga kenyamanan pertemanan terasa lebih penting.",
             "Biasanya nanti terbalas alami pas gantian ditraktir makan atau minum."
           ],
-          "campName": "Tim ikhlasin aja",
           "linkedOptionIds": [
             "B"
           ]
@@ -4883,7 +4879,7 @@
       "createdAt": "2026-12-03T10:41:16.435Z",
       "createdBy": "editorial-batch2-seed",
       "narrative": "Temanmu pernah pinjam uang buat bayar parkir atau beli minum, nominalnya kecil sekitar Rp15.000-an, tapi sudah lewat seminggu belum diganti juga.",
-      "updatedAt": "2026-12-03T12:15:55.320Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "RINGAN",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k24@1x.webp",
@@ -4946,20 +4942,20 @@
         },
         {
           "id": "slide-2",
-          "body": "Kerja di kantor terbuka, kafe, atau rumah bikin tiap orang punya strategi sendiri buat menjaga konsentrasi dari suara sekitar.",
           "type": "why_debated",
           "label": "Konteks",
+          "body": "Kerja di kantor terbuka, kafe, atau rumah bikin tiap orang punya strategi sendiri buat menjaga konsentrasi dari suara sekitar.",
           "source": null
         },
         {
           "id": "slide-3",
           "type": "side_a",
           "label": "Tim pakai headset",
+          "campName": "Tim pakai headset",
           "points": [
             "Musik menjaga mood tetap semangat dan meredam obrolan sekitar yang memecah fokus.",
             "Ritme lagu yang pas bikin kerjaan repetitif atau lembur terasa lebih cepat lewat."
           ],
-          "campName": "Tim pakai headset",
           "linkedOptionIds": [
             "A"
           ]
@@ -4968,11 +4964,11 @@
           "id": "slide-4",
           "type": "side_b",
           "label": "Tim fokus sunyi",
+          "campName": "Tim fokus sunyi",
           "points": [
             "Lirik atau ketukan lagu malah bikin susah konsentrasi saat baca data atau nulis detail.",
             "Ruangan hening bikin pikiran lebih jernih dan telinga nggak cepat lelah."
           ],
-          "campName": "Tim fokus sunyi",
           "linkedOptionIds": [
             "B"
           ]
@@ -5034,7 +5030,7 @@
       "createdAt": "2026-12-03T10:40:16.435Z",
       "createdBy": "editorial-batch2-seed",
       "narrative": "Lagi ngejar kerjaan yang butuh konsentrasi penuh. Ada yang otaknya makin jalan kalau pasang headset sambil muter lagu, ada juga yang butuh ruangan sepi tanpa suara apa-apa.",
-      "updatedAt": "2026-12-03T12:15:55.320Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "RINGAN",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k25@1x.webp",
@@ -5097,20 +5093,20 @@
         },
         {
           "id": "slide-2",
-          "body": "Kebiasaan kerja dari rumah bikin meja pribadi jadi cerminan cara kerja masing-masing, dari minimalis bersih sampai penuh catatan tempel.",
           "type": "why_debated",
           "label": "Konteks",
+          "body": "Kebiasaan kerja dari rumah bikin meja pribadi jadi cerminan cara kerja masing-masing, dari minimalis bersih sampai penuh catatan tempel.",
           "source": null
         },
         {
           "id": "slide-3",
           "type": "side_a",
           "label": "Tim meja bersih",
+          "campName": "Tim meja bersih",
           "points": [
             "Meja lapang bikin pikiran terasa lebih tenang dan bebas distraksi visual.",
             "Gampang dibersihkan dan selalu siap kalau tiba-tiba harus video call."
           ],
-          "campName": "Tim meja bersih",
           "linkedOptionIds": [
             "A"
           ]
@@ -5119,11 +5115,11 @@
           "id": "slide-4",
           "type": "side_b",
           "label": "Tim berantakan terkendali",
+          "campName": "Tim berantakan terkendali",
           "points": [
             "Barang yang sering dipakai langsung terjangkau tangan tanpa bolak-balik buka laci.",
             "Tumpukan catatan dan alat kerja justru membantu mengingat tugas yang sedang jalan."
           ],
-          "campName": "Tim berantakan terkendali",
           "linkedOptionIds": [
             "B"
           ]
@@ -5185,7 +5181,7 @@
       "createdAt": "2026-12-03T10:39:16.435Z",
       "createdBy": "editorial-batch2-seed",
       "narrative": "Tiap orang punya gaya beda soal meja kerja. Ada yang nggak bisa mikir kalau lihat barang berantakan, ada juga yang mejanya penuh barang tapi hafal persis letak semuanya.",
-      "updatedAt": "2026-12-03T12:15:55.321Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "RINGAN",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k26@1x.webp",
@@ -5248,20 +5244,20 @@
         },
         {
           "id": "slide-2",
-          "body": "Akses bacaan digital makin mudah lewat aplikasi perpustakaan dan toko buku online, tapi sensasi membalik halaman kertas tetap punya penggemar setia.",
           "type": "why_debated",
           "label": "Konteks",
+          "body": "Akses bacaan digital makin mudah lewat aplikasi perpustakaan dan toko buku online, tapi sensasi membalik halaman kertas tetap punya penggemar setia.",
           "source": null
         },
         {
           "id": "slide-3",
           "type": "side_a",
           "label": "Tim bau kertas",
+          "campName": "Tim bau kertas",
           "points": [
             "Mata lebih santai tanpa cahaya layar dan nggak tergoda buka notifikasi chat.",
             "Enak dicoret, ditempel penanda halaman, dan dipajang di rak rumah."
           ],
-          "campName": "Tim bau kertas",
           "linkedOptionIds": [
             "A"
           ]
@@ -5270,11 +5266,11 @@
           "id": "slide-4",
           "type": "side_b",
           "label": "Tim praktis digital",
+          "campName": "Tim praktis digital",
           "points": [
             "Ringan dibawa di tas dan bisa langsung dibaca saat antre atau di perjalanan.",
             "Ukuran huruf bisa diatur dan gampang mencari ulang kutipan penting."
           ],
-          "campName": "Tim praktis digital",
           "linkedOptionIds": [
             "B"
           ]
@@ -5336,7 +5332,7 @@
       "createdAt": "2026-12-03T10:38:16.435Z",
       "createdBy": "editorial-batch2-seed",
       "narrative": "Lagi nemu buku bagus yang pengin banget dibaca. Buku fisik enak dipegang dan nggak bikin mata cepat lelah, tapi e-book bisa dibawa ke mana-mana lewat HP.",
-      "updatedAt": "2026-12-03T12:15:55.321Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "RINGAN",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k27@1x.webp",
@@ -5399,20 +5395,20 @@
         },
         {
           "id": "slide-2",
-          "body": "Kesibukan hari kerja bikin rutinitas beres-beres rumah terbagi dua: sedikit demi sedikit tiap hari atau kerja bakti tuntas pas libur.",
           "type": "why_debated",
           "label": "Konteks",
+          "body": "Kesibukan hari kerja bikin rutinitas beres-beres rumah terbagi dua: sedikit demi sedikit tiap hari atau kerja bakti tuntas pas libur.",
           "source": null
         },
         {
           "id": "slide-3",
           "type": "side_a",
           "label": "Tim cicil harian",
+          "campName": "Tim cicil harian",
           "points": [
             "Rumah selalu kelihatan rapi dan akhir pekan jadi benar-benar bebas buat istirahat.",
             "Tenaga nggak habis sekaligus karena tiap hari cuma butuh waktu singkat."
           ],
-          "campName": "Tim cicil harian",
           "linkedOptionIds": [
             "A"
           ]
@@ -5421,11 +5417,11 @@
           "id": "slide-4",
           "type": "side_b",
           "label": "Tim kerja bakti libur",
+          "campName": "Tim kerja bakti libur",
           "points": [
             "Hari kerja sudah capek urus kantor atau kuliah, jadi lebih fokus beberes pas waktu luang.",
             "Sekali gerak langsung tuntas dari sudut ke sudut dan hasilnya lebih terasa puas."
           ],
-          "campName": "Tim kerja bakti libur",
           "linkedOptionIds": [
             "B"
           ]
@@ -5487,7 +5483,7 @@
       "createdAt": "2026-12-03T10:37:16.435Z",
       "createdBy": "editorial-batch2-seed",
       "narrative": "Urusan nyapu, ngepel, dan beresin kamar memang nggak ada habisnya. Kamu tipe yang nyicil 15 menit tiap hari biar nggak numpuk, atau sekalian beres-beres besar pas libur?",
-      "updatedAt": "2026-12-03T12:15:55.322Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "RINGAN",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k28@1x.webp",
@@ -5550,20 +5546,20 @@
         },
         {
           "id": "slide-2",
-          "body": "Voice note makin sering dipakai saat malas mengetik panjang, tapi bagi penerima di tempat ramai kadang bikin serba salah.",
           "type": "why_debated",
           "label": "Konteks",
+          "body": "Voice note makin sering dipakai saat malas mengetik panjang, tapi bagi penerima di tempat ramai kadang bikin serba salah.",
           "source": null
         },
         {
           "id": "slide-3",
           "type": "side_a",
           "label": "Tim penasaran",
+          "campName": "Tim penasaran",
           "points": [
             "Takut isinya penting atau darurat, jadi mending langsung tahu intinya saat itu juga.",
             "Kalau ditunda malah sering lupa dibalas sampai berjam-jam kemudian."
           ],
-          "campName": "Tim penasaran",
           "linkedOptionIds": [
             "A"
           ]
@@ -5572,11 +5568,11 @@
           "id": "slide-4",
           "type": "side_b",
           "label": "Tim nanti aja",
+          "campName": "Tim nanti aja",
           "points": [
             "Suara di tempat ramai bikin susah menangkap isi obrolan tanpa earphone.",
             "Khawatir suara bocor ke orang sebelah atau ada bagian cerita yang sifatnya pribadi."
           ],
-          "campName": "Tim nanti aja",
           "linkedOptionIds": [
             "B"
           ]
@@ -5638,7 +5634,7 @@
       "createdAt": "2026-12-03T10:36:16.435Z",
       "createdBy": "editorial-batch2-seed",
       "narrative": "Lagi di tempat umum atau kantor, tiba-tiba teman kirim voice note durasi 2 menit lebih. Kamu bakal langsung tempel HP ke kuping, atau nunggu sampai di tempat tenang baru diputar?",
-      "updatedAt": "2026-12-03T12:15:55.322Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "RINGAN",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k29@1x.webp",
@@ -5701,20 +5697,20 @@
         },
         {
           "id": "slide-2",
-          "body": "Platform streaming yang merilis satu musim penuh sekaligus bikin penonton terbelah antara maraton anti-spoiler atau dicicil santai.",
           "type": "why_debated",
           "label": "Konteks",
+          "body": "Platform streaming yang merilis satu musim penuh sekaligus bikin penonton terbelah antara maraton anti-spoiler atau dicicil santai.",
           "source": null
         },
         {
           "id": "slide-3",
           "type": "side_a",
           "label": "Tim begadang",
+          "campName": "Tim begadang",
           "points": [
             "Aman dari bocoran cerita di media sosial dan emosi ceritanya langsung nyambung.",
             "Susah berhenti kalau akhir episode selalu bikin penasaran."
           ],
-          "campName": "Tim begadang",
           "linkedOptionIds": [
             "A"
           ]
@@ -5723,11 +5719,11 @@
           "id": "slide-4",
           "type": "side_b",
           "label": "Tim nikmati pelan",
+          "campName": "Tim nikmati pelan",
           "points": [
             "Jam tidur tetap terjaga dan punya hiburan rutin yang ditunggu tiap malam.",
             "Detail cerita lebih terasa dan nggak cepat sedih karena serialnya keburu tamat."
           ],
-          "campName": "Tim nikmati pelan",
           "linkedOptionIds": [
             "B"
           ]
@@ -5789,7 +5785,7 @@
       "createdAt": "2026-12-03T10:35:16.435Z",
       "createdBy": "editorial-batch2-seed",
       "narrative": "Serial yang kamu tunggu akhirnya tayang semua episodenya sekaligus. Kamu tipe yang rela begadang buat namatin langsung, atau dinikmati pelan-pelan biar nggak cepat habis?",
-      "updatedAt": "2026-12-03T12:15:55.326Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "RINGAN",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k30@1x.webp",
@@ -5852,15 +5848,15 @@
         },
         {
           "id": "slide-2",
-          "body": "Survei Jakpat mencatat gratis ongkir dan diskon langsung tetap menjadi dua promo paling menentukan saat konsumen Indonesia belanja online.",
           "type": "why_debated",
           "label": "Konteks",
+          "body": "Survei Jakpat mencatat gratis ongkir dan diskon langsung tetap menjadi dua promo paling menentukan saat konsumen Indonesia belanja online.",
           "source": "Jakpat via Katadata, 2025",
           "sources": [
             {
-              "url": "https://katadata.co.id/",
               "nama": "Jakpat via Katadata",
-              "tahun": "2025"
+              "tahun": "2025",
+              "url": "https://katadata.co.id/"
             }
           ]
         },
@@ -5868,11 +5864,11 @@
           "id": "slide-3",
           "type": "side_a",
           "label": "Tim anti bayar ongkir",
+          "campName": "Tim anti bayar ongkir",
           "points": [
             "Ongkir terasa seperti biaya ekstra tanpa barang, jadi pas nol rupiah rasanya paling lega.",
             "Sudah terbiasa langsung klaim voucher gratis ongkir sebelum lihat promo lain."
           ],
-          "campName": "Tim anti bayar ongkir",
           "linkedOptionIds": [
             "A"
           ]
@@ -5881,11 +5877,11 @@
           "id": "slide-4",
           "type": "side_b",
           "label": "Tim potong harga",
+          "campName": "Tim potong harga",
           "points": [
             "Harga barang yang turun terasa seperti dapat penawaran lebih murah dari toko.",
             "Lebih masuk akal karena ongkir memang jasa kirim, sedangkan barangnya jadi lebih hemat."
           ],
-          "campName": "Tim potong harga",
           "linkedOptionIds": [
             "B"
           ]
@@ -5894,11 +5890,11 @@
           "id": "slide-5",
           "type": "side_c",
           "label": "Tim santai",
+          "campName": "Tim santai",
           "points": [
             "Yang dilihat cuma angka total akhir di halaman pembayaran, bukan nama vouchernya.",
             "Mana saja yang langsung terpasang otomatis dan paling cepat checkout."
           ],
-          "campName": "Tim santai",
           "linkedOptionIds": [
             "C"
           ]
@@ -5980,7 +5976,7 @@
       "createdAt": "2026-12-03T10:34:16.435Z",
       "createdBy": "editorial-batch2-seed",
       "narrative": "Anggap kamu mau beli barang Rp80.000 dengan ongkir Rp15.000. Ada dua voucher yang nggak bisa digabung: gratis ongkir Rp15.000, atau diskon harga barang Rp15.000. Total bayarnya sama-sama Rp80.000.",
-      "updatedAt": "2026-12-03T12:15:55.328Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "INSIGHT",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k31@1x.webp",
@@ -6043,15 +6039,15 @@
         },
         {
           "id": "slide-2",
-          "body": "Laporan perilaku e-commerce Indonesia menunjukkan kuota dan syarat minimal belanja sering mengubah jenis voucher yang dipakai saat checkout.",
           "type": "why_debated",
           "label": "Konteks",
+          "body": "Laporan perilaku e-commerce Indonesia menunjukkan kuota dan syarat minimal belanja sering mengubah jenis voucher yang dipakai saat checkout.",
           "source": "Katadata & Jakpat, 2025",
           "sources": [
             {
-              "url": "https://katadata.co.id/",
               "nama": "Katadata & Jakpat",
-              "tahun": "2025"
+              "tahun": "2025",
+              "url": "https://katadata.co.id/"
             }
           ]
         },
@@ -6059,11 +6055,11 @@
           "id": "slide-3",
           "type": "side_a",
           "label": "Tim pakai gratis ongkir",
+          "campName": "Tim pakai gratis ongkir",
           "points": [
             "Voucher gratis ongkir paling sering tersedia dan langsung terpasang di keranjang.",
             "Paling kerasa potongannya saat beli barang harian dari luar kota."
           ],
-          "campName": "Tim pakai gratis ongkir",
           "linkedOptionIds": [
             "A"
           ]
@@ -6072,11 +6068,11 @@
           "id": "slide-4",
           "type": "side_b",
           "label": "Tim pakai diskon",
+          "campName": "Tim pakai diskon",
           "points": [
             "Lagi kebagian potongan harga toko atau promo tanggal kembar yang lebih besar.",
             "Beli barang bernilai tinggi sehingga diskon persentase lebih menguntungkan."
           ],
-          "campName": "Tim pakai diskon",
           "linkedOptionIds": [
             "B"
           ]
@@ -6085,11 +6081,11 @@
           "id": "slide-5",
           "type": "side_c",
           "label": "Tim tanpa voucher",
+          "campName": "Tim tanpa voucher",
           "points": [
             "Belanja mendesak atau nominal kecil yang belum memenuhi syarat minimal voucher.",
             "Langsung bayar cepat tanpa sempat cari-cari kupon tambahan."
           ],
-          "campName": "Tim tanpa voucher",
           "linkedOptionIds": [
             "C"
           ]
@@ -6098,11 +6094,11 @@
           "id": "slide-6",
           "type": "side_d",
           "label": "Tim lewati",
+          "campName": "Tim lewati",
           "points": [
             "Sebulan terakhir lebih banyak belanja langsung ke toko fisik daripada online.",
             "Checkout sudah otomatis memotong sehingga nggak perhatikan jenis vouchernya."
           ],
-          "campName": "Tim lewati",
           "linkedOptionIds": [
             "D"
           ]
@@ -6197,7 +6193,7 @@
       "createdAt": "2026-12-03T10:33:16.435Z",
       "createdBy": "editorial-batch2-seed",
       "narrative": "Kadang pilihan ideal beda sama yang akhirnya diklik pas lagi buru-buru checkout. Coba ingat belanja online terakhirmu dalam 30 hari ini.",
-      "updatedAt": "2026-12-03T12:15:55.329Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "INSIGHT",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k32@1x.webp",
@@ -6260,15 +6256,15 @@
         },
         {
           "id": "slide-2",
-          "body": "Survei Populix mencatat 42% anak muda Indonesia sudah memisahkan pos tabungan, namun 31% masih sering tergoda belanja impulsif.",
           "type": "why_debated",
           "label": "Konteks",
+          "body": "Survei Populix mencatat 42% anak muda Indonesia sudah memisahkan pos tabungan, namun 31% masih sering tergoda belanja impulsif.",
           "source": "Populix via Katadata, 2025",
           "sources": [
             {
-              "url": "https://katadata.co.id/",
               "nama": "Populix via Katadata",
-              "tahun": "2025"
+              "tahun": "2025",
+              "url": "https://katadata.co.id/"
             }
           ]
         },
@@ -6276,11 +6272,11 @@
           "id": "slide-3",
           "type": "side_a",
           "label": "Tim pisah rekening",
+          "campName": "Tim pisah rekening",
           "points": [
             "Saldo utama langsung mencerminkan uang yang boleh dipakai, jadi lebih aman dari godaan.",
             "Fitur kantong terpisah bikin progres target tabungan lebih mudah dipantau."
           ],
-          "campName": "Tim pisah rekening",
           "linkedOptionIds": [
             "A"
           ]
@@ -6289,11 +6285,11 @@
           "id": "slide-4",
           "type": "side_b",
           "label": "Tim satu rekening",
+          "campName": "Tim satu rekening",
           "points": [
             "Lebih ringkas tanpa repot pindah-pindah aplikasi atau kena biaya admin tambahan.",
             "Cukup disiplin berpatokan pada batas pengeluaran bulanan di kepala atau catatan."
           ],
-          "campName": "Tim satu rekening",
           "linkedOptionIds": [
             "B"
           ]
@@ -6302,11 +6298,11 @@
           "id": "slide-5",
           "type": "side_c",
           "label": "Tim ubah bentuk",
+          "campName": "Tim ubah bentuk",
           "points": [
             "Begitu jadi emas atau reksa dana, uang nggak gampang langsung kepakai buat jajan.",
             "Sekalian menjaga nilai uang dalam jangka panjang daripada diam di saldo biasa."
           ],
-          "campName": "Tim ubah bentuk",
           "linkedOptionIds": [
             "C"
           ]
@@ -6315,11 +6311,11 @@
           "id": "slide-6",
           "type": "side_d",
           "label": "Tim nanti dulu",
+          "campName": "Tim nanti dulu",
           "points": [
             "Pemasukan saat ini masih difokuskan penuh untuk kebutuhan pokok bulanan.",
             "Masih mencari ritme keuangan yang pas sebelum mulai menyisihkan rutin."
           ],
-          "campName": "Tim nanti dulu",
           "linkedOptionIds": [
             "D"
           ]
@@ -6414,7 +6410,7 @@
       "createdAt": "2026-12-03T10:32:16.435Z",
       "createdBy": "editorial-batch2-seed",
       "narrative": "Niatnya mau nyisihin uang buat tabungan, tapi sering tergoda pas lihat saldo masih banyak. Ada yang sengaja pisah ke rekening khusus, ada juga yang cukup nahan diri di satu rekening aja.",
-      "updatedAt": "2026-12-03T12:15:55.330Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "INSIGHT",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k33@1x.webp",
@@ -6477,15 +6473,15 @@
         },
         {
           "id": "slide-2",
-          "body": "Survei Nasional OJK dan BPS mencatat tingkat inklusi keuangan Indonesia sudah tinggi, namun kedisiplinan menabung rutin masih beragam.",
           "type": "why_debated",
           "label": "Konteks",
+          "body": "Survei Nasional OJK dan BPS mencatat tingkat inklusi keuangan Indonesia sudah tinggi, namun kedisiplinan menabung rutin masih beragam.",
           "source": "OJK & BPS, 2025",
           "sources": [
             {
-              "url": "https://ojk.go.id/",
               "nama": "OJK & BPS",
-              "tahun": "2025"
+              "tahun": "2025",
+              "url": "https://ojk.go.id/"
             }
           ]
         },
@@ -6493,11 +6489,11 @@
           "id": "slide-3",
           "type": "side_a",
           "label": "Tim sudah dipisah",
+          "campName": "Tim sudah dipisah",
           "points": [
             "Begitu pemasukan masuk, porsi tabungan langsung dipindahkan sebelum bayar kebutuhan lain.",
             "Lebih tenang melihat saldo harian terpisah dari dana cadangan."
           ],
-          "campName": "Tim sudah dipisah",
           "linkedOptionIds": [
             "A"
           ]
@@ -6506,11 +6502,11 @@
           "id": "slide-4",
           "type": "side_b",
           "label": "Tim masih nyampur",
+          "campName": "Tim masih nyampur",
           "points": [
             "Belum sempat memindahkan atau sengaja ditahan dulu buat jaga-jaga pengeluaran mendadak.",
             "Merasa lebih fleksibel kalau semua dana masih siap pakai di satu tempat."
           ],
-          "campName": "Tim masih nyampur",
           "linkedOptionIds": [
             "B"
           ]
@@ -6519,11 +6515,11 @@
           "id": "slide-5",
           "type": "side_c",
           "label": "Tim sudah dialihkan",
+          "campName": "Tim sudah dialihkan",
           "points": [
             "Langsung beli aset rutin di tanggal gajian biar nggak tergoda belanja konsumtif.",
             "Sudah terbiasa mengalokasikan porsi tetap ke instrumen pilihan."
           ],
-          "campName": "Tim sudah dialihkan",
           "linkedOptionIds": [
             "C"
           ]
@@ -6532,11 +6528,11 @@
           "id": "slide-6",
           "type": "side_d",
           "label": "Tim terpakai",
+          "campName": "Tim terpakai",
           "points": [
             "Bulan ini ada kebutuhan mendadak yang lebih mendesak daripada target tabungan.",
             "Pengeluaran harian ternyata lebih besar dari perkiraan awal bulan."
           ],
-          "campName": "Tim terpakai",
           "linkedOptionIds": [
             "D"
           ]
@@ -6631,7 +6627,7 @@
       "createdAt": "2026-12-03T10:31:16.435Z",
       "createdBy": "editorial-batch2-seed",
       "narrative": "Rencana di awal bulan kadang beda sama kenyataannya pas sudah masuk minggu ketiga. Coba cek kondisi sisa uang dari gajian atau pemasukan terakhirmu.",
-      "updatedAt": "2026-12-03T12:15:55.331Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "INSIGHT",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k34@1x.webp",
@@ -6694,20 +6690,20 @@
         },
         {
           "id": "slide-2",
-          "body": "Rute pintas aplikasi peta kadang masuk gang sempit atau portal tertutup, bikin pengendara menimbang antara ikut GPS atau tanya warga setempat.",
           "type": "why_debated",
           "label": "Konteks",
+          "body": "Rute pintas aplikasi peta kadang masuk gang sempit atau portal tertutup, bikin pengendara menimbang antara ikut GPS atau tanya warga setempat.",
           "source": null
         },
         {
           "id": "slide-3",
           "type": "side_a",
           "label": "Tim percaya GPS",
+          "campName": "Tim percaya GPS",
           "points": [
             "Praktis tanpa harus menepi dan langsung kelihatan estimasi macet atau jalan buntu.",
             "Cocok buat yang kurang pede bertanya arah atau sedang buru-buru."
           ],
-          "campName": "Tim percaya GPS",
           "linkedOptionIds": [
             "A"
           ]
@@ -6716,11 +6712,11 @@
           "id": "slide-4",
           "type": "side_b",
           "label": "Tim GPS warga",
+          "campName": "Tim GPS warga",
           "points": [
             "Warga lokal tahu kondisi terbaru seperti portal terkunci, jalan rusak, atau pasar kaget.",
             "Lebih aman biar kendaraan nggak telanjur masuk gang sempit susah putar balik."
           ],
-          "campName": "Tim GPS warga",
           "linkedOptionIds": [
             "B"
           ]
@@ -6782,7 +6778,7 @@
       "createdAt": "2026-12-03T10:30:16.435Z",
       "createdBy": "editorial-batch2-seed",
       "narrative": "Lagi menuju tempat yang belum pernah kamu datangi. Aplikasi peta ngarahin masuk ke jalan kecil yang bikin ragu. Kamu tetap percaya penuh sama maps, atau berhenti buat nanya orang sekitar?",
-      "updatedAt": "2026-12-03T12:15:55.331Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "RINGAN",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k35@1x.webp",
@@ -6845,20 +6841,20 @@
         },
         {
           "id": "slide-2",
-          "body": "Persiapan sebelum mudik atau liburan selalu memunculkan dua gaya kontras: tenang jauh-jauh hari atau penuh adrenalin malam sebelum berangkat.",
           "type": "why_debated",
           "label": "Konteks",
+          "body": "Persiapan sebelum mudik atau liburan selalu memunculkan dua gaya kontras: tenang jauh-jauh hari atau penuh adrenalin malam sebelum berangkat.",
           "source": null
         },
         {
           "id": "slide-3",
           "type": "side_a",
           "label": "Tim siap awal",
+          "campName": "Tim siap awal",
           "points": [
             "Minim risiko barang ketinggalan dan malam sebelum berangkat bisa tidur nyenyak.",
             "Masih ada waktu kalau baju favorit belum dicuci atau perlu beli perlengkapan."
           ],
-          "campName": "Tim siap awal",
           "linkedOptionIds": [
             "A"
           ]
@@ -6867,11 +6863,11 @@
           "id": "slide-4",
           "type": "side_b",
           "label": "Tim sistem kebut semalam",
+          "campName": "Tim sistem kebut semalam",
           "points": [
             "Pilihan baju dan cuaca tujuan sudah lebih pasti, plus barang harian masih dipakai sampai malam.",
             "Justru lebih cepat selesai karena dikejar waktu tanpa kebanyakan mikir."
           ],
-          "campName": "Tim sistem kebut semalam",
           "linkedOptionIds": [
             "B"
           ]
@@ -6933,7 +6929,7 @@
       "createdAt": "2026-12-03T10:29:16.435Z",
       "createdBy": "editorial-batch2-seed",
       "narrative": "Besok pagi sudah jadwal berangkat liburan. Ada yang kopernya sudah rapi dan terkunci dari tiga hari sebelumnya, ada juga yang baru mulai milih baju pas tengah malam.",
-      "updatedAt": "2026-12-03T12:15:55.332Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "RINGAN",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k36@1x.webp",
@@ -6996,15 +6992,15 @@
         },
         {
           "id": "slide-2",
-          "body": "Riset konsumen ritel mencatat kualitas bahan dan kenyamanan masih menjadi pertimbangan utama pembeli pakaian di Indonesia selain harga.",
           "type": "why_debated",
           "label": "Konteks",
+          "body": "Riset konsumen ritel mencatat kualitas bahan dan kenyamanan masih menjadi pertimbangan utama pembeli pakaian di Indonesia selain harga.",
           "source": "Katadata Insight Center, 2025",
           "sources": [
             {
-              "url": "https://katadata.co.id/",
               "nama": "Katadata Insight Center",
-              "tahun": "2025"
+              "tahun": "2025",
+              "url": "https://katadata.co.id/"
             }
           ]
         },
@@ -7012,11 +7008,11 @@
           "id": "slide-3",
           "type": "side_a",
           "label": "Tim awet dipakai",
+          "campName": "Tim awet dipakai",
           "points": [
             "Nyaman dipakai berulang kali di cuaca tropis tanpa cepat melar atau pudar.",
             "Model dasar nggak gampang ketinggalan zaman dan lebih hemat dalam jangka panjang."
           ],
-          "campName": "Tim awet dipakai",
           "linkedOptionIds": [
             "A"
           ]
@@ -7025,11 +7021,11 @@
           "id": "slide-4",
           "type": "side_b",
           "label": "Tim ikut tren",
+          "campName": "Tim ikut tren",
           "points": [
             "Bikin tampilan terasa segar, percaya diri, dan pas dipakai buat acara atau foto terbaru.",
             "Baju model dasar sudah banyak di lemari, jadi sesekali ingin potongan yang beda."
           ],
-          "campName": "Tim ikut tren",
           "linkedOptionIds": [
             "B"
           ]
@@ -7038,11 +7034,11 @@
           "id": "slide-5",
           "type": "side_c",
           "label": "Tim fleksibel",
+          "campName": "Tim fleksibel",
           "points": [
             "Tergantung kebutuhan: bahan awet untuk baju harian, model tren untuk acara khusus.",
             "Lebih suka cari model modern yang potongannya tetap aman dipakai beberapa tahun."
           ],
-          "campName": "Tim fleksibel",
           "linkedOptionIds": [
             "C"
           ]
@@ -7124,7 +7120,7 @@
       "createdAt": "2026-12-03T10:28:16.435Z",
       "createdBy": "editorial-batch2-seed",
       "narrative": "Anggap bujet belanjamu Rp200.000. Di toko, ada dua pilihan: pakaian model dasar yang bahannya tebal dan awet bertahun-tahun, atau baju model terbaru yang lagi ramai tapi bahannya standar.",
-      "updatedAt": "2026-12-03T12:15:55.332Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "INSIGHT",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k37@1x.webp",
@@ -7187,15 +7183,15 @@
         },
         {
           "id": "slide-2",
-          "body": "Laporan belanja fashion lokal menunjukkan promo ritel dan media sosial sering memengaruhi keputusan akhir pembeli di luar rencana awal.",
           "type": "why_debated",
           "label": "Konteks",
+          "body": "Laporan belanja fashion lokal menunjukkan promo ritel dan media sosial sering memengaruhi keputusan akhir pembeli di luar rencana awal.",
           "source": "GoodStats, 2025",
           "sources": [
             {
-              "url": "https://goodstats.id/",
               "nama": "GoodStats",
-              "tahun": "2025"
+              "tahun": "2025",
+              "url": "https://goodstats.id/"
             }
           ]
         },
@@ -7203,11 +7199,11 @@
           "id": "slide-3",
           "type": "side_a",
           "label": "Tim beli awet",
+          "campName": "Tim beli awet",
           "points": [
             "Beli kaus, kemeja, atau celana dasar pengganti baju harian yang sudah usang.",
             "Sengaja pilih warna netral dan kain adem biar sering kepakai."
           ],
-          "campName": "Tim beli awet",
           "linkedOptionIds": [
             "A"
           ]
@@ -7216,11 +7212,11 @@
           "id": "slide-4",
           "type": "side_b",
           "label": "Tim beli tren",
+          "campName": "Tim beli tren",
           "points": [
             "Tertarik model yang lagi ramai di media sosial atau dipakai buat acara tertentu.",
             "Harga promonya menarik jadi langsung beli buat ganti suasana lemari."
           ],
-          "campName": "Tim beli tren",
           "linkedOptionIds": [
             "B"
           ]
@@ -7229,11 +7225,11 @@
           "id": "slide-5",
           "type": "side_c",
           "label": "Tim tengah-tengah",
+          "campName": "Tim tengah-tengah",
           "points": [
             "Cari potongan yang lagi disukai tapi tetap cek ketebalan dan kenyamanan bahannya.",
             "Cocok dipakai santai sekaligus tetap rapi buat kerja atau nongkrong."
           ],
-          "campName": "Tim tengah-tengah",
           "linkedOptionIds": [
             "C"
           ]
@@ -7242,11 +7238,11 @@
           "id": "slide-6",
           "type": "side_d",
           "label": "Tim lewati",
+          "campName": "Tim lewati",
           "points": [
             "Masih memakai koleksi lemari yang ada dan belum berencana belanja baju baru.",
             "Terakhir belanja pakaian bukan buat diri sendiri, melainkan kado atau keluarga."
           ],
-          "campName": "Tim lewati",
           "linkedOptionIds": [
             "D"
           ]
@@ -7341,7 +7337,7 @@
       "createdAt": "2026-12-03T10:27:16.435Z",
       "createdBy": "editorial-batch2-seed",
       "narrative": "Pas lagi jalan di mal atau scroll toko online, keputusan beli sering dipengaruhi diskon atau lapar mata. Coba ingat satu pakaian yang terakhir kali kamu beli buat diri sendiri.",
-      "updatedAt": "2026-12-03T12:15:55.333Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "INSIGHT",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k38@1x.webp",
@@ -7404,20 +7400,20 @@
         },
         {
           "id": "slide-2",
-          "body": "Ketergantungan pada ponsel untuk kerja, bayar QRIS, dan transportasi bikin kebiasaan mengisi daya jadi rutinitas yang beda-beda di tiap orang.",
           "type": "why_debated",
           "label": "Konteks",
+          "body": "Ketergantungan pada ponsel untuk kerja, bayar QRIS, dan transportasi bikin kebiasaan mengisi daya jadi rutinitas yang beda-beda di tiap orang.",
           "source": null
         },
         {
           "id": "slide-3",
           "type": "side_a",
           "label": "Tim main aman",
+          "campName": "Tim main aman",
           "points": [
             "Nggak mau ambil risiko HP mati mendadak saat butuh pesan ojol atau bayar nontunai.",
             "Mengecas sebelum kosong bikin baterai lebih awet dipakai bertahun-tahun."
           ],
-          "campName": "Tim main aman",
           "linkedOptionIds": [
             "A"
           ]
@@ -7426,11 +7422,11 @@
           "id": "slide-4",
           "type": "side_b",
           "label": "Tim tetes terakhir",
+          "campName": "Tim tetes terakhir",
           "points": [
             "Malas terikat kabel colokan selama HP masih kuat dipakai menyelesaikan aktivitas.",
             "Merasa lebih praktis ngecas sekali penuh saat benar-benar sudah hampir habis."
           ],
-          "campName": "Tim tetes terakhir",
           "linkedOptionIds": [
             "B"
           ]
@@ -7492,7 +7488,7 @@
       "createdAt": "2026-12-03T10:26:16.435Z",
       "createdBy": "editorial-batch2-seed",
       "narrative": "Indikator baterai HP sudah berubah merah di angka 20%. Ada yang langsung panik cari colokan biar aman, ada juga yang santai aja sampai baterai tinggal di bawah 5% baru dicas.",
-      "updatedAt": "2026-12-03T12:15:55.334Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "RINGAN",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k39@1x.webp",
@@ -7555,20 +7551,20 @@
         },
         {
           "id": "slide-2",
-          "body": "Notifikasi pembaruan aplikasi muncul hampir setiap pekan, memicu dilema antara fitur dan keamanan terbaru versus kuota serta penyimpanan HP.",
           "type": "why_debated",
           "label": "Konteks",
+          "body": "Notifikasi pembaruan aplikasi muncul hampir setiap pekan, memicu dilema antara fitur dan keamanan terbaru versus kuota serta penyimpanan HP.",
           "source": null
         },
         {
           "id": "slide-3",
           "type": "side_a",
           "label": "Tim selalu terbaru",
+          "campName": "Tim selalu terbaru",
           "points": [
             "Lebih tenang karena celah keamanan dan bug lama langsung diperbaiki pengembang.",
             "Suka mencoba fitur baru dan nggak risih lihat angka notifikasi menumpuk."
           ],
-          "campName": "Tim selalu terbaru",
           "linkedOptionIds": [
             "A"
           ]
@@ -7577,11 +7573,11 @@
           "id": "slide-4",
           "type": "side_b",
           "label": "Tim nggak rusak jangan diubah",
+          "campName": "Tim nggak rusak jangan diubah",
           "points": [
             "Hemat memori penyimpanan dan kuota internet, apalagi kalau versi lama masih lancar.",
             "Khawatir tampilan baru malah bikin bingung atau aplikasinya jadi lebih berat."
           ],
-          "campName": "Tim nggak rusak jangan diubah",
           "linkedOptionIds": [
             "B"
           ]
@@ -7643,7 +7639,7 @@
       "createdAt": "2026-12-03T10:25:16.435Z",
       "createdBy": "editorial-batch2-seed",
       "narrative": "Tiap buka toko aplikasi, selalu ada deretan aplikasi yang minta di-update. Kamu tipe yang rajin klik update biar dapat fitur terbaru, atau dibiarin aja selama aplikasinya masih jalan?",
-      "updatedAt": "2026-12-03T12:15:55.334Z",
+      "updatedAt": "2026-12-04T12:59:59.256Z",
       "jenisKartu": "RINGAN",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k40@1x.webp",
