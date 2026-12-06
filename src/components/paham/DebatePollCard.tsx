@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { ArrowDown, Check, ChevronsLeftRight, Compass, Lightbulb, Share2 } from 'lucide-react';
 import {
   alignTeamSlidesToOptionOrder,
+  isHomepageOnlyUrl,
   isTeamSlideType,
   sanitizeSafeHttpUrl,
   toSentenceCaseTeamName,
@@ -233,6 +234,7 @@ interface DebatePollCardProps {
   anonymousId: string;
   isSaved: boolean;
   isHighlighted?: boolean;
+  titleAsH1?: boolean;
   previewMode?: boolean;
   showMascotTip?: boolean;
   onDismissMascotTip?: () => void;
@@ -294,6 +296,7 @@ export function DebatePollCard({
   anonymousId,
   isSaved,
   isHighlighted = false,
+  titleAsH1 = false,
   previewMode = false,
   showMascotTip = false,
   onDismissMascotTip,
@@ -436,10 +439,11 @@ export function DebatePollCard({
     const seen = new Set<string>();
     const list: Array<{ nama: string; tahun: string; url: string }> = [];
     for (const s of raw) {
-      const url = sanitizeSafeHttpUrl(s.url);
+      const safe = sanitizeSafeHttpUrl(s.url);
+      const url = safe && !isHomepageOnlyUrl(safe) ? safe : '';
       const nama = (s.nama || s.sumber || '').trim();
       const tahun = (s.tahun || '').trim();
-      if (!url || !nama) continue;
+      if (!nama) continue;
       const key = `${nama.toLowerCase()}|${tahun}|${url}`;
       if (seen.has(key)) continue;
       seen.add(key);
@@ -833,6 +837,7 @@ export function DebatePollCard({
           options={displayedOptions}
           heroVariant={heroVariant}
           compact={previewMode}
+          titleAsH1={titleAsH1}
           fullScreenMode={fullScreenMode}
           jumpToSlide={jumpToSlide}
           showMascotTip={showMascotTip && !hasVoted}

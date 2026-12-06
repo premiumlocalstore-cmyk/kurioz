@@ -14,7 +14,12 @@ import type {
   AdminWargaCardRow,
   AdminWargaCardsOverview,
 } from '../../admin-server/debatePollStore';
-import type { WargaCardId, WargaCardTier } from '../../lib/wargaKuriozCatalog';
+import {
+  TOTAL_CATEGORY_CARDS,
+  TOTAL_WARGA_CARDS,
+  type WargaCardId,
+  type WargaCardTier,
+} from '../../lib/wargaKuriozCatalog';
 import {
   renderKoleksiShareCanvas,
   renderRecentResultExperimentCanvas,
@@ -124,7 +129,7 @@ export function AdminWargaCardsView() {
       if (koleksiCanvasRef.current) {
         void renderKoleksiShareCanvas(koleksiCanvasRef.current, {
           ownedCount: sharePreview.ownedCount ?? 0,
-          totalCards: sharePreview.totalCards ?? 12,
+          totalCards: sharePreview.totalCards ?? TOTAL_WARGA_CARDS,
           goldCount,
           unlockedCategoryCount,
           cards: cardsList,
@@ -175,10 +180,10 @@ export function AdminWargaCardsView() {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h1 className="text-lg font-bold text-stone-950 dark:text-slate-100">
-              Kartu Warga Kurioz (12 karakter)
+              Kartu Warga Kurioz ({TOTAL_WARGA_CARDS} karakter)
             </h1>
             <p className="text-xs text-stone-500 dark:text-slate-400 mt-0.5">
-              10 karakter kategori + 2 kartu spesial (Valo &amp; Si Peta). Aset transparan 768x768 WebP dengan batas ukuran di bawah 120 KB per karakter.
+              {TOTAL_CATEGORY_CARDS} karakter kategori + 2 kartu spesial (Valo &amp; Si Peta). Aset transparan 768x768 WebP dengan batas ukuran di bawah 120 KB per karakter.
             </p>
           </div>
 
@@ -366,7 +371,7 @@ export function AdminWargaCardsView() {
             Pratinjau gambar WhatsApp dari kode berbagi
           </h2>
           <p className="text-xs text-stone-500 dark:text-slate-400 mt-0.5">
-            Masukkan kode berbagi (share code) untuk menyiapkan gambar koleksi 12 kartu Warga Kurioz atau hasil polling terbaru (1080x1350 PNG) tanpa nama atau pilihan pribadi.
+            Masukkan kode berbagi (share code) untuk menyiapkan gambar koleksi {TOTAL_WARGA_CARDS} kartu Warga Kurioz atau hasil polling terbaru (1080x1350 PNG) tanpa nama atau pilihan pribadi.
           </p>
         </div>
 
@@ -401,7 +406,7 @@ export function AdminWargaCardsView() {
             <div className="space-y-2.5">
               <div className="flex items-center justify-between gap-2">
                 <p className="text-xs font-bold text-stone-800 dark:text-slate-200">
-                  Kartu Koleksi ({sharePreview.ownedCount ?? 0}/{sharePreview.totalCards ?? 12})
+                  Kartu Koleksi ({sharePreview.ownedCount ?? 0}/{sharePreview.totalCards ?? TOTAL_WARGA_CARDS})
                 </p>
                 <button
                   type="button"

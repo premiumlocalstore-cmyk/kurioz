@@ -3,6 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import express, { Router } from 'express';
 import {
+  authenticateAdminByGoogleEmail,
   authenticateAdminCredentials,
   checkBruteForceLockout,
   claimFirstSuperAdmin,
@@ -25,10 +26,16 @@ import {
   checkDemoAuthRateLimit,
   claimDemoUserAccount,
   clearDemoAuthFailures,
+  clearDemoSessionCookie,
+  ensureDemoSigningKeyHydrated,
+  extractDemoCookieToken,
   getDemoUserStatus,
   issueDemoReaderToken,
   recordDemoAuthFailure,
   revokeDemoReaderToken,
+  setDemoSessionCookie,
+  setDemoUserCredentialsByAdmin,
+  verifyDemoReaderToken,
   verifyDemoUserCredentials,
 } from './demoReaderAuth.ts';
 import {
@@ -58,6 +65,7 @@ import {
   saveAdminArticle,
   saveAdminUser,
   saveBudgetSettings,
+  saveMediaAsset,
   upsertMediaSource,
 } from './db.ts';
 import { parseAndNormalizeUrl, verifySourceUrlReachable } from './extractor.ts';
@@ -116,6 +124,8 @@ import {
   getPollAgeSegmentStats,
   getPublicVoteCountsByPoll,
   getVotesForReader,
+  hydrateDemoAccountFromDb,
+  isDemoAccountHydrated,
   issueNewDeviceIdentity,
   mergeAnonymousIntoAuthenticatedUser,
   recordPollShareLinkOpen,
@@ -244,13 +254,115 @@ export function createAdminRouter(): Router {
     }
   });
 
+  // Super Admin: inspect & update reader demo account credentials in Cloud SQL (never logs plaintext password)
+  router.get(
+    '/demo-account/status',
+    requireAdminAuth,
+    requireSuperAdmin,
+    (_req: AdminRequest, res) => {
+      const status = getDemoUserStatus();
+      res.json({ ok: true, ...status });
+    }
+  );
+
+  router.post(
+    '/demo-account/credentials',
+    requireAdminAuth,
+    requireSuperAdmin,
+    async (req: AdminRequest, res) => {
+      try {
+        const password = typeof req.body?.password === 'string' ? req.body.password : '';
+        const username = typeof req.body?.username === 'string' ? req.body.username : undefined;
+        const email = typeof req.body?.email === 'string' ? req.body.email : undefined;
+        const displayName =
+          typeof req.body?.displayName === 'string' ? req.body.displayName : undefined;
+
+        const updated = await setDemoUserCredentialsByAdmin({
+          password,
+          username,
+          email,
+          displayName,
+        });
+        if (!updated.ok) {
+          return res.status(updated.statusCode).json({ error: updated.error });
+        }
+
+        await appendAuditLog({
+          articleId: null,
+          articleTitle: null,
+          actorEmail: req.adminUser!.email,
+          actorRole: req.adminUser!.role,
+          action: 'DEMO_ACCOUNT_UPDATED',
+          summary: `Kredensial akun demo pembaca (${updated.user.username}) diperbarui.`,
+        });
+
+        res.json({ ok: true, user: updated.user });
+      } catch (err) {
+        res.status(500).json({
+          error: err instanceof Error ? err.message : 'Gagal memperbarui kredensial akun demo.',
+        });
+      }
+    }
+  );
+
+  router.post('/auth/google', async (req, res) => {
+    try {
+      const idToken = typeof req.body?.idToken === 'string' ? req.body.idToken.trim() : '';
+      if (!idToken) {
+        return res.status(400).json({ error: 'Token Google tidak ditemukan.' });
+      }
+
+      const decoded = await adminAuth.verifyIdToken(idToken);
+      const email = typeof decoded.email === 'string' ? decoded.email.trim().toLowerCase() : '';
+      if (!email || !decoded.email_verified) {
+        return res.status(403).json({
+          error: 'Akun Google harus memiliki alamat email yang terverifikasi.',
+        });
+      }
+
+      const user = await authenticateAdminByGoogleEmail({
+        email,
+        name: typeof decoded.name === 'string' ? decoded.name : null,
+      });
+      if (!user) {
+        return res.status(403).json({
+          error: 'Email Google ini tidak terdaftar sebagai admin Kurioz.',
+        });
+      }
+
+      const session = createAdminSession(user);
+      setAdminSessionCookie(res, session.token);
+
+      await appendAuditLog({
+        articleId: null,
+        articleTitle: null,
+        actorEmail: user.email,
+        actorRole: user.role,
+        action: 'ADMIN_LOGIN_GOOGLE',
+        summary: `Login admin via Google berhasil (${user.role}).`,
+      });
+
+      res.json({ user, idleExpiresAt: session.idleExpiresAt });
+    } catch {
+      res.status(401).json({
+        error: 'Verifikasi login Google gagal. Silakan coba masuk kembali.',
+      });
+    }
+  });
+
   router.post('/auth/login', async (req, res) => {
     try {
-      const email = typeof req.body?.email === 'string' ? req.body.email.trim() : '';
+      const rawIdentifier =
+        typeof req.body?.email === 'string' && req.body.email.trim()
+          ? req.body.email
+          : typeof req.body?.username === 'string'
+            ? req.body.username
+            : '';
+      const email = rawIdentifier.trim();
       const password = typeof req.body?.password === 'string' ? req.body.password : '';
 
       if (!email || !password) {
-        return res.status(400).json({ error: 'Email dan kata sandi wajib diisi.' });
+        return res.status(400).json({ error: 'Username atau email dan kata sandi wajib diisi.' });
       }
 
       const lockCheck = checkBruteForceLockout(req, email);
@@ -274,7 +386,7 @@ export function createAdminRouter(): Router {
           });
         }
         return res.status(401).json({
-          error: `Email atau kata sandi salah. Sisa percobaan: ${nextStatus.remainingAttempts} kali.`,
+          error: `Username/email atau kata sandi salah. Sisa percobaan: ${nextStatus.remainingAttempts} kali.`,
           remainingAttempts: nextStatus.remainingAttempts,
         });
       }
@@ -454,7 +566,11 @@ export function createAdminRouter(): Router {
       }
 
       fs.writeFileSync(targetPath, buf);
-      res.status(201).json({ imageUrl: `/uploads/${filename}` });
+      const imageUrl = `/uploads/${filename}`;
+      const mimeType =
+        detectedExt === 'png' ? 'image/png' : detectedExt === 'webp' ? 'image/webp' : 'image/jpeg';
+      await saveMediaAsset(imageUrl, mimeType, buf);
+      res.status(201).json({ imageUrl });
     } catch (err) {
       res.status(500).json({ error: err instanceof Error ? err.message : 'Gagal mengunggah gambar.' });
     }
@@ -1962,7 +2078,9 @@ export function createAdminRouter(): Router {
         throw new Error('Jalur penyimpanan screenshot tidak valid.');
       }
       fs.writeFileSync(targetPath, buf);
-      savedUrls.push(`/uploads/ig-sources/${filename}`);
+      const igUrl = `/uploads/ig-sources/${filename}`;
+      void saveMediaAsset(igUrl, mimeType, buf);
+      savedUrls.push(igUrl);
       inlineParts.push({ mimeType, base64: buf.toString('base64') });
     }
 
@@ -2749,16 +2867,37 @@ export function createPublicFeedRouter(): Router {
     }
   });
 
-  // Demo end-user authentication (dev/staging only — strictly disabled in production)
-  const isProdDemoBlocked = () => process.env.NODE_ENV === 'production';
-
-  router.get('/auth/demo-status', (_req, res) => {
-    if (isProdDemoBlocked()) {
-      return res.status(404).json({ error: 'Not found.' });
+  // Demo end-user authentication: setup is blocked in production; login works when a demo account is configured
+  const isProdDemoSetupBlocked = () => process.env.NODE_ENV === 'production';
+  const ensureDemoHydrated = async () => {
+    await ensureDemoSigningKeyHydrated();
+    if (!isDemoAccountHydrated()) {
+      await hydrateDemoAccountFromDb();
     }
+  };
+  const isDemoLoginAvailable = () =>
+    process.env.NODE_ENV !== 'production' || getDemoUserStatus().configured;
+
+  router.get('/auth/demo-status', async (_req, res) => {
     try {
+      await ensureDemoHydrated();
       const status = getDemoUserStatus();
-      res.json({ ok: true, ...status });
+      if (process.env.NODE_ENV === 'production' && !status.configured) {
+        return res.json({
+          ok: true,
+          enabled: false,
+          configured: false,
+          canClaim: false,
+          username: '',
+          email: '',
+          displayName: '',
+        });
+      }
+      res.json({
+        ok: true,
+        ...status,
+        canClaim: process.env.NODE_ENV === 'production' ? false : status.canClaim,
+      });
     } catch (err) {
       res.status(500).json({
         error: err instanceof Error ? err.message : 'Gagal memeriksa status akun demo.',
@@ -2766,11 +2905,47 @@ export function createPublicFeedRouter(): Router {
     }
   });
 
-  router.post('/auth/demo-setup', (req, res) => {
-    if (isProdDemoBlocked()) {
+  // Restore active demo reader session across page refreshes from verified HttpOnly cookie
+  router.get('/auth/demo-session', async (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    try {
+      await ensureDemoHydrated();
+      if (!isDemoLoginAvailable()) {
+        return res.json({ ok: true, authenticated: false });
+      }
+      const cookieToken = extractDemoCookieToken(req.headers.cookie);
+      if (!cookieToken) {
+        return res.json({ ok: true, authenticated: false });
+      }
+      const verified = verifyDemoReaderToken(cookieToken);
+      if (!verified) {
+        clearDemoSessionCookie(res);
+        return res.json({ ok: true, authenticated: false });
+      }
+      const status = getDemoUserStatus();
+      return res.json({
+        ok: true,
+        authenticated: true,
+        token: cookieToken,
+        user: {
+          uid: verified.uid,
+          username: status.username || 'demo',
+          email: verified.email,
+          displayName: verified.name,
+          isDemo: true,
+        },
+      });
+    } catch {
+      return res.json({ ok: true, authenticated: false });
+    }
+  });
+
+  router.post('/auth/demo-setup', async (req, res) => {
+    if (isProdDemoSetupBlocked()) {
       return res.status(404).json({ error: 'Not found.' });
     }
     try {
+      await ensureDemoHydrated();
       const ip = getClientIpFromRequest(req);
       const limit = checkDemoAuthRateLimit(ip);
       if (!limit.allowed) {
@@ -2780,10 +2955,11 @@ export function createPublicFeedRouter(): Router {
       }
 
       const password = typeof req.body?.password === 'string' ? req.body.password : '';
+      const username = typeof req.body?.username === 'string' ? req.body.username : undefined;
       const email = typeof req.body?.email === 'string' ? req.body.email : undefined;
       const displayName = typeof req.body?.displayName === 'string' ? req.body.displayName : undefined;
 
-      const claimed = claimDemoUserAccount({ password, email, displayName });
+      const claimed = claimDemoUserAccount({ password, username, email, displayName });
       if (!claimed.ok) {
         recordDemoAuthFailure(ip);
         return res.status(claimed.statusCode).json({ error: claimed.error });
@@ -2791,6 +2967,7 @@ export function createPublicFeedRouter(): Router {
 
       clearDemoAuthFailures(ip);
       const token = issueDemoReaderToken(claimed.user);
+      setDemoSessionCookie(res, token);
       getOrCreateReaderProfile(`uid_${claimed.user.uid}`, claimed.user.uid);
 
       res.status(201).json({
@@ -2798,6 +2975,7 @@ export function createPublicFeedRouter(): Router {
         token,
         user: {
           uid: claimed.user.uid,
+          username: claimed.user.username,
           email: claimed.user.email,
           displayName: claimed.user.displayName,
           isDemo: true,
@@ -2810,11 +2988,12 @@ export function createPublicFeedRouter(): Router {
     }
   });
 
-  router.post('/auth/demo-login', (req, res) => {
-    if (isProdDemoBlocked()) {
-      return res.status(404).json({ error: 'Not found.' });
-    }
+  router.post('/auth/demo-login', async (req, res) => {
     try {
+      await ensureDemoHydrated();
+      if (!isDemoLoginAvailable()) {
+        return res.status(404).json({ error: 'Not found.' });
+      }
       const ip = getClientIpFromRequest(req);
       const limit = checkDemoAuthRateLimit(ip);
       if (!limit.allowed) {
@@ -2823,10 +3002,11 @@ export function createPublicFeedRouter(): Router {
         });
       }
 
+      const username = typeof req.body?.username === 'string' ? req.body.username : '';
       const email = typeof req.body?.email === 'string' ? req.body.email : '';
       const password = typeof req.body?.password === 'string' ? req.body.password : '';
 
-      const verified = verifyDemoUserCredentials({ email, password });
+      const verified = verifyDemoUserCredentials({ username, email, password });
       if (!verified.ok) {
         recordDemoAuthFailure(ip);
         return res.status(verified.statusCode).json({ error: verified.error });
@@ -2834,6 +3014,7 @@ export function createPublicFeedRouter(): Router {
 
       clearDemoAuthFailures(ip);
       const token = issueDemoReaderToken(verified.user);
+      setDemoSessionCookie(res, token);
       getOrCreateReaderProfile(`uid_${verified.user.uid}`, verified.user.uid);
 
       res.json({
@@ -2841,6 +3022,7 @@ export function createPublicFeedRouter(): Router {
         token,
         user: {
           uid: verified.user.uid,
+          username: verified.user.username,
           email: verified.user.email,
           displayName: verified.user.displayName,
           isDemo: true,
@@ -2853,14 +3035,17 @@ export function createPublicFeedRouter(): Router {
     }
   });
 
-  router.post('/auth/demo-logout', (req, res) => {
-    if (isProdDemoBlocked()) {
-      return res.status(404).json({ error: 'Not found.' });
-    }
+  router.post('/auth/demo-logout', async (req, res) => {
+    await ensureDemoHydrated();
     const authHeader = req.headers.authorization;
     if (authHeader && authHeader.startsWith('Bearer ')) {
       revokeDemoReaderToken(authHeader.slice(7).trim());
     }
+    const cookieToken = extractDemoCookieToken(req.headers.cookie);
+    if (cookieToken) {
+      revokeDemoReaderToken(cookieToken);
+    }
+    clearDemoSessionCookie(res);
     res.json({ ok: true });
   });
 

@@ -374,7 +374,7 @@ export function CommentBottomSheet({
 
   const handleToggleLike = async (commentId: string) => {
     if (!firebaseUser) {
-      setComposerNotice({ type: 'warn', text: 'Masuk dengan Google dulu untuk menyukai komentar.' });
+      setComposerNotice({ type: 'warn', text: 'Masuk dulu untuk menyukai komentar.' });
       return;
     }
     triggerHapticLight();
@@ -596,7 +596,7 @@ export function CommentBottomSheet({
                         setOpenMenuId(null);
                         setComposerNotice({
                           type: 'warn',
-                          text: 'Masuk dengan Google dulu untuk melaporkan komentar.',
+                          text: 'Masuk dulu untuk melaporkan komentar.',
                         });
                         return;
                       }
@@ -665,7 +665,7 @@ export function CommentBottomSheet({
                   if (!firebaseUser) {
                     setComposerNotice({
                       type: 'warn',
-                      text: 'Masuk dengan Google dulu untuk membalas komentar.',
+                      text: 'Masuk dulu untuk membalas komentar.',
                     });
                     return;
                   }
@@ -881,7 +881,7 @@ export function CommentBottomSheet({
                   Masuk untuk ikut ngobrol
                 </p>
                 <div className="flex items-center gap-2">
-                  {import.meta.env.DEV && onDemoSignIn && !demoLoginOpen && (
+                  {onDemoSignIn && !demoLoginOpen && (
                     <button
                       type="button"
                       data-testid="comment-demo-login-toggle"
@@ -902,7 +902,7 @@ export function CommentBottomSheet({
                   </button>
                 </div>
               </div>
-              {import.meta.env.DEV && onDemoSignIn && demoLoginOpen && (
+              {onDemoSignIn && demoLoginOpen && (
                 <DemoLoginPanel
                   compact
                   onSuccess={async (session) => {

@@ -1,7 +1,11 @@
 import crypto from 'crypto';
 import type { Request, Response } from 'express';
 import { adminAuth } from '../lib/firebase-admin.ts';
-import { DEMO_TOKEN_PREFIX, verifyDemoReaderToken } from './demoReaderAuth.ts';
+import {
+  DEMO_TOKEN_PREFIX,
+  ensureDemoSigningKeyHydrated,
+  verifyDemoReaderToken,
+} from './demoReaderAuth.ts';
 import { sanitizeAnonymousId, verifyDeviceSecret } from './readerStore.ts';
 
 export const HEADER_ANONYMOUS_ID = 'x-kurioz-anonymous-id';
@@ -42,6 +46,7 @@ export async function extractOptionalFirebaseIdentity(
 
   // Support server-signed demo end-user bearer tokens on /api/public/* routes only
   if (token.startsWith(DEMO_TOKEN_PREFIX)) {
+    await ensureDemoSigningKeyHydrated();
     const demoIdentity = verifyDemoReaderToken(token);
     if (!demoIdentity) return null;
     return {

@@ -75,6 +75,37 @@ export const adminApi = {
       body: JSON.stringify(payload),
     }),
 
+  loginWithGoogle: (idToken: string) =>
+    adminFetch<{ user: AdminPublicUser; idleExpiresAt: number }>('/auth/google', {
+      method: 'POST',
+      body: JSON.stringify({ idToken }),
+    }),
+
+  getDemoAccountStatus: () =>
+    adminFetch<{
+      ok: boolean;
+      enabled: boolean;
+      configured: boolean;
+      canClaim: boolean;
+      username: string;
+      email: string;
+      displayName: string;
+    }>('/demo-account/status'),
+
+  updateDemoAccountCredentials: (payload: {
+    username?: string;
+    email?: string;
+    displayName?: string;
+    password: string;
+  }) =>
+    adminFetch<{
+      ok: boolean;
+      user: { uid: string; username: string; email: string; displayName: string };
+    }>('/demo-account/credentials', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
   me: (passive = false) =>
     adminFetch<{ user: AdminPublicUser; idleExpiresAt: number }>('/auth/me', { passive }),
 

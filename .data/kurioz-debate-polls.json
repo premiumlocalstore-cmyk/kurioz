@@ -1,870 +1,6 @@
 {
   "cards": [
     {
-      "id": "poll-154ddfe0-027",
-      "slug": "tes-terisolasi-arsip-apakah-kerja-empat-hari-cocok-e0-027",
-      "tags": [
-        "kerja",
-        "tes",
-        "terisolasi",
-        "arsip",
-        "kerjaan",
-        "kantor",
-        "kantoran",
-        "empat",
-        "hari",
-        "cocok",
-        "jadwal"
-      ],
-      "title": "Tes terisolasi arsip: apakah kerja empat hari cocok?",
-      "isTest": true,
-      "slides": [
-        {
-          "id": "cs1",
-          "body": "Uji coba polling arsip.",
-          "type": "cover",
-          "label": "Cover",
-          "heading": "Tes terisolasi arsip: apakah kerja empat hari cocok?"
-        },
-        {
-          "id": "cs2",
-          "body": "Beberapa perusahaan mencoba pekan kerja lebih pendek.",
-          "type": "why_debated",
-          "label": "Konteks"
-        },
-        {
-          "id": "cs3",
-          "type": "side_a",
-          "label": "Tim cocok",
-          "points": [
-            "Waktu istirahat lebih panjang."
-          ],
-          "campName": "Tim cocok",
-          "linkedOptionIds": [
-            "A"
-          ]
-        },
-        {
-          "id": "cs4",
-          "type": "side_b",
-          "label": "Tim tidak cocok",
-          "points": [
-            "Jam kerja harian bisa terasa terlalu padat."
-          ],
-          "campName": "Tim tidak cocok",
-          "linkedOptionIds": [
-            "B"
-          ]
-        }
-      ],
-      "status": "archived",
-      "context": "Kartu uji coba berstatus arsip.",
-      "isScale": false,
-      "options": [
-        {
-          "id": "A",
-          "label": "Cocok",
-          "optionIcon": "heart"
-        },
-        {
-          "id": "B",
-          "label": "Tidak cocok",
-          "optionIcon": "heart"
-        }
-      ],
-      "category": "Kerja",
-      "pairRole": null,
-      "question": "Apakah jadwal kerja empat hari cocok?",
-      "research": null,
-      "createdAt": "2026-12-03T00:30:46.120Z",
-      "createdBy": "qa@kurioz.id",
-      "narrative": "Kartu uji coba berstatus arsip.",
-      "updatedAt": "2026-12-03T10:46:02.898Z",
-      "jenisKartu": "RINGAN",
-      "savesCount": 0,
-      "impressions": 0,
-      "isSensitive": false,
-      "isSponsored": false,
-      "publishedAt": null,
-      "scheduledAt": null,
-      "sharesCount": 0,
-      "sponsorName": null,
-      "pairedCardId": null,
-      "suggestionId": null,
-      "allowMultiple": false,
-      "coverImageAlt": null,
-      "coverImageUrl": "/assets/valo-waving.png",
-      "tujuanInsight": "",
-      "isPollOfTheDay": false,
-      "coverNeedsPhoto": false,
-      "coverPhotoError": null,
-      "generationError": null,
-      "coverImagePrompt": null,
-      "coverPhotoStatus": "ready",
-      "kategoriIndustri": "Lainnya",
-      "factCheckApproved": true,
-      "coverIsAiGenerated": true,
-      "suggestedByNickname": null,
-      "pertanyaanPerilakuTerkait": null
-    },
-    {
-      "id": "poll-fd9833b8-222",
-      "slug": "tes-terisolasi-lebih-suka-kerja-pagi-atau-siang-b8-222",
-      "tags": [
-        "kerja",
-        "tes",
-        "terisolasi",
-        "suka",
-        "kerjaan",
-        "kantor",
-        "kantoran",
-        "pagi",
-        "siang",
-        "jam",
-        "cocok"
-      ],
-      "title": "Tes terisolasi: lebih suka kerja pagi atau siang?",
-      "isTest": true,
-      "slides": [
-        {
-          "id": "ts1",
-          "body": "Memilih jadwal kerja pagi atau siang.",
-          "type": "cover",
-          "label": "Cover",
-          "heading": "Tes terisolasi: lebih suka kerja pagi atau siang?"
-        },
-        {
-          "id": "ts2",
-          "body": "Banyak pekerja memilih jam kerja fleksibel sesuai ritme fokus masing-masing.",
-          "type": "why_debated",
-          "label": "Konteks"
-        },
-        {
-          "id": "ts3",
-          "body": "Sore bisa pulang lebih cepat.",
-          "type": "side_a",
-          "label": "Tim kerja pagi",
-          "points": [
-            "Pagi pikiran masih segar dan jalan belum terlalu macet."
-          ],
-          "campName": "Tim kerja pagi",
-          "linkedOptionIds": [
-            "A"
-          ]
-        },
-        {
-          "id": "ts4",
-          "body": "Tidak terburu-buru di pagi hari.",
-          "type": "side_b",
-          "label": "Tim kerja siang",
-          "points": [
-            "Bisa olahraga atau mengurus urusan rumah sebelum mulai kerja."
-          ],
-          "campName": "Tim kerja siang",
-          "linkedOptionIds": [
-            "B"
-          ]
-        }
-      ],
-      "status": "published",
-      "context": "Kartu uji coba otomatis untuk memverifikasi alur suara.",
-      "isScale": false,
-      "options": [
-        {
-          "id": "A",
-          "label": "Kerja pagi",
-          "optionIcon": "sun"
-        },
-        {
-          "id": "B",
-          "label": "Kerja siang",
-          "optionIcon": "sun"
-        }
-      ],
-      "category": "Kerja",
-      "pairRole": null,
-      "question": "Jam kerja mana yang lebih cocok?",
-      "research": null,
-      "createdAt": "2026-12-03T00:30:45.982Z",
-      "createdBy": "qa@kurioz.id",
-      "narrative": "Kartu uji coba otomatis untuk memverifikasi alur suara.",
-      "updatedAt": "2026-12-03T10:46:02.898Z",
-      "jenisKartu": "RINGAN",
-      "savesCount": 0,
-      "impressions": 0,
-      "isSensitive": false,
-      "isSponsored": false,
-      "publishedAt": "2026-12-03T00:30:45.982Z",
-      "scheduledAt": null,
-      "sharesCount": 0,
-      "sponsorName": null,
-      "pairedCardId": null,
-      "suggestionId": null,
-      "allowMultiple": false,
-      "coverImageAlt": null,
-      "coverImageUrl": "/assets/valo-waving.png",
-      "tujuanInsight": "",
-      "isPollOfTheDay": false,
-      "coverNeedsPhoto": false,
-      "coverPhotoError": null,
-      "generationError": null,
-      "coverImagePrompt": null,
-      "coverPhotoStatus": "ready",
-      "kategoriIndustri": "Lainnya",
-      "factCheckApproved": true,
-      "coverIsAiGenerated": true,
-      "suggestedByNickname": null,
-      "pertanyaanPerilakuTerkait": null
-    },
-    {
-      "id": "poll-ab509aec-231",
-      "slug": "tes-terisolasi-arsip-apakah-kerja-empat-hari-cocok-ec-231",
-      "tags": [
-        "kerja",
-        "tes",
-        "terisolasi",
-        "arsip",
-        "kerjaan",
-        "kantor",
-        "kantoran",
-        "empat",
-        "hari",
-        "cocok",
-        "jadwal"
-      ],
-      "title": "Tes terisolasi arsip: apakah kerja empat hari cocok?",
-      "isTest": true,
-      "slides": [
-        {
-          "id": "cs1",
-          "body": "Uji coba polling arsip.",
-          "type": "cover",
-          "label": "Cover",
-          "heading": "Tes terisolasi arsip: apakah kerja empat hari cocok?"
-        },
-        {
-          "id": "cs2",
-          "body": "Beberapa perusahaan mencoba pekan kerja lebih pendek.",
-          "type": "why_debated",
-          "label": "Konteks"
-        },
-        {
-          "id": "cs3",
-          "type": "side_a",
-          "label": "Tim cocok",
-          "points": [
-            "Waktu istirahat lebih panjang."
-          ],
-          "campName": "Tim cocok",
-          "linkedOptionIds": [
-            "A"
-          ]
-        },
-        {
-          "id": "cs4",
-          "type": "side_b",
-          "label": "Tim tidak cocok",
-          "points": [
-            "Jam kerja harian bisa terasa terlalu padat."
-          ],
-          "campName": "Tim tidak cocok",
-          "linkedOptionIds": [
-            "B"
-          ]
-        }
-      ],
-      "status": "archived",
-      "context": "Kartu uji coba berstatus arsip.",
-      "isScale": false,
-      "options": [
-        {
-          "id": "A",
-          "label": "Cocok",
-          "optionIcon": "heart"
-        },
-        {
-          "id": "B",
-          "label": "Tidak cocok",
-          "optionIcon": "heart"
-        }
-      ],
-      "category": "Kerja",
-      "pairRole": null,
-      "question": "Apakah jadwal kerja empat hari cocok?",
-      "research": null,
-      "createdAt": "2026-12-03T00:29:36.555Z",
-      "createdBy": "qa@kurioz.id",
-      "narrative": "Kartu uji coba berstatus arsip.",
-      "updatedAt": "2026-12-03T10:46:02.898Z",
-      "jenisKartu": "RINGAN",
-      "savesCount": 0,
-      "impressions": 0,
-      "isSensitive": false,
-      "isSponsored": false,
-      "publishedAt": null,
-      "scheduledAt": null,
-      "sharesCount": 0,
-      "sponsorName": null,
-      "pairedCardId": null,
-      "suggestionId": null,
-      "allowMultiple": false,
-      "coverImageAlt": null,
-      "coverImageUrl": "/assets/valo-waving.png",
-      "tujuanInsight": "",
-      "isPollOfTheDay": false,
-      "coverNeedsPhoto": false,
-      "coverPhotoError": null,
-      "generationError": null,
-      "coverImagePrompt": null,
-      "coverPhotoStatus": "ready",
-      "kategoriIndustri": "Lainnya",
-      "factCheckApproved": true,
-      "coverIsAiGenerated": true,
-      "suggestedByNickname": null,
-      "pertanyaanPerilakuTerkait": null
-    },
-    {
-      "id": "poll-70aeda9d-753",
-      "slug": "tes-terisolasi-lebih-suka-kerja-pagi-atau-siang-9d-753",
-      "tags": [
-        "kerja",
-        "tes",
-        "terisolasi",
-        "suka",
-        "kerjaan",
-        "kantor",
-        "kantoran",
-        "pagi",
-        "siang",
-        "jam",
-        "cocok"
-      ],
-      "title": "Tes terisolasi: lebih suka kerja pagi atau siang?",
-      "isTest": true,
-      "slides": [
-        {
-          "id": "ts1",
-          "body": "Memilih jadwal kerja pagi atau siang.",
-          "type": "cover",
-          "label": "Cover",
-          "heading": "Tes terisolasi: lebih suka kerja pagi atau siang?"
-        },
-        {
-          "id": "ts2",
-          "body": "Banyak pekerja memilih jam kerja fleksibel sesuai ritme fokus masing-masing.",
-          "type": "why_debated",
-          "label": "Konteks"
-        },
-        {
-          "id": "ts3",
-          "body": "Sore bisa pulang lebih cepat.",
-          "type": "side_a",
-          "label": "Tim kerja pagi",
-          "points": [
-            "Pagi pikiran masih segar dan jalan belum terlalu macet."
-          ],
-          "campName": "Tim kerja pagi",
-          "linkedOptionIds": [
-            "A"
-          ]
-        },
-        {
-          "id": "ts4",
-          "body": "Tidak terburu-buru di pagi hari.",
-          "type": "side_b",
-          "label": "Tim kerja siang",
-          "points": [
-            "Bisa olahraga atau mengurus urusan rumah sebelum mulai kerja."
-          ],
-          "campName": "Tim kerja siang",
-          "linkedOptionIds": [
-            "B"
-          ]
-        }
-      ],
-      "status": "published",
-      "context": "Kartu uji coba otomatis untuk memverifikasi alur suara.",
-      "isScale": false,
-      "options": [
-        {
-          "id": "A",
-          "label": "Kerja pagi",
-          "optionIcon": "sun"
-        },
-        {
-          "id": "B",
-          "label": "Kerja siang",
-          "optionIcon": "sun"
-        }
-      ],
-      "category": "Kerja",
-      "pairRole": null,
-      "question": "Jam kerja mana yang lebih cocok?",
-      "research": null,
-      "createdAt": "2026-12-03T00:29:36.431Z",
-      "createdBy": "qa@kurioz.id",
-      "narrative": "Kartu uji coba otomatis untuk memverifikasi alur suara.",
-      "updatedAt": "2026-12-03T10:46:02.898Z",
-      "jenisKartu": "RINGAN",
-      "savesCount": 0,
-      "impressions": 0,
-      "isSensitive": false,
-      "isSponsored": false,
-      "publishedAt": "2026-12-03T00:29:36.431Z",
-      "scheduledAt": null,
-      "sharesCount": 0,
-      "sponsorName": null,
-      "pairedCardId": null,
-      "suggestionId": null,
-      "allowMultiple": false,
-      "coverImageAlt": null,
-      "coverImageUrl": "/assets/valo-waving.png",
-      "tujuanInsight": "",
-      "isPollOfTheDay": false,
-      "coverNeedsPhoto": false,
-      "coverPhotoError": null,
-      "generationError": null,
-      "coverImagePrompt": null,
-      "coverPhotoStatus": "ready",
-      "kategoriIndustri": "Lainnya",
-      "factCheckApproved": true,
-      "coverIsAiGenerated": true,
-      "suggestedByNickname": null,
-      "pertanyaanPerilakuTerkait": null
-    },
-    {
-      "id": "poll-4a807fd4-041",
-      "slug": "tes-terisolasi-arsip-apakah-kerja-empat-hari-cocok-d4-041",
-      "tags": [
-        "kerja",
-        "tes",
-        "terisolasi",
-        "arsip",
-        "kerjaan",
-        "kantor",
-        "kantoran",
-        "empat",
-        "hari",
-        "cocok",
-        "jadwal"
-      ],
-      "title": "Tes terisolasi arsip: apakah kerja empat hari cocok?",
-      "isTest": true,
-      "slides": [
-        {
-          "id": "cs1",
-          "body": "Uji coba polling arsip.",
-          "type": "cover",
-          "label": "Cover",
-          "heading": "Tes terisolasi arsip: apakah kerja empat hari cocok?"
-        },
-        {
-          "id": "cs2",
-          "body": "Beberapa perusahaan mencoba pekan kerja lebih pendek.",
-          "type": "why_debated",
-          "label": "Konteks"
-        },
-        {
-          "id": "cs3",
-          "type": "side_a",
-          "label": "Tim cocok",
-          "points": [
-            "Waktu istirahat lebih panjang."
-          ],
-          "campName": "Tim cocok",
-          "linkedOptionIds": [
-            "A"
-          ]
-        },
-        {
-          "id": "cs4",
-          "type": "side_b",
-          "label": "Tim tidak cocok",
-          "points": [
-            "Jam kerja harian bisa terasa terlalu padat."
-          ],
-          "campName": "Tim tidak cocok",
-          "linkedOptionIds": [
-            "B"
-          ]
-        }
-      ],
-      "status": "archived",
-      "context": "Kartu uji coba berstatus arsip.",
-      "isScale": false,
-      "options": [
-        {
-          "id": "A",
-          "label": "Cocok",
-          "optionIcon": "heart"
-        },
-        {
-          "id": "B",
-          "label": "Tidak cocok",
-          "optionIcon": "heart"
-        }
-      ],
-      "category": "Kerja",
-      "pairRole": null,
-      "question": "Apakah jadwal kerja empat hari cocok?",
-      "research": null,
-      "createdAt": "2026-12-03T00:27:35.882Z",
-      "createdBy": "qa@kurioz.id",
-      "narrative": "Kartu uji coba berstatus arsip.",
-      "updatedAt": "2026-12-03T10:46:02.898Z",
-      "jenisKartu": "RINGAN",
-      "savesCount": 0,
-      "impressions": 0,
-      "isSensitive": false,
-      "isSponsored": false,
-      "publishedAt": null,
-      "scheduledAt": null,
-      "sharesCount": 0,
-      "sponsorName": null,
-      "pairedCardId": null,
-      "suggestionId": null,
-      "allowMultiple": false,
-      "coverImageAlt": null,
-      "coverImageUrl": "/assets/valo-waving.png",
-      "tujuanInsight": "",
-      "isPollOfTheDay": false,
-      "coverNeedsPhoto": false,
-      "coverPhotoError": null,
-      "generationError": null,
-      "coverImagePrompt": null,
-      "coverPhotoStatus": "ready",
-      "kategoriIndustri": "Lainnya",
-      "factCheckApproved": true,
-      "coverIsAiGenerated": true,
-      "suggestedByNickname": null,
-      "pertanyaanPerilakuTerkait": null
-    },
-    {
-      "id": "poll-ed5a6704-7bc",
-      "slug": "tes-terisolasi-lebih-suka-kerja-pagi-atau-siang-04-7bc",
-      "tags": [
-        "kerja",
-        "tes",
-        "terisolasi",
-        "suka",
-        "kerjaan",
-        "kantor",
-        "kantoran",
-        "pagi",
-        "siang",
-        "jam",
-        "cocok"
-      ],
-      "title": "Tes terisolasi: lebih suka kerja pagi atau siang?",
-      "isTest": true,
-      "slides": [
-        {
-          "id": "ts1",
-          "body": "Memilih jadwal kerja pagi atau siang.",
-          "type": "cover",
-          "label": "Cover",
-          "heading": "Tes terisolasi: lebih suka kerja pagi atau siang?"
-        },
-        {
-          "id": "ts2",
-          "body": "Banyak pekerja memilih jam kerja fleksibel sesuai ritme fokus masing-masing.",
-          "type": "why_debated",
-          "label": "Konteks"
-        },
-        {
-          "id": "ts3",
-          "body": "Sore bisa pulang lebih cepat.",
-          "type": "side_a",
-          "label": "Tim kerja pagi",
-          "points": [
-            "Pagi pikiran masih segar dan jalan belum terlalu macet."
-          ],
-          "campName": "Tim kerja pagi",
-          "linkedOptionIds": [
-            "A"
-          ]
-        },
-        {
-          "id": "ts4",
-          "body": "Tidak terburu-buru di pagi hari.",
-          "type": "side_b",
-          "label": "Tim kerja siang",
-          "points": [
-            "Bisa olahraga atau mengurus urusan rumah sebelum mulai kerja."
-          ],
-          "campName": "Tim kerja siang",
-          "linkedOptionIds": [
-            "B"
-          ]
-        }
-      ],
-      "status": "published",
-      "context": "Kartu uji coba otomatis untuk memverifikasi alur suara.",
-      "isScale": false,
-      "options": [
-        {
-          "id": "A",
-          "label": "Kerja pagi",
-          "optionIcon": "sun"
-        },
-        {
-          "id": "B",
-          "label": "Kerja siang",
-          "optionIcon": "sun"
-        }
-      ],
-      "category": "Kerja",
-      "pairRole": null,
-      "question": "Jam kerja mana yang lebih cocok?",
-      "research": null,
-      "createdAt": "2026-12-03T00:27:35.757Z",
-      "createdBy": "qa@kurioz.id",
-      "narrative": "Kartu uji coba otomatis untuk memverifikasi alur suara.",
-      "updatedAt": "2026-12-03T10:46:02.898Z",
-      "jenisKartu": "RINGAN",
-      "savesCount": 0,
-      "impressions": 0,
-      "isSensitive": false,
-      "isSponsored": false,
-      "publishedAt": "2026-12-03T00:27:35.757Z",
-      "scheduledAt": null,
-      "sharesCount": 0,
-      "sponsorName": null,
-      "pairedCardId": null,
-      "suggestionId": null,
-      "allowMultiple": false,
-      "coverImageAlt": null,
-      "coverImageUrl": "/assets/valo-waving.png",
-      "tujuanInsight": "",
-      "isPollOfTheDay": false,
-      "coverNeedsPhoto": false,
-      "coverPhotoError": null,
-      "generationError": null,
-      "coverImagePrompt": null,
-      "coverPhotoStatus": "ready",
-      "kategoriIndustri": "Lainnya",
-      "factCheckApproved": true,
-      "coverIsAiGenerated": true,
-      "suggestedByNickname": null,
-      "pertanyaanPerilakuTerkait": null
-    },
-    {
-      "id": "poll-a19a90a4-7cf",
-      "slug": "tes-terisolasi-arsip-apakah-kerja-empat-hari-cocok-a4-7cf",
-      "tags": [
-        "kerja",
-        "tes",
-        "terisolasi",
-        "arsip",
-        "kerjaan",
-        "kantor",
-        "kantoran",
-        "empat",
-        "hari",
-        "cocok",
-        "jadwal"
-      ],
-      "title": "Tes terisolasi arsip: apakah kerja empat hari cocok?",
-      "isTest": true,
-      "slides": [
-        {
-          "id": "cs1",
-          "body": "Uji coba polling arsip.",
-          "type": "cover",
-          "label": "Cover",
-          "heading": "Tes terisolasi arsip: apakah kerja empat hari cocok?"
-        },
-        {
-          "id": "cs2",
-          "body": "Beberapa perusahaan mencoba pekan kerja lebih pendek.",
-          "type": "why_debated",
-          "label": "Konteks"
-        },
-        {
-          "id": "cs3",
-          "type": "side_a",
-          "label": "Tim cocok",
-          "points": [
-            "Waktu istirahat lebih panjang."
-          ],
-          "campName": "Tim cocok",
-          "linkedOptionIds": [
-            "a"
-          ]
-        },
-        {
-          "id": "cs4",
-          "type": "side_b",
-          "label": "Tim tidak cocok",
-          "points": [
-            "Jam kerja harian bisa terasa terlalu padat."
-          ],
-          "campName": "Tim tidak cocok",
-          "linkedOptionIds": [
-            "b"
-          ]
-        }
-      ],
-      "status": "archived",
-      "context": "Kartu uji coba berstatus arsip.",
-      "isScale": false,
-      "options": [
-        {
-          "id": "A",
-          "label": "Cocok",
-          "optionIcon": "heart"
-        },
-        {
-          "id": "B",
-          "label": "Tidak cocok",
-          "optionIcon": "heart"
-        }
-      ],
-      "category": "Kerja",
-      "pairRole": null,
-      "question": "Apakah jadwal kerja empat hari cocok?",
-      "research": null,
-      "createdAt": "2026-12-03T00:26:25.709Z",
-      "createdBy": "qa@kurioz.id",
-      "narrative": "Kartu uji coba berstatus arsip.",
-      "updatedAt": "2026-12-03T10:46:02.898Z",
-      "jenisKartu": "RINGAN",
-      "savesCount": 0,
-      "impressions": 0,
-      "isSensitive": false,
-      "isSponsored": false,
-      "publishedAt": null,
-      "scheduledAt": null,
-      "sharesCount": 0,
-      "sponsorName": null,
-      "pairedCardId": null,
-      "suggestionId": null,
-      "allowMultiple": false,
-      "coverImageAlt": null,
-      "coverImageUrl": "/assets/valo-waving.png",
-      "tujuanInsight": "",
-      "isPollOfTheDay": false,
-      "coverNeedsPhoto": false,
-      "coverPhotoError": null,
-      "generationError": null,
-      "coverImagePrompt": null,
-      "coverPhotoStatus": "ready",
-      "kategoriIndustri": "Lainnya",
-      "factCheckApproved": true,
-      "coverIsAiGenerated": true,
-      "suggestedByNickname": null,
-      "pertanyaanPerilakuTerkait": null
-    },
-    {
-      "id": "poll-f5480b24-1d9",
-      "slug": "tes-terisolasi-lebih-suka-kerja-pagi-atau-siang-24-1d9",
-      "tags": [
-        "kerja",
-        "tes",
-        "terisolasi",
-        "suka",
-        "kerjaan",
-        "kantor",
-        "kantoran",
-        "pagi",
-        "siang",
-        "jam",
-        "cocok"
-      ],
-      "title": "Tes terisolasi: lebih suka kerja pagi atau siang?",
-      "isTest": true,
-      "slides": [
-        {
-          "id": "ts1",
-          "body": "Memilih jadwal kerja pagi atau siang.",
-          "type": "cover",
-          "label": "Cover",
-          "heading": "Tes terisolasi: lebih suka kerja pagi atau siang?"
-        },
-        {
-          "id": "ts2",
-          "body": "Banyak pekerja memilih jam kerja fleksibel sesuai ritme fokus masing-masing.",
-          "type": "why_debated",
-          "label": "Konteks"
-        },
-        {
-          "id": "ts3",
-          "body": "Sore bisa pulang lebih cepat.",
-          "type": "side_a",
-          "label": "Tim kerja pagi",
-          "points": [
-            "Pagi pikiran masih segar dan jalan belum terlalu macet."
-          ],
-          "campName": "Tim kerja pagi",
-          "linkedOptionIds": [
-            "a"
-          ]
-        },
-        {
-          "id": "ts4",
-          "body": "Tidak terburu-buru di pagi hari.",
-          "type": "side_b",
-          "label": "Tim kerja siang",
-          "points": [
-            "Bisa olahraga atau mengurus urusan rumah sebelum mulai kerja."
-          ],
-          "campName": "Tim kerja siang",
-          "linkedOptionIds": [
-            "b"
-          ]
-        }
-      ],
-      "status": "published",
-      "context": "Kartu uji coba otomatis untuk memverifikasi alur suara.",
-      "isScale": false,
-      "options": [
-        {
-          "id": "A",
-          "label": "Kerja pagi",
-          "optionIcon": "sun"
-        },
-        {
-          "id": "B",
-          "label": "Kerja siang",
-          "optionIcon": "sun"
-        }
-      ],
-      "category": "Kerja",
-      "pairRole": null,
-      "question": "Jam kerja mana yang lebih cocok?",
-      "research": null,
-      "createdAt": "2026-12-03T00:26:25.586Z",
-      "createdBy": "qa@kurioz.id",
-      "narrative": "Kartu uji coba otomatis untuk memverifikasi alur suara.",
-      "updatedAt": "2026-12-03T10:46:02.898Z",
-      "jenisKartu": "RINGAN",
-      "savesCount": 0,
-      "impressions": 0,
-      "isSensitive": false,
-      "isSponsored": false,
-      "publishedAt": "2026-12-03T00:26:25.586Z",
-      "scheduledAt": null,
-      "sharesCount": 0,
-      "sponsorName": null,
-      "pairedCardId": null,
-      "suggestionId": null,
-      "allowMultiple": false,
-      "coverImageAlt": null,
-      "coverImageUrl": "/assets/valo-waving.png",
-      "tujuanInsight": "",
-      "isPollOfTheDay": false,
-      "coverNeedsPhoto": false,
-      "coverPhotoError": null,
-      "generationError": null,
-      "coverImagePrompt": null,
-      "coverPhotoStatus": "ready",
-      "kategoriIndustri": "Lainnya",
-      "factCheckApproved": true,
-      "coverIsAiGenerated": true,
-      "suggestedByNickname": null,
-      "pertanyaanPerilakuTerkait": null
-    },
-    {
       "id": "poll-k01",
       "slug": "tim-martabak-tebal-atau-tipis-kering-tipker-k01",
       "tags": [
@@ -998,7 +134,7 @@
       "stickerUrl2x": "/stickers/poll-k01@2x.webp",
       "suggestionId": null,
       "allowMultiple": false,
-      "coverImageAlt": null,
+      "coverImageAlt": "Sekotak martabak manis dengan potongan tebal empuk dan pinggiran tipis kering berdampingan",
       "coverImageUrl": "/uploads/poll-covers/k01.webp",
       "tujuanInsight": "",
       "isPollOfTheDay": true,
@@ -1175,7 +311,7 @@
       "stickerUrl2x": "/stickers/poll-k02@2x.webp",
       "suggestionId": null,
       "allowMultiple": false,
-      "coverImageAlt": null,
+      "coverImageAlt": "Es kopi seduh langsung di atas es batu di samping botol kaca cold brew di dapur pagi",
       "coverImageUrl": "/uploads/poll-covers/k02.webp",
       "tujuanInsight": "",
       "isPollOfTheDay": false,
@@ -1277,7 +413,7 @@
           "optionIcon": "banknote"
         }
       ],
-      "category": "Uang",
+      "category": "Keuangan",
       "pairRole": null,
       "question": "Kalau harga pesanan beda jauh, kamu paling nyaman split bill pakai cara apa?",
       "research": {
@@ -1326,7 +462,7 @@
       "stickerUrl2x": "/stickers/poll-k03@2x.webp",
       "suggestionId": null,
       "allowMultiple": false,
-      "coverImageAlt": null,
+      "coverImageAlt": "Meja makan bersama di restoran Indonesia dengan aneka hidangan, es teh, dan struk tagihan",
       "coverImageUrl": "/uploads/poll-covers/k03.webp",
       "tujuanInsight": "",
       "isPollOfTheDay": false,
@@ -1428,7 +564,7 @@
           "optionIcon": "zap"
         }
       ],
-      "category": "Uang",
+      "category": "Keuangan",
       "pairRole": null,
       "question": "Kalau urusan patungan penginapan bareng, kamu lebih nyaman transfer kapan?",
       "research": {
@@ -1477,7 +613,7 @@
       "stickerUrl2x": "/stickers/poll-k04@2x.webp",
       "suggestionId": null,
       "allowMultiple": false,
-      "coverImageAlt": null,
+      "coverImageAlt": "Vila liburan tropis Indonesia dengan kolam renang cerah dan tas akhir pekan",
       "coverImageUrl": "/uploads/poll-covers/k04.webp",
       "tujuanInsight": "",
       "isPollOfTheDay": false,
@@ -1628,7 +764,7 @@
       "stickerUrl2x": "/stickers/poll-k05@2x.webp",
       "suggestionId": null,
       "allowMultiple": false,
-      "coverImageAlt": null,
+      "coverImageAlt": "Meja kerja bersama dengan laptop, kopi, headphone, dan ponsel di ruang kantor modern",
       "coverImageUrl": "/uploads/poll-covers/k05.webp",
       "tujuanInsight": "",
       "isPollOfTheDay": false,
@@ -1779,7 +915,7 @@
       "stickerUrl2x": "/stickers/poll-k06@2x.webp",
       "suggestionId": null,
       "allowMultiple": false,
-      "coverImageAlt": null,
+      "coverImageAlt": "Ponsel dan laptop tertutup di atas meja samping tempat tidur kamar apartemen saat senja",
       "coverImageUrl": "/uploads/poll-covers/k06.webp",
       "tujuanInsight": "",
       "isPollOfTheDay": false,
@@ -1930,7 +1066,7 @@
       "stickerUrl2x": "/stickers/poll-k07@2x.webp",
       "suggestionId": null,
       "allowMultiple": false,
-      "coverImageAlt": null,
+      "coverImageAlt": "Pelajar memakai headphone belajar bahasa asing dengan buku catatan dan tablet di meja kayu",
       "coverImageUrl": "/uploads/poll-covers/k07.webp",
       "tujuanInsight": "",
       "isPollOfTheDay": false,
@@ -2081,7 +1217,7 @@
       "stickerUrl2x": "/stickers/poll-k08@2x.webp",
       "suggestionId": null,
       "allowMultiple": false,
-      "coverImageAlt": null,
+      "coverImageAlt": "Perkedel rumahan di samping buku resep tulisan tangan dan ponsel di atas penyangga dapur",
       "coverImageUrl": "/uploads/poll-covers/k08.webp",
       "tujuanInsight": "",
       "isPollOfTheDay": false,
@@ -2232,7 +1368,7 @@
       "stickerUrl2x": "/stickers/poll-k09@2x.webp",
       "suggestionId": null,
       "allowMultiple": false,
-      "coverImageAlt": null,
+      "coverImageAlt": "Suasana menonton film di ruang keluarga dengan sofa nyaman, semangkuk popcorn, dan cahaya layar TV",
       "coverImageUrl": "/uploads/poll-covers/k09.webp",
       "tujuanInsight": "",
       "isPollOfTheDay": false,
@@ -2397,7 +1533,7 @@
       "jenisKartu": "RINGAN",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k10@1x.webp",
-      "impressions": 5,
+      "impressions": 6,
       "isSensitive": false,
       "isSponsored": false,
       "publishedAt": "2026-11-29T04:20:14.068Z",
@@ -2409,7 +1545,7 @@
       "stickerUrl2x": "/stickers/poll-k10@2x.webp",
       "suggestionId": null,
       "allowMultiple": false,
-      "coverImageAlt": null,
+      "coverImageAlt": "Penonton menikmati video podcast di tablet menggunakan earbud nirkabel ditemani es teh",
       "coverImageUrl": "/uploads/poll-covers/k10.webp",
       "tujuanInsight": "",
       "isPollOfTheDay": false,
@@ -2461,7 +1597,7 @@
           "source": "Jakpat via Katadata, 2025",
           "sources": [
             {
-              "url": "https://katadata.co.id/",
+              "url": "",
               "nama": "Jakpat via Katadata",
               "tahun": "2025"
             }
@@ -2542,13 +1678,13 @@
       "research": {
         "fakta": [
           {
-            "url": "https://katadata.co.id",
+            "url": "",
             "teks": "Survei Jakpat mencatat 71%–79% konsumen muda Indonesia menjadikan diskon langsung sebagai pemicu utama checkout.",
             "tahun": "2025",
             "sumber": "Jakpat via Katadata"
           },
           {
-            "url": "https://jakpat.net",
+            "url": "",
             "teks": "Cashback poin lebih efektif memicu belanja ulang karena pembeli enggan membiarkan poinnya hangus.",
             "tahun": "2025",
             "sumber": "Jakpat"
@@ -2606,7 +1742,7 @@
       "stickerUrl2x": "/stickers/poll-k11@2x.webp",
       "suggestionId": null,
       "allowMultiple": false,
-      "coverImageAlt": null,
+      "coverImageAlt": "Tas belanja warna-warni, kotak paket rapi, ponsel, dan dompet di atas meja kayu terang",
       "coverImageUrl": "/uploads/poll-covers/k11.webp",
       "tujuanInsight": "Mengukur preferensi sikap (attitude) konsumen antara potongan harga langsung vs poin loyalitas pada nilai nominal setara",
       "isPollOfTheDay": false,
@@ -2658,7 +1794,7 @@
           "source": "Katadata & Jakpat, 2025",
           "sources": [
             {
-              "url": "https://katadata.co.id/",
+              "url": "",
               "nama": "Katadata & Jakpat",
               "tahun": "2025"
             }
@@ -2757,13 +1893,13 @@
       "research": {
         "fakta": [
           {
-            "url": "https://katadata.co.id",
+            "url": "",
             "teks": "Riset Katadata dan Jakpat mencatat diskon langsung dan gratis ongkir masih mendominasi checkout e-commerce Indonesia.",
             "tahun": "2025",
             "sumber": "Katadata & Jakpat"
           },
           {
-            "url": "https://goodstats.id",
+            "url": "",
             "teks": "Cashback poin sering jadi pilihan saat kuota voucher diskon langsung habis atau terbatas metode bayar.",
             "tahun": "2025",
             "sumber": "GoodStats"
@@ -2829,7 +1965,7 @@
       "stickerUrl2x": "/stickers/poll-k12@2x.webp",
       "suggestionId": null,
       "allowMultiple": false,
-      "coverImageAlt": null,
+      "coverImageAlt": "Tangan memegang ponsel di atas meja dekat kotak paket kardus terbuka dan gunting",
       "coverImageUrl": "/uploads/poll-covers/k12.webp",
       "tujuanInsight": "Validasi perilaku nyata (behavior) promo yang benar-benar dipakai saat checkout 30 hari terakhir dibanding sikap pada K11",
       "isPollOfTheDay": false,
@@ -2881,7 +2017,7 @@
           "source": "Populix via Katadata, 2025",
           "sources": [
             {
-              "url": "https://katadata.co.id/",
+              "url": "",
               "nama": "Populix via Katadata",
               "tahun": "2025"
             }
@@ -2980,13 +2116,13 @@
       "research": {
         "fakta": [
           {
-            "url": "https://katadata.co.id",
+            "url": "",
             "teks": "Survei Populix mencatat 42% Gen Z dan Milenial memisahkan pos tabungan, namun 31% masih sering belanja impulsif.",
             "tahun": "2025",
             "sumber": "Populix via Katadata"
           },
           {
-            "url": "https://ojk.go.id",
+            "url": "",
             "teks": "Survei Nasional OJK–BPS mencatat indeks literasi keuangan Indonesia berada di kisaran 65%–66%.",
             "tahun": "2025",
             "sumber": "OJK & BPS"
@@ -3052,7 +2188,7 @@
       "stickerUrl2x": "/stickers/poll-k13@2x.webp",
       "suggestionId": null,
       "allowMultiple": false,
-      "coverImageAlt": null,
+      "coverImageAlt": "Meja kafe dengan es kopi, kue kecil, buku catatan saku, pena, dan ponsel",
       "coverImageUrl": "/uploads/poll-covers/k13.webp",
       "tujuanInsight": "Mengukur preferensi sikap (attitude) terhadap metode pelacakan pengeluaran harian: catatan manual vs riwayat aplikasi digital",
       "isPollOfTheDay": false,
@@ -3088,13 +2224,13 @@
         "seminggu",
         "terakhir"
       ],
-      "title": "Jujur, Minggu ini sempat hitung uang jajan nggak?",
+      "title": "Jujur, minggu ini sempat hitung uang jajan nggak?",
       "slides": [
         {
           "id": "slide-1",
           "type": "cover",
           "label": "Cover",
-          "heading": "Jujur, Minggu ini sempat hitung uang jajan nggak?"
+          "heading": "Jujur, minggu ini sempat hitung uang jajan nggak?"
         },
         {
           "id": "slide-2",
@@ -3104,7 +2240,7 @@
           "source": "Katadata Insight Center, 2025",
           "sources": [
             {
-              "url": "https://katadata.co.id/",
+              "url": "",
               "nama": "Katadata Insight Center",
               "tahun": "2025"
             }
@@ -3203,13 +2339,13 @@
       "research": {
         "fakta": [
           {
-            "url": "https://katadata.co.id",
+            "url": "",
             "teks": "Riset Katadata mencatat 74% belanja bulanan anak muda untuk kebutuhan pokok dan 17% untuk gaya hidup termasuk jajan.",
             "tahun": "2025",
             "sumber": "Katadata Insight Center"
           },
           {
-            "url": "https://goodstats.id",
+            "url": "",
             "teks": "Laporan Jakpat mencatat pengguna muda makin mengandalkan riwayat e-wallet untuk memantau arus kas harian.",
             "tahun": "2025",
             "sumber": "Jakpat via GoodStats"
@@ -3275,7 +2411,7 @@
       "stickerUrl2x": "/stickers/poll-k14@2x.webp",
       "suggestionId": null,
       "allowMultiple": false,
-      "coverImageAlt": null,
+      "coverImageAlt": "Seseorang duduk di meja kayu rumah mengecek ponsel di samping struk jajan kafe dan dompet",
       "coverImageUrl": "/uploads/poll-covers/k14.webp",
       "tujuanInsight": "Validasi perilaku nyata (behavior) pengecekan pengeluaran jajan dalam 7 hari terakhir dibanding niat pada K13",
       "isPollOfTheDay": false,
@@ -3414,7 +2550,7 @@
       "jenisKartu": "RINGAN",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k15@1x.webp",
-      "impressions": 5,
+      "impressions": 6,
       "isSensitive": false,
       "isSponsored": false,
       "publishedAt": "2026-11-29T04:15:14.068Z",
@@ -3426,7 +2562,7 @@
       "stickerUrl2x": "/stickers/poll-k15@2x.webp",
       "suggestionId": null,
       "allowMultiple": false,
-      "coverImageAlt": null,
+      "coverImageAlt": "Stasiun kereta layang dan bus kota di Jakarta saat jam berangkat pagi yang cerah",
       "coverImageUrl": "/uploads/poll-covers/k15.webp",
       "tujuanInsight": "",
       "isPollOfTheDay": false,
@@ -3577,7 +2713,7 @@
       "stickerUrl2x": "/stickers/poll-k16@2x.webp",
       "suggestionId": null,
       "allowMultiple": false,
-      "coverImageAlt": null,
+      "coverImageAlt": "Halte bus kota teduh di pinggir jalan berpohon dengan penumpang menunggu bus yang mendekat",
       "coverImageUrl": "/uploads/poll-covers/k16.webp",
       "tujuanInsight": "",
       "isPollOfTheDay": false,
@@ -3629,7 +2765,7 @@
           "source": "Katadata Insight Center, 2024",
           "sources": [
             {
-              "url": "https://katadata.co.id/",
+              "url": "",
               "nama": "Katadata Insight Center",
               "tahun": "2024"
             }
@@ -3704,19 +2840,19 @@
           "optionIcon": "cup-soda"
         }
       ],
-      "category": "Brand",
+      "category": "Gaya Hidup",
       "pairRole": null,
       "question": "Kalau kondisinya setara semua, cara mana yang paling pengin kamu pilih?",
       "research": {
         "fakta": [
           {
-            "url": "https://katadata.co.id",
+            "url": "",
             "teks": "Katadata mencatat produk rumah tangga ramah lingkungan sudah dibeli 47,8% konsumen Indonesia.",
             "tahun": "2024",
             "sumber": "Katadata Insight Center"
           },
           {
-            "url": "https://goodstats.id",
+            "url": "",
             "teks": "Survei Snapcart mencatat 84% konsumen pernah membeli produk ramah lingkungan dan 50% suka kemasan minim limbah.",
             "tahun": "2025",
             "sumber": "Snapcart via GoodStats"
@@ -3774,7 +2910,7 @@
       "stickerUrl2x": "/stickers/poll-k17@2x.webp",
       "suggestionId": null,
       "allowMultiple": false,
-      "coverImageAlt": null,
+      "coverImageAlt": "Botol kaca dispenser sabun isi ulang di samping kemasan pouch refill dekat wastafel dapur",
       "coverImageUrl": "/uploads/poll-covers/k17.webp",
       "tujuanInsight": "Mengukur sikap (attitude) keberlanjutan konsumen terhadap sistem isi ulang gerai, pouch refill, vs botol baru saat harga & merek setara",
       "isPollOfTheDay": false,
@@ -3826,7 +2962,7 @@
           "source": "Katadata Insight Center, 2024",
           "sources": [
             {
-              "url": "https://katadata.co.id/",
+              "url": "",
               "nama": "Katadata Insight Center",
               "tahun": "2024"
             }
@@ -3919,19 +3055,19 @@
           "optionIcon": "shopping-bag"
         }
       ],
-      "category": "Brand",
+      "category": "Gaya Hidup",
       "pairRole": null,
       "question": "Terakhir kali beli sabun cuci piring dalam 30 hari ini, bentuk mana yang kamu beli?",
       "research": {
         "fakta": [
           {
-            "url": "https://katadata.co.id",
+            "url": "",
             "teks": "Survei Katadata mencatat minat pada kemasan isi ulang tinggi, namun gerai refill fisik masih jauh lebih terbatas.",
             "tahun": "2024",
             "sumber": "Katadata Insight Center"
           },
           {
-            "url": "https://goodstats.id",
+            "url": "",
             "teks": "Kemasan pouch refill mendominasi rak ritel modern Indonesia karena harga per mililiternya lebih hemat.",
             "tahun": "2025",
             "sumber": "GoodStats"
@@ -3997,7 +3133,7 @@
       "stickerUrl2x": "/stickers/poll-k18@2x.webp",
       "suggestionId": null,
       "allowMultiple": false,
-      "coverImageAlt": null,
+      "coverImageAlt": "Tas belanja anyaman di meja dapur dengan kemasan refill sabun cuci piring dan botol polos",
       "coverImageUrl": "/uploads/poll-covers/k18.webp",
       "tujuanInsight": "Validasi perilaku nyata (behavior) pembelian kemasan sabun cuci piring dalam 30 hari terakhir untuk memetakan gap sikap vs aksi dari K17",
       "isPollOfTheDay": false,
@@ -4148,7 +3284,7 @@
       "stickerUrl2x": "/stickers/poll-k19@2x.webp",
       "suggestionId": null,
       "allowMultiple": false,
-      "coverImageAlt": null,
+      "coverImageAlt": "Kotak paket kardus terbuka dengan bubble wrap di samping ponsel dan earphone di meja rumah",
       "coverImageUrl": "/uploads/poll-covers/k19.webp",
       "tujuanInsight": "",
       "isPollOfTheDay": false,
@@ -4299,7 +3435,7 @@
       "stickerUrl2x": "/stickers/poll-k20@2x.webp",
       "suggestionId": null,
       "allowMultiple": false,
-      "coverImageAlt": null,
+      "coverImageAlt": "Seseorang duduk di sofa rumah memantau layar ponsel dengan tenang sambil menikmati secangkir teh",
       "coverImageUrl": "/uploads/poll-covers/k20.webp",
       "tujuanInsight": "",
       "isPollOfTheDay": false,
@@ -4435,7 +3571,7 @@
       "jenisKartu": "RINGAN",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k21@1x.webp",
-      "impressions": 7,
+      "impressions": 10,
       "isSensitive": false,
       "isSponsored": false,
       "publishedAt": "2026-12-03T12:15:55.304Z",
@@ -4585,7 +3721,7 @@
       "jenisKartu": "RINGAN",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k22@1x.webp",
-      "impressions": 5,
+      "impressions": 12,
       "isSensitive": false,
       "isSponsored": false,
       "publishedAt": "2026-12-03T12:14:55.304Z",
@@ -4699,7 +3835,7 @@
           "optionIcon": "zap"
         }
       ],
-      "category": "Uang",
+      "category": "Keuangan",
       "pairRole": null,
       "question": "Kalau teman dekatmu nikah, kamu lebih suka kasih apa?",
       "research": {
@@ -4736,7 +3872,7 @@
       "jenisKartu": "RINGAN",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k23@1x.webp",
-      "impressions": 1,
+      "impressions": 2,
       "isSensitive": false,
       "isSponsored": false,
       "publishedAt": "2026-12-03T12:13:55.304Z",
@@ -4850,7 +3986,7 @@
           "optionIcon": "smile"
         }
       ],
-      "category": "Uang",
+      "category": "Keuangan",
       "pairRole": null,
       "question": "Kalau nominalnya kecil dan temanmu kelihatan lupa, kamu bakal ngapain?",
       "research": {
@@ -4887,7 +4023,7 @@
       "jenisKartu": "RINGAN",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k24@1x.webp",
-      "impressions": 0,
+      "impressions": 1,
       "isSensitive": false,
       "isSponsored": false,
       "publishedAt": "2026-12-03T12:12:55.304Z",
@@ -5038,7 +4174,7 @@
       "jenisKartu": "RINGAN",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k25@1x.webp",
-      "impressions": 0,
+      "impressions": 1,
       "isSensitive": false,
       "isSponsored": false,
       "publishedAt": "2026-12-03T12:11:55.304Z",
@@ -5143,12 +4279,12 @@
       "options": [
         {
           "id": "A",
-          "label": "Rapi, cuma ada barang yang",
+          "label": "Rapi, cuma ada barang yang dipakai",
           "optionIcon": "sparkles"
         },
         {
           "id": "B",
-          "label": "Penuh barang, tapi tahu",
+          "label": "Penuh barang, tapi tahu letaknya",
           "optionIcon": "zap"
         }
       ],
@@ -5189,7 +4325,7 @@
       "jenisKartu": "RINGAN",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k26@1x.webp",
-      "impressions": 0,
+      "impressions": 1,
       "isSensitive": false,
       "isSponsored": false,
       "publishedAt": "2026-12-03T12:10:55.304Z",
@@ -5340,7 +4476,7 @@
       "jenisKartu": "RINGAN",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k27@1x.webp",
-      "impressions": 0,
+      "impressions": 1,
       "isSensitive": false,
       "isSponsored": false,
       "publishedAt": "2026-12-03T12:09:55.304Z",
@@ -5596,7 +4732,7 @@
       "options": [
         {
           "id": "A",
-          "label": "Langsung dengerin saat itu",
+          "label": "Langsung dengerin saat itu juga",
           "optionIcon": "zap"
         },
         {
@@ -5858,7 +4994,7 @@
           "source": "Jakpat via Katadata, 2025",
           "sources": [
             {
-              "url": "https://katadata.co.id/",
+              "url": "",
               "nama": "Jakpat via Katadata",
               "tahun": "2025"
             }
@@ -5928,7 +5064,7 @@
         },
         {
           "id": "C",
-          "label": "Sama aja, yang penting",
+          "label": "Sama aja, yang penting totalnya turun",
           "optionIcon": "sliders"
         }
       ],
@@ -5938,7 +5074,7 @@
       "research": {
         "fakta": [
           {
-            "url": "https://katadata.co.id",
+            "url": "",
             "teks": "Survei Jakpat mencatat gratis ongkir dan diskon langsung tetap menjadi dua promo paling menentukan saat konsumen Indonesia belanja online.",
             "tahun": "2025",
             "sumber": "Jakpat via Katadata"
@@ -5984,7 +5120,7 @@
       "jenisKartu": "INSIGHT",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k31@1x.webp",
-      "impressions": 3,
+      "impressions": 9,
       "isSensitive": false,
       "isSponsored": false,
       "publishedAt": "2026-12-03T12:05:55.304Z",
@@ -6049,7 +5185,7 @@
           "source": "Katadata & Jakpat, 2025",
           "sources": [
             {
-              "url": "https://katadata.co.id/",
+              "url": "",
               "nama": "Katadata & Jakpat",
               "tahun": "2025"
             }
@@ -6132,7 +5268,7 @@
         },
         {
           "id": "C",
-          "label": "Nggak pakai voucher sama",
+          "label": "Nggak pakai voucher sama sekali",
           "optionIcon": "gift"
         },
         {
@@ -6147,7 +5283,7 @@
       "research": {
         "fakta": [
           {
-            "url": "https://katadata.co.id",
+            "url": "",
             "teks": "Laporan perilaku e-commerce Indonesia menunjukkan kuota dan syarat minimal belanja sering mengubah jenis voucher yang dipakai saat checkout.",
             "tahun": "2025",
             "sumber": "Katadata & Jakpat"
@@ -6266,7 +5402,7 @@
           "source": "Populix via Katadata, 2025",
           "sources": [
             {
-              "url": "https://katadata.co.id/",
+              "url": "",
               "nama": "Populix via Katadata",
               "tahun": "2025"
             }
@@ -6339,7 +5475,7 @@
       "options": [
         {
           "id": "A",
-          "label": "Pisah ke rekening atau",
+          "label": "Pisah ke rekening atau kantong khusus",
           "optionIcon": "sparkles"
         },
         {
@@ -6349,7 +5485,7 @@
         },
         {
           "id": "C",
-          "label": "Langsung beliin emas /",
+          "label": "Langsung beliin emas / investasi",
           "optionIcon": "zap"
         },
         {
@@ -6364,7 +5500,7 @@
       "research": {
         "fakta": [
           {
-            "url": "https://katadata.co.id",
+            "url": "",
             "teks": "Survei Populix mencatat 42% anak muda Indonesia sudah memisahkan pos tabungan, namun 31% masih sering tergoda belanja impulsif.",
             "tahun": "2025",
             "sumber": "Populix via Katadata"
@@ -6418,7 +5554,7 @@
       "jenisKartu": "INSIGHT",
       "savesCount": 0,
       "stickerUrl": "/stickers/poll-k33@1x.webp",
-      "impressions": 0,
+      "impressions": 1,
       "isSensitive": false,
       "isSponsored": false,
       "publishedAt": "2026-12-03T12:03:55.304Z",
@@ -6483,7 +5619,7 @@
           "source": "OJK & BPS, 2025",
           "sources": [
             {
-              "url": "https://ojk.go.id/",
+              "url": "",
               "nama": "OJK & BPS",
               "tahun": "2025"
             }
@@ -6556,22 +5692,22 @@
       "options": [
         {
           "id": "A",
-          "label": "Sudah pindah ke",
+          "label": "Sudah pindah ke rekening/kantong khusus",
           "optionIcon": "sparkles"
         },
         {
           "id": "B",
-          "label": "Masih nyampur di rekening",
+          "label": "Masih nyampur di rekening utama",
           "optionIcon": "zap"
         },
         {
           "id": "C",
-          "label": "Sudah jadi emas / produk",
+          "label": "Sudah jadi emas / produk investasi",
           "optionIcon": "sliders"
         },
         {
           "id": "D",
-          "label": "Habis kepakai / belum",
+          "label": "Habis kepakai / belum sempat nyisihin",
           "optionIcon": "droplet"
         }
       ],
@@ -6581,7 +5717,7 @@
       "research": {
         "fakta": [
           {
-            "url": "https://ojk.go.id",
+            "url": "",
             "teks": "Survei Nasional OJK dan BPS mencatat tingkat inklusi keuangan Indonesia sudah tinggi, namun kedisiplinan menabung rutin masih beragam.",
             "tahun": "2025",
             "sumber": "OJK & BPS"
@@ -6745,7 +5881,7 @@
         },
         {
           "id": "B",
-          "label": "Berhenti dan tanya warga",
+          "label": "Berhenti dan tanya warga sekitar",
           "optionIcon": "message-circle"
         }
       ],
@@ -6891,12 +6027,12 @@
       "options": [
         {
           "id": "A",
-          "label": "Nyicil dari beberapa hari",
+          "label": "Nyicil dari beberapa hari sebelumnya",
           "optionIcon": "clock"
         },
         {
           "id": "B",
-          "label": "Ngebut malam sebelum",
+          "label": "Ngebut malam sebelum berangkat",
           "optionIcon": "moon"
         }
       ],
@@ -7002,7 +6138,7 @@
           "source": "Katadata Insight Center, 2025",
           "sources": [
             {
-              "url": "https://katadata.co.id/",
+              "url": "",
               "nama": "Katadata Insight Center",
               "tahun": "2025"
             }
@@ -7062,12 +6198,12 @@
       "options": [
         {
           "id": "A",
-          "label": "Bahan awet dan nyaman",
+          "label": "Bahan awet dan nyaman dipakai lama",
           "optionIcon": "heart"
         },
         {
           "id": "B",
-          "label": "Model yang lagi tren dan",
+          "label": "Model yang lagi tren dan stylish",
           "optionIcon": "zap"
         },
         {
@@ -7076,13 +6212,13 @@
           "optionIcon": "sliders"
         }
       ],
-      "category": "Brand",
+      "category": "Gaya Hidup",
       "pairRole": "attitude",
       "question": "Kalau harganya sama, mana yang lebih kamu utamakan saat beli pakaian?",
       "research": {
         "fakta": [
           {
-            "url": "https://katadata.co.id",
+            "url": "",
             "teks": "Riset konsumen ritel mencatat kualitas bahan dan kenyamanan masih menjadi pertimbangan utama pembeli pakaian di Indonesia selain harga.",
             "tahun": "2025",
             "sumber": "Katadata Insight Center"
@@ -7193,7 +6329,7 @@
           "source": "GoodStats, 2025",
           "sources": [
             {
-              "url": "https://goodstats.id/",
+              "url": "",
               "nama": "GoodStats",
               "tahun": "2025"
             }
@@ -7266,12 +6402,12 @@
       "options": [
         {
           "id": "A",
-          "label": "Pakaian polos / dasar yang",
+          "label": "Pakaian polos / dasar yang awet",
           "optionIcon": "sparkles"
         },
         {
           "id": "B",
-          "label": "Pakaian model kekinian /",
+          "label": "Pakaian model kekinian / lagi tren",
           "optionIcon": "zap"
         },
         {
@@ -7281,17 +6417,17 @@
         },
         {
           "id": "D",
-          "label": "Lupa / sudah lama nggak",
+          "label": "Lupa / sudah lama nggak beli baju",
           "optionIcon": "clock"
         }
       ],
-      "category": "Brand",
+      "category": "Gaya Hidup",
       "pairRole": "behavior",
       "question": "Pakaian terakhir yang kamu beli itu lebih masuk ke kategori mana?",
       "research": {
         "fakta": [
           {
-            "url": "https://goodstats.id",
+            "url": "",
             "teks": "Laporan belanja fashion lokal menunjukkan promo ritel dan media sosial sering memengaruhi keputusan akhir pembeli di luar rencana awal.",
             "tahun": "2025",
             "sumber": "GoodStats"
@@ -7450,12 +6586,12 @@
       "options": [
         {
           "id": "A",
-          "label": "Langsung cas pas menyentuh",
+          "label": "Langsung cas pas menyentuh 20%",
           "optionIcon": "zap"
         },
         {
           "id": "B",
-          "label": "Tunggu sampai hampir habis",
+          "label": "Tunggu sampai hampir habis baru cas",
           "optionIcon": "clock"
         }
       ],
@@ -7606,7 +6742,7 @@
         },
         {
           "id": "B",
-          "label": "Biarin aja selama masih",
+          "label": "Biarin aja selama masih bisa dibuka",
           "optionIcon": "smile"
         }
       ],
@@ -9035,879 +8171,61 @@
       "koleksiEligibilityBackfilled": true
     },
     {
-      "cardId": "poll-ed5a6704-7bc",
+      "cardId": "poll-k21",
       "choice": "A",
       "gender": null,
       "userId": null,
-      "voteId": "dv-917af28e-9cec-4a64-a9c6-7c4ef5bee83e",
+      "voteId": "dv-484a1675-11f8-46d4-864a-53a75799ef03",
       "ageRange": null,
       "province": null,
       "undoUsed": false,
       "isTooFast": false,
-      "timestamp": "2026-12-03T00:27:36.153Z",
+      "timestamp": "2026-12-04T11:43:55.939Z",
+      "feedSource": "ramai",
       "profession": null,
-      "anonymousId": "e2e-voter-1",
+      "anonymousId": "227ac30b-6eef-4d6c-be88-41559fb2f575",
       "islandGroup": null,
       "isSuspicious": false,
-      "timeToVoteMs": null,
-      "isAdminOrTest": true,
+      "timeToVoteMs": 3246,
+      "openedContextSlide": false,
       "qualifiesForKoleksi": false,
       "displayedOptionOrder": [
         "A",
         "B"
       ],
-      "participantCountAtVote": 11,
-      "participantCountBackfilled": true,
-      "koleksiEligibilityBackfilled": true
-    },
-    {
-      "cardId": "poll-ed5a6704-7bc",
-      "choice": "B",
-      "gender": null,
-      "userId": null,
-      "voteId": "dv-778e18c7-aeb7-4f33-baee-1f7026423bc0",
-      "ageRange": null,
-      "province": null,
-      "undoUsed": false,
-      "isTooFast": false,
-      "timestamp": "2026-12-03T00:27:36.279Z",
-      "profession": null,
-      "anonymousId": "e2e-voter-2",
-      "islandGroup": null,
-      "isSuspicious": false,
-      "timeToVoteMs": null,
-      "isAdminOrTest": true,
-      "qualifiesForKoleksi": false,
-      "displayedOptionOrder": [
-        "A",
-        "B"
-      ],
-      "participantCountAtVote": 11,
-      "participantCountBackfilled": true,
-      "koleksiEligibilityBackfilled": true
-    },
-    {
-      "cardId": "poll-ed5a6704-7bc",
-      "choice": "A",
-      "gender": null,
-      "userId": null,
-      "voteId": "dv-0ed97c8e-73b8-457c-9e34-804d3b7140c8",
-      "ageRange": null,
-      "province": null,
-      "undoUsed": false,
-      "isTooFast": false,
-      "timestamp": "2026-12-03T00:27:36.398Z",
-      "profession": null,
-      "anonymousId": "e2e-voter-3",
-      "islandGroup": null,
-      "isSuspicious": false,
-      "timeToVoteMs": null,
-      "isAdminOrTest": true,
-      "qualifiesForKoleksi": false,
-      "displayedOptionOrder": [
-        "A",
-        "B"
-      ],
-      "participantCountAtVote": 11,
-      "participantCountBackfilled": true,
-      "koleksiEligibilityBackfilled": true
-    },
-    {
-      "cardId": "poll-ed5a6704-7bc",
-      "choice": "A",
-      "gender": null,
-      "userId": null,
-      "voteId": "dv-2f3ef70b-31bd-4605-a96e-7f88a728dd31",
-      "ageRange": null,
-      "province": null,
-      "undoUsed": false,
-      "isTooFast": false,
-      "timestamp": "2026-12-03T00:27:36.518Z",
-      "profession": null,
-      "anonymousId": "e2e-voter-4",
-      "islandGroup": null,
-      "isSuspicious": false,
-      "timeToVoteMs": null,
-      "isAdminOrTest": true,
-      "qualifiesForKoleksi": false,
-      "displayedOptionOrder": [
-        "A",
-        "B"
-      ],
-      "participantCountAtVote": 11,
-      "participantCountBackfilled": true,
-      "koleksiEligibilityBackfilled": true
-    },
-    {
-      "cardId": "poll-ed5a6704-7bc",
-      "choice": "A",
-      "gender": null,
-      "userId": null,
-      "voteId": "dv-2244a6d2-9322-46f4-8747-b85a02a25746",
-      "ageRange": null,
-      "province": null,
-      "undoUsed": false,
-      "isTooFast": false,
-      "timestamp": "2026-12-03T00:27:36.637Z",
-      "profession": null,
-      "anonymousId": "e2e-voter-5",
-      "islandGroup": null,
-      "isSuspicious": false,
-      "timeToVoteMs": null,
-      "isAdminOrTest": true,
-      "qualifiesForKoleksi": false,
-      "displayedOptionOrder": [
-        "A",
-        "B"
-      ],
-      "participantCountAtVote": 11,
-      "participantCountBackfilled": true,
-      "koleksiEligibilityBackfilled": true
-    },
-    {
-      "cardId": "poll-ed5a6704-7bc",
-      "choice": "A",
-      "gender": null,
-      "userId": null,
-      "voteId": "dv-88b620ab-9328-48f0-a3d7-69cd25823e12",
-      "ageRange": null,
-      "province": null,
-      "undoUsed": false,
-      "isTooFast": false,
-      "timestamp": "2026-12-03T00:27:36.759Z",
-      "profession": null,
-      "anonymousId": "e2e-voter-6",
-      "islandGroup": null,
-      "isSuspicious": false,
-      "timeToVoteMs": null,
-      "isAdminOrTest": true,
-      "qualifiesForKoleksi": false,
-      "displayedOptionOrder": [
-        "A",
-        "B"
-      ],
-      "participantCountAtVote": 11,
-      "participantCountBackfilled": true,
-      "koleksiEligibilityBackfilled": true
-    },
-    {
-      "cardId": "poll-ed5a6704-7bc",
-      "choice": "A",
-      "gender": null,
-      "userId": null,
-      "voteId": "dv-4ed6217a-2998-45e5-9d57-0b9d16a025b9",
-      "ageRange": null,
-      "province": null,
-      "undoUsed": false,
-      "isTooFast": false,
-      "timestamp": "2026-12-03T00:27:36.881Z",
-      "profession": null,
-      "anonymousId": "e2e-voter-7",
-      "islandGroup": null,
-      "isSuspicious": false,
-      "timeToVoteMs": null,
-      "isAdminOrTest": true,
-      "qualifiesForKoleksi": false,
-      "displayedOptionOrder": [
-        "A",
-        "B"
-      ],
-      "participantCountAtVote": 11,
-      "participantCountBackfilled": true,
-      "koleksiEligibilityBackfilled": true
-    },
-    {
-      "cardId": "poll-ed5a6704-7bc",
-      "choice": "B",
-      "gender": null,
-      "userId": null,
-      "voteId": "dv-00891e3a-9d45-40b7-9ea7-1a61a0ec70c1",
-      "ageRange": null,
-      "province": null,
-      "undoUsed": false,
-      "isTooFast": false,
-      "timestamp": "2026-12-03T00:27:37.000Z",
-      "profession": null,
-      "anonymousId": "e2e-voter-8",
-      "islandGroup": null,
-      "isSuspicious": false,
-      "timeToVoteMs": null,
-      "isAdminOrTest": true,
-      "qualifiesForKoleksi": false,
-      "displayedOptionOrder": [
-        "A",
-        "B"
-      ],
-      "participantCountAtVote": 11,
-      "participantCountBackfilled": true,
-      "koleksiEligibilityBackfilled": true
-    },
-    {
-      "cardId": "poll-ed5a6704-7bc",
-      "choice": "B",
-      "gender": null,
-      "userId": null,
-      "voteId": "dv-2948e345-339c-49bb-b577-4adf39d82419",
-      "ageRange": null,
-      "province": null,
-      "undoUsed": false,
-      "isTooFast": false,
-      "timestamp": "2026-12-03T00:27:37.125Z",
-      "profession": null,
-      "anonymousId": "e2e-voter-9",
-      "islandGroup": null,
-      "isSuspicious": false,
-      "timeToVoteMs": null,
-      "isAdminOrTest": true,
-      "qualifiesForKoleksi": false,
-      "displayedOptionOrder": [
-        "A",
-        "B"
-      ],
-      "participantCountAtVote": 11,
-      "participantCountBackfilled": true,
-      "koleksiEligibilityBackfilled": true
-    },
-    {
-      "cardId": "poll-ed5a6704-7bc",
-      "choice": "B",
-      "gender": null,
-      "userId": null,
-      "voteId": "dv-8a484ef5-a8f0-455d-b284-6fb87597adcb",
-      "ageRange": null,
-      "province": null,
-      "undoUsed": false,
-      "isTooFast": false,
-      "timestamp": "2026-12-03T00:27:37.245Z",
-      "profession": null,
-      "anonymousId": "e2e-voter-10",
-      "islandGroup": null,
-      "isSuspicious": false,
-      "timeToVoteMs": null,
-      "isAdminOrTest": true,
-      "qualifiesForKoleksi": false,
-      "displayedOptionOrder": [
-        "A",
-        "B"
-      ],
-      "participantCountAtVote": 11,
-      "participantCountBackfilled": true,
-      "koleksiEligibilityBackfilled": true
-    },
-    {
-      "cardId": "poll-ed5a6704-7bc",
-      "choice": "A",
-      "gender": null,
-      "userId": null,
-      "voteId": "dv-mig-ef354a33-8c4f-4675-9135-77ddf184540e",
-      "ageRange": null,
-      "province": null,
-      "undoUsed": true,
-      "isTooFast": false,
-      "timestamp": "2026-12-03T00:27:37.372Z",
-      "profession": null,
-      "anonymousId": "e2e-migrated-user",
-      "islandGroup": null,
-      "isSuspicious": false,
-      "timeToVoteMs": null,
-      "qualifiesForKoleksi": false,
-      "displayedOptionOrder": [
-        "A",
-        "B"
-      ],
-      "participantCountAtVote": 11,
-      "participantCountBackfilled": true,
-      "koleksiEligibilityBackfilled": true
-    },
-    {
-      "cardId": "poll-70aeda9d-753",
-      "choice": "A",
-      "gender": null,
-      "userId": null,
-      "voteId": "dv-f0cf3905-e71a-4480-90f8-325bd5f3569d",
-      "ageRange": null,
-      "province": null,
-      "undoUsed": false,
-      "isTooFast": false,
-      "timestamp": "2026-12-03T00:29:36.827Z",
-      "profession": null,
-      "anonymousId": "e2e-voter-1",
-      "islandGroup": null,
-      "isSuspicious": false,
-      "timeToVoteMs": null,
-      "isAdminOrTest": true,
-      "qualifiesForKoleksi": false,
-      "displayedOptionOrder": [
-        "A",
-        "B"
-      ],
-      "participantCountAtVote": 11,
-      "participantCountBackfilled": true,
-      "koleksiEligibilityBackfilled": true
-    },
-    {
-      "cardId": "poll-70aeda9d-753",
-      "choice": "B",
-      "gender": null,
-      "userId": null,
-      "voteId": "dv-b51d141e-dc58-4f74-85f0-0f8c2aabbae1",
-      "ageRange": null,
-      "province": null,
-      "undoUsed": false,
-      "isTooFast": false,
-      "timestamp": "2026-12-03T00:29:36.952Z",
-      "profession": null,
-      "anonymousId": "e2e-voter-2",
-      "islandGroup": null,
-      "isSuspicious": false,
-      "timeToVoteMs": null,
-      "isAdminOrTest": true,
-      "qualifiesForKoleksi": false,
-      "displayedOptionOrder": [
-        "A",
-        "B"
-      ],
-      "participantCountAtVote": 11,
-      "participantCountBackfilled": true,
-      "koleksiEligibilityBackfilled": true
-    },
-    {
-      "cardId": "poll-70aeda9d-753",
-      "choice": "A",
-      "gender": null,
-      "userId": null,
-      "voteId": "dv-48c61ba3-7d7a-46f5-a4cd-03c08b2885f4",
-      "ageRange": null,
-      "province": null,
-      "undoUsed": false,
-      "isTooFast": false,
-      "timestamp": "2026-12-03T00:29:37.071Z",
-      "profession": null,
-      "anonymousId": "e2e-voter-3",
-      "islandGroup": null,
-      "isSuspicious": false,
-      "timeToVoteMs": null,
-      "isAdminOrTest": true,
-      "qualifiesForKoleksi": false,
-      "displayedOptionOrder": [
-        "A",
-        "B"
-      ],
-      "participantCountAtVote": 11,
-      "participantCountBackfilled": true,
-      "koleksiEligibilityBackfilled": true
-    },
-    {
-      "cardId": "poll-70aeda9d-753",
-      "choice": "A",
-      "gender": null,
-      "userId": null,
-      "voteId": "dv-a066d698-427e-4cce-9fe7-0b51f73a7468",
-      "ageRange": null,
-      "province": null,
-      "undoUsed": false,
-      "isTooFast": false,
-      "timestamp": "2026-12-03T00:29:37.196Z",
-      "profession": null,
-      "anonymousId": "e2e-voter-4",
-      "islandGroup": null,
-      "isSuspicious": false,
-      "timeToVoteMs": null,
-      "isAdminOrTest": true,
-      "qualifiesForKoleksi": false,
-      "displayedOptionOrder": [
-        "A",
-        "B"
-      ],
-      "participantCountAtVote": 11,
-      "participantCountBackfilled": true,
-      "koleksiEligibilityBackfilled": true
-    },
-    {
-      "cardId": "poll-70aeda9d-753",
-      "choice": "A",
-      "gender": null,
-      "userId": null,
-      "voteId": "dv-57eb3787-58a6-44c5-9982-e3b1e0446520",
-      "ageRange": null,
-      "province": null,
-      "undoUsed": false,
-      "isTooFast": false,
-      "timestamp": "2026-12-03T00:29:37.320Z",
-      "profession": null,
-      "anonymousId": "e2e-voter-5",
-      "islandGroup": null,
-      "isSuspicious": false,
-      "timeToVoteMs": null,
-      "isAdminOrTest": true,
-      "qualifiesForKoleksi": false,
-      "displayedOptionOrder": [
-        "A",
-        "B"
-      ],
-      "participantCountAtVote": 11,
-      "participantCountBackfilled": true,
-      "koleksiEligibilityBackfilled": true
-    },
-    {
-      "cardId": "poll-70aeda9d-753",
-      "choice": "A",
-      "gender": null,
-      "userId": null,
-      "voteId": "dv-a7ba7046-6357-4a9b-b485-b863b76ceeb0",
-      "ageRange": null,
-      "province": null,
-      "undoUsed": false,
-      "isTooFast": false,
-      "timestamp": "2026-12-03T00:29:37.441Z",
-      "profession": null,
-      "anonymousId": "e2e-voter-6",
-      "islandGroup": null,
-      "isSuspicious": false,
-      "timeToVoteMs": null,
-      "isAdminOrTest": true,
-      "qualifiesForKoleksi": false,
-      "displayedOptionOrder": [
-        "A",
-        "B"
-      ],
-      "participantCountAtVote": 11,
-      "participantCountBackfilled": true,
-      "koleksiEligibilityBackfilled": true
-    },
-    {
-      "cardId": "poll-70aeda9d-753",
-      "choice": "A",
-      "gender": null,
-      "userId": null,
-      "voteId": "dv-b220f2ec-f36a-4790-b55d-d9008f393726",
-      "ageRange": null,
-      "province": null,
-      "undoUsed": false,
-      "isTooFast": false,
-      "timestamp": "2026-12-03T00:29:37.560Z",
-      "profession": null,
-      "anonymousId": "e2e-voter-7",
-      "islandGroup": null,
-      "isSuspicious": false,
-      "timeToVoteMs": null,
-      "isAdminOrTest": true,
-      "qualifiesForKoleksi": false,
-      "displayedOptionOrder": [
-        "A",
-        "B"
-      ],
-      "participantCountAtVote": 11,
-      "participantCountBackfilled": true,
-      "koleksiEligibilityBackfilled": true
-    },
-    {
-      "cardId": "poll-70aeda9d-753",
-      "choice": "B",
-      "gender": null,
-      "userId": null,
-      "voteId": "dv-0d7253aa-f24f-46be-9a5c-c35ef02cd9d8",
-      "ageRange": null,
-      "province": null,
-      "undoUsed": false,
-      "isTooFast": false,
-      "timestamp": "2026-12-03T00:29:37.680Z",
-      "profession": null,
-      "anonymousId": "e2e-voter-8",
-      "islandGroup": null,
-      "isSuspicious": false,
-      "timeToVoteMs": null,
-      "isAdminOrTest": true,
-      "qualifiesForKoleksi": false,
-      "displayedOptionOrder": [
-        "A",
-        "B"
-      ],
-      "participantCountAtVote": 11,
-      "participantCountBackfilled": true,
-      "koleksiEligibilityBackfilled": true
-    },
-    {
-      "cardId": "poll-70aeda9d-753",
-      "choice": "B",
-      "gender": null,
-      "userId": null,
-      "voteId": "dv-d53c742b-2c7a-4616-857e-d574861a50de",
-      "ageRange": null,
-      "province": null,
-      "undoUsed": false,
-      "isTooFast": false,
-      "timestamp": "2026-12-03T00:29:37.799Z",
-      "profession": null,
-      "anonymousId": "e2e-voter-9",
-      "islandGroup": null,
-      "isSuspicious": false,
-      "timeToVoteMs": null,
-      "isAdminOrTest": true,
-      "qualifiesForKoleksi": false,
-      "displayedOptionOrder": [
-        "A",
-        "B"
-      ],
-      "participantCountAtVote": 11,
-      "participantCountBackfilled": true,
-      "koleksiEligibilityBackfilled": true
-    },
-    {
-      "cardId": "poll-70aeda9d-753",
-      "choice": "B",
-      "gender": null,
-      "userId": null,
-      "voteId": "dv-35aac75c-f048-4013-8181-462a2704173f",
-      "ageRange": null,
-      "province": null,
-      "undoUsed": false,
-      "isTooFast": false,
-      "timestamp": "2026-12-03T00:29:37.918Z",
-      "profession": null,
-      "anonymousId": "e2e-voter-10",
-      "islandGroup": null,
-      "isSuspicious": false,
-      "timeToVoteMs": null,
-      "isAdminOrTest": true,
-      "qualifiesForKoleksi": false,
-      "displayedOptionOrder": [
-        "A",
-        "B"
-      ],
-      "participantCountAtVote": 11,
-      "participantCountBackfilled": true,
-      "koleksiEligibilityBackfilled": true
-    },
-    {
-      "cardId": "poll-70aeda9d-753",
-      "choice": "A",
-      "gender": null,
-      "userId": null,
-      "voteId": "dv-mig-52a7dabe-28f1-4467-9f48-ef474fb7c9ed",
-      "ageRange": null,
-      "province": null,
-      "undoUsed": true,
-      "isTooFast": false,
-      "timestamp": "2026-12-03T00:29:38.039Z",
-      "profession": null,
-      "anonymousId": "e2e-migrated-user",
-      "islandGroup": null,
-      "isSuspicious": false,
-      "timeToVoteMs": null,
-      "qualifiesForKoleksi": false,
-      "displayedOptionOrder": [
-        "A",
-        "B"
-      ],
-      "participantCountAtVote": 11,
-      "participantCountBackfilled": true,
-      "koleksiEligibilityBackfilled": true
-    },
-    {
-      "cardId": "poll-fd9833b8-222",
-      "choice": "A",
-      "gender": null,
-      "userId": null,
-      "voteId": "dv-0e341c7f-0f4a-471f-9e43-b7cef039b9f9",
-      "ageRange": null,
-      "province": null,
-      "undoUsed": false,
-      "isTooFast": false,
-      "timestamp": "2026-12-03T00:30:46.411Z",
-      "profession": null,
-      "anonymousId": "e2e-voter-1",
-      "islandGroup": null,
-      "isSuspicious": false,
-      "timeToVoteMs": null,
-      "isAdminOrTest": true,
-      "qualifiesForKoleksi": false,
-      "displayedOptionOrder": [
-        "A",
-        "B"
-      ],
-      "participantCountAtVote": 11,
-      "participantCountBackfilled": true,
-      "koleksiEligibilityBackfilled": true
-    },
-    {
-      "cardId": "poll-fd9833b8-222",
-      "choice": "B",
-      "gender": null,
-      "userId": null,
-      "voteId": "dv-fffaeffe-de50-4e3e-8a52-ccb57045a8dd",
-      "ageRange": null,
-      "province": null,
-      "undoUsed": false,
-      "isTooFast": false,
-      "timestamp": "2026-12-03T00:30:46.549Z",
-      "profession": null,
-      "anonymousId": "e2e-voter-2",
-      "islandGroup": null,
-      "isSuspicious": false,
-      "timeToVoteMs": null,
-      "isAdminOrTest": true,
-      "qualifiesForKoleksi": false,
-      "displayedOptionOrder": [
-        "A",
-        "B"
-      ],
-      "participantCountAtVote": 11,
-      "participantCountBackfilled": true,
-      "koleksiEligibilityBackfilled": true
-    },
-    {
-      "cardId": "poll-fd9833b8-222",
-      "choice": "A",
-      "gender": null,
-      "userId": null,
-      "voteId": "dv-80340ecc-f233-40ff-b2a2-738413a16705",
-      "ageRange": null,
-      "province": null,
-      "undoUsed": false,
-      "isTooFast": false,
-      "timestamp": "2026-12-03T00:30:46.683Z",
-      "profession": null,
-      "anonymousId": "e2e-voter-3",
-      "islandGroup": null,
-      "isSuspicious": false,
-      "timeToVoteMs": null,
-      "isAdminOrTest": true,
-      "qualifiesForKoleksi": false,
-      "displayedOptionOrder": [
-        "A",
-        "B"
-      ],
-      "participantCountAtVote": 11,
-      "participantCountBackfilled": true,
-      "koleksiEligibilityBackfilled": true
-    },
-    {
-      "cardId": "poll-fd9833b8-222",
-      "choice": "A",
-      "gender": null,
-      "userId": null,
-      "voteId": "dv-4c74f21b-ecbf-40ed-bc9a-140802f597b4",
-      "ageRange": null,
-      "province": null,
-      "undoUsed": false,
-      "isTooFast": false,
-      "timestamp": "2026-12-03T00:30:46.815Z",
-      "profession": null,
-      "anonymousId": "e2e-voter-4",
-      "islandGroup": null,
-      "isSuspicious": false,
-      "timeToVoteMs": null,
-      "isAdminOrTest": true,
-      "qualifiesForKoleksi": false,
-      "displayedOptionOrder": [
-        "A",
-        "B"
-      ],
-      "participantCountAtVote": 11,
-      "participantCountBackfilled": true,
-      "koleksiEligibilityBackfilled": true
-    },
-    {
-      "cardId": "poll-fd9833b8-222",
-      "choice": "A",
-      "gender": null,
-      "userId": null,
-      "voteId": "dv-8397a575-6d3a-45aa-9dda-990ec5d30f81",
-      "ageRange": null,
-      "province": null,
-      "undoUsed": false,
-      "isTooFast": false,
-      "timestamp": "2026-12-03T00:30:46.950Z",
-      "profession": null,
-      "anonymousId": "e2e-voter-5",
-      "islandGroup": null,
-      "isSuspicious": false,
-      "timeToVoteMs": null,
-      "isAdminOrTest": true,
-      "qualifiesForKoleksi": false,
-      "displayedOptionOrder": [
-        "A",
-        "B"
-      ],
-      "participantCountAtVote": 11,
-      "participantCountBackfilled": true,
-      "koleksiEligibilityBackfilled": true
-    },
-    {
-      "cardId": "poll-fd9833b8-222",
-      "choice": "A",
-      "gender": null,
-      "userId": null,
-      "voteId": "dv-ebb54adf-9737-4f21-b691-31f76a7ccf97",
-      "ageRange": null,
-      "province": null,
-      "undoUsed": false,
-      "isTooFast": false,
-      "timestamp": "2026-12-03T00:30:47.083Z",
-      "profession": null,
-      "anonymousId": "e2e-voter-6",
-      "islandGroup": null,
-      "isSuspicious": false,
-      "timeToVoteMs": null,
-      "isAdminOrTest": true,
-      "qualifiesForKoleksi": false,
-      "displayedOptionOrder": [
-        "A",
-        "B"
-      ],
-      "participantCountAtVote": 11,
-      "participantCountBackfilled": true,
-      "koleksiEligibilityBackfilled": true
-    },
-    {
-      "cardId": "poll-fd9833b8-222",
-      "choice": "A",
-      "gender": null,
-      "userId": null,
-      "voteId": "dv-eccf2e84-6896-4504-a497-45b23d310443",
-      "ageRange": null,
-      "province": null,
-      "undoUsed": false,
-      "isTooFast": false,
-      "timestamp": "2026-12-03T00:30:47.215Z",
-      "profession": null,
-      "anonymousId": "e2e-voter-7",
-      "islandGroup": null,
-      "isSuspicious": false,
-      "timeToVoteMs": null,
-      "isAdminOrTest": true,
-      "qualifiesForKoleksi": false,
-      "displayedOptionOrder": [
-        "A",
-        "B"
-      ],
-      "participantCountAtVote": 11,
-      "participantCountBackfilled": true,
-      "koleksiEligibilityBackfilled": true
-    },
-    {
-      "cardId": "poll-fd9833b8-222",
-      "choice": "B",
-      "gender": null,
-      "userId": null,
-      "voteId": "dv-7fd80be2-981f-47e5-8801-6fcc39e52dec",
-      "ageRange": null,
-      "province": null,
-      "undoUsed": false,
-      "isTooFast": false,
-      "timestamp": "2026-12-03T00:30:47.391Z",
-      "profession": null,
-      "anonymousId": "e2e-voter-8",
-      "islandGroup": null,
-      "isSuspicious": false,
-      "timeToVoteMs": null,
-      "isAdminOrTest": true,
-      "qualifiesForKoleksi": false,
-      "displayedOptionOrder": [
-        "A",
-        "B"
-      ],
-      "participantCountAtVote": 11,
-      "participantCountBackfilled": true,
-      "koleksiEligibilityBackfilled": true
-    },
-    {
-      "cardId": "poll-fd9833b8-222",
-      "choice": "B",
-      "gender": null,
-      "userId": null,
-      "voteId": "dv-b4cf5cc7-b3e4-4d99-8c78-96ea89d96d03",
-      "ageRange": null,
-      "province": null,
-      "undoUsed": false,
-      "isTooFast": false,
-      "timestamp": "2026-12-03T00:30:47.562Z",
-      "profession": null,
-      "anonymousId": "e2e-voter-9",
-      "islandGroup": null,
-      "isSuspicious": false,
-      "timeToVoteMs": null,
-      "isAdminOrTest": true,
-      "qualifiesForKoleksi": false,
-      "displayedOptionOrder": [
-        "A",
-        "B"
-      ],
-      "participantCountAtVote": 11,
-      "participantCountBackfilled": true,
-      "koleksiEligibilityBackfilled": true
-    },
-    {
-      "cardId": "poll-fd9833b8-222",
-      "choice": "B",
-      "gender": null,
-      "userId": null,
-      "voteId": "dv-2692f042-bef4-4b90-a8af-6c3f57e8f60d",
-      "ageRange": null,
-      "province": null,
-      "undoUsed": false,
-      "isTooFast": false,
-      "timestamp": "2026-12-03T00:30:47.727Z",
-      "profession": null,
-      "anonymousId": "e2e-voter-10",
-      "islandGroup": null,
-      "isSuspicious": false,
-      "timeToVoteMs": null,
-      "isAdminOrTest": true,
-      "qualifiesForKoleksi": false,
-      "displayedOptionOrder": [
-        "A",
-        "B"
-      ],
-      "participantCountAtVote": 11,
-      "participantCountBackfilled": true,
-      "koleksiEligibilityBackfilled": true
-    },
-    {
-      "cardId": "poll-fd9833b8-222",
-      "choice": "A",
-      "gender": null,
-      "userId": null,
-      "voteId": "dv-mig-5fa87b3a-e54b-42ea-8726-4909e3fa3013",
-      "ageRange": null,
-      "province": null,
-      "undoUsed": true,
-      "isTooFast": false,
-      "timestamp": "2026-12-03T00:30:47.883Z",
-      "profession": null,
-      "anonymousId": "e2e-migrated-user",
-      "islandGroup": null,
-      "isSuspicious": false,
-      "timeToVoteMs": null,
-      "qualifiesForKoleksi": false,
-      "displayedOptionOrder": [
-        "A",
-        "B"
-      ],
-      "participantCountAtVote": 11,
-      "participantCountBackfilled": true,
-      "koleksiEligibilityBackfilled": true
+      "participantCountAtVote": 1,
+      "participantCountBackfilled": false,
+      "koleksiEligibilityBackfilled": false
     }
   ],
-  "behaviorVotes": [],
   "settings": {
     "categories": [
       "Makanan",
-      "Uang",
+      "Keuangan",
       "Kerja",
       "Keluarga",
       "Hiburan",
       "Belanja",
-      "Keuangan",
       "Mobilitas",
-      "Brand",
+      "Gaya Hidup",
       "Teknologi"
     ],
+    "usdToIdrRate": 16200,
+    "pilotSlotsLeft": 10,
     "ringanRatioPct": 70,
     "insightRatioPct": 30,
+    "companyLegalName": "PT Digitalisasi Bisnis Indonesia",
+    "brandContactEmail": "brand@kurioz.id",
+    "imageMonthlyStats": {
+      "2026-11": {
+        "count": 4,
+        "estimatedUsd": 0.156
+      }
+    },
+    "pricePerResponseIdr": 1000,
+    "imageCostPerPhotoUsd": 0.039,
+    "minSponsoredPriceIdr": 500000,
     "maxConsecutiveInsight": 2,
-    "defaultDailyScheduleCount": 5,
     "defaultScheduleWibHours": [
       "07:00",
       "11:00",
@@ -9915,23 +8233,12 @@
       "19:00",
       "21:00"
     ],
-    "imageCostPerPhotoUsd": 0.039,
-    "usdToIdrRate": 16200,
-    "imageMonthlyStats": {
-      "2026-11": {
-        "count": 4,
-        "estimatedUsd": 0.156
-      }
-    },
-    "companyLegalName": "PT Digitalisasi Bisnis Indonesia",
-    "brandContactEmail": "brand@kurioz.id",
-    "pilotSlotsLeft": 10,
-    "pricePerResponseIdr": 1000,
-    "minSponsoredPriceIdr": 500000,
+    "defaultDailyScheduleCount": 5,
     "customResearchStartPriceIdr": 3500000
   },
-  "pollOfTheDayId": "poll-k01",
+  "behaviorVotes": [],
   "koleksiSeenAt": {
     "anon:227ac30b-6eef-4d6c-be88-41559fb2f575": "2026-12-03T13:43:04.232Z"
-  }
+  },
+  "pollOfTheDayId": "poll-k01"
 }

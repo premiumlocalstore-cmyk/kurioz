@@ -575,11 +575,12 @@ export function getWargaAssetFilePath(id: WargaCardId): string {
 
 export function getWargaAssetInfo(id: WargaCardId): WargaAssetInfo {
   const def = WARGA_CARD_BY_ID[id];
+  const assetUrl = def?.assetUrl ?? `/warga-kurioz/${id}.webp`;
   const filePath = getWargaAssetFilePath(id);
   if (!fs.existsSync(filePath)) {
     return {
       id,
-      assetUrl: def.assetUrl,
+      assetUrl,
       exists: false,
       sizeBytes: 0,
       width: WARGA_ASSET_SIZE,
@@ -590,7 +591,7 @@ export function getWargaAssetInfo(id: WargaCardId): WargaAssetInfo {
   const stat = fs.statSync(filePath);
   return {
     id,
-    assetUrl: def.assetUrl,
+    assetUrl,
     exists: true,
     sizeBytes: stat.size,
     width: WARGA_ASSET_SIZE,
@@ -609,10 +610,10 @@ export async function generateWargaVectorAsset(id: WargaCardId): Promise<WargaAs
 
 export async function generateWargaAiAsset(id: WargaCardId): Promise<WargaAssetInfo> {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
-  if (!apiKey) {
+  const def = WARGA_CARD_BY_ID[id];
+  if (!apiKey || !def) {
     return generateWargaVectorAsset(id);
   }
-  const def = WARGA_CARD_BY_ID[id];
   const ai = new GoogleGenAI({ apiKey });
   const prompt = `${WARGA_KURIOZ_STYLE_GUIDE} Subject: ${def.aiSubjectPrompt}.`;
 

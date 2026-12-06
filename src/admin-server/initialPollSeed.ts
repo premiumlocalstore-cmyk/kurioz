@@ -25,6 +25,7 @@ interface RawSeedSpec {
   question: string;
   options: DebatePollOption[];
   research: DebateCardResearch;
+  coverImageAlt: string;
   coverPrompt: string;
 }
 
@@ -71,6 +72,8 @@ const RAW_SPECS: RawSeedSpec[] = [
       ],
       researchedAt: '2026-11-28T00:00:00.000Z',
     },
+    coverImageAlt:
+      'Sekotak martabak manis dengan potongan tebal empuk dan pinggiran tipis kering berdampingan',
     coverPrompt:
       'Editorial food photography of open cardboard box of Indonesian martabak manis showing thick fluffy slices and crispy tipker edge side by side',
   },
@@ -125,12 +128,14 @@ const RAW_SPECS: RawSeedSpec[] = [
       ],
       researchedAt: '2026-11-28T00:00:00.000Z',
     },
+    coverImageAlt:
+      'Es kopi seduh langsung di atas es batu di samping botol kaca cold brew di dapur pagi',
     coverPrompt:
       'Editorial lifestyle photography of iced coffee poured over ice next to overnight cold brew glass jar in morning sunlit Indonesian kitchen',
   },
   {
     code: 'K03',
-    category: 'Uang',
+    category: 'Keuangan',
     jenisKartu: 'RINGAN',
     kategoriIndustri: 'F&B',
     tujuanInsight: '',
@@ -170,12 +175,14 @@ const RAW_SPECS: RawSeedSpec[] = [
       ],
       researchedAt: '2026-11-28T00:00:00.000Z',
     },
+    coverImageAlt:
+      'Meja makan bersama di restoran Indonesia dengan aneka hidangan, es teh, dan struk tagihan',
     coverPrompt:
       'Editorial candid photography of shared Indonesian restaurant dining table with dishes, iced tea, and paper receipt',
   },
   {
     code: 'K04',
-    category: 'Uang',
+    category: 'Keuangan',
     jenisKartu: 'RINGAN',
     kategoriIndustri: 'Travel',
     tujuanInsight: '',
@@ -215,6 +222,8 @@ const RAW_SPECS: RawSeedSpec[] = [
       ],
       researchedAt: '2026-11-28T00:00:00.000Z',
     },
+    coverImageAlt:
+      'Vila liburan tropis Indonesia dengan kolam renang cerah dan tas akhir pekan',
     coverPrompt:
       'Editorial travel photography of cozy tropical Indonesian vacation villa with sunlit swimming pool and weekend bags',
   },
@@ -260,6 +269,8 @@ const RAW_SPECS: RawSeedSpec[] = [
       ],
       researchedAt: '2026-11-28T00:00:00.000Z',
     },
+    coverImageAlt:
+      'Meja kerja bersama dengan laptop, kopi, headphone, dan ponsel di ruang kantor modern',
     coverPrompt:
       'Editorial workplace photography in modern Jakarta coworking desk with laptop, coffee, headphones, and smartphone',
   },
@@ -305,6 +316,8 @@ const RAW_SPECS: RawSeedSpec[] = [
       ],
       researchedAt: '2026-11-28T00:00:00.000Z',
     },
+    coverImageAlt:
+      'Ponsel dan laptop tertutup di atas meja samping tempat tidur kamar apartemen saat senja',
     coverPrompt:
       'Editorial lifestyle photography of cozy Indonesian apartment bedroom at dusk with smartphone and closed laptop on bedside table',
   },
@@ -350,6 +363,8 @@ const RAW_SPECS: RawSeedSpec[] = [
       ],
       researchedAt: '2026-11-28T00:00:00.000Z',
     },
+    coverImageAlt:
+      'Pelajar memakai headphone belajar bahasa asing dengan buku catatan dan tablet di meja kayu',
     coverPrompt:
       'Editorial study photography of young Indonesian student at sunny wooden desk wearing headphones with notebook and tablet',
   },
@@ -395,6 +410,8 @@ const RAW_SPECS: RawSeedSpec[] = [
       ],
       researchedAt: '2026-11-28T00:00:00.000Z',
     },
+    coverImageAlt:
+      'Perkedel rumahan di samping buku resep tulisan tangan dan ponsel di atas penyangga dapur',
     coverPrompt:
       'Editorial kitchen photography of homemade Indonesian perkedel potato fritters beside handwritten recipe book and smartphone on stand',
   },
@@ -440,6 +457,8 @@ const RAW_SPECS: RawSeedSpec[] = [
       ],
       researchedAt: '2026-11-28T00:00:00.000Z',
     },
+    coverImageAlt:
+      'Suasana menonton film di ruang keluarga dengan sofa nyaman, semangkuk popcorn, dan cahaya layar TV',
     coverPrompt:
       'Editorial cozy Indonesian living room movie night photography with sofa, popcorn bowl, and warm TV screen glow',
   },
@@ -494,6 +513,8 @@ const RAW_SPECS: RawSeedSpec[] = [
       ],
       researchedAt: '2026-11-28T00:00:00.000Z',
     },
+    coverImageAlt:
+      'Penonton menikmati video podcast di tablet menggunakan earbud nirkabel ditemani es teh',
     coverPrompt:
       'Editorial lifestyle photography of young Indonesian person watching video podcast on tablet with wireless earbuds and iced tea',
   },
@@ -522,13 +543,13 @@ const RAW_SPECS: RawSeedSpec[] = [
           teks: 'Survei Jakpat mencatat 71%–79% konsumen muda Indonesia menjadikan diskon langsung sebagai pemicu utama checkout.',
           sumber: 'Jakpat via Katadata',
           tahun: '2025',
-          url: 'https://katadata.co.id',
+          url: '',
         },
         {
           teks: 'Cashback poin lebih efektif memicu belanja ulang karena pembeli enggan membiarkan poinnya hangus.',
           sumber: 'Jakpat',
           tahun: '2025',
-          url: 'https://jakpat.net',
+          url: '',
         },
       ],
       argumenPerOpsi: [
@@ -563,6 +584,8 @@ const RAW_SPECS: RawSeedSpec[] = [
       ],
       researchedAt: '2026-11-28T00:00:00.000Z',
     },
+    coverImageAlt:
+      'Tas belanja warna-warni, kotak paket rapi, ponsel, dan dompet di atas meja kayu terang',
     coverPrompt:
       'Editorial lifestyle photography of colorful shopping bags, neat parcel boxes, smartphone, and wallet on bright wooden table in Indonesia',
   },
@@ -592,13 +615,13 @@ const RAW_SPECS: RawSeedSpec[] = [
           teks: 'Riset Katadata dan Jakpat mencatat diskon langsung dan gratis ongkir masih mendominasi checkout e-commerce Indonesia.',
           sumber: 'Katadata & Jakpat',
           tahun: '2025',
-          url: 'https://katadata.co.id',
+          url: '',
         },
         {
           teks: 'Cashback poin sering jadi pilihan saat kuota voucher diskon langsung habis atau terbatas metode bayar.',
           sumber: 'GoodStats',
           tahun: '2025',
-          url: 'https://goodstats.id',
+          url: '',
         },
       ],
       argumenPerOpsi: [
@@ -641,6 +664,8 @@ const RAW_SPECS: RawSeedSpec[] = [
       ],
       researchedAt: '2026-11-28T00:00:00.000Z',
     },
+    coverImageAlt:
+      'Tangan memegang ponsel di atas meja dekat kotak paket kardus terbuka dan gunting',
     coverPrompt:
       'Editorial photography of Indonesian hands holding smartphone over desk next to open cardboard delivery parcel box and scissors',
   },
@@ -670,13 +695,13 @@ const RAW_SPECS: RawSeedSpec[] = [
           teks: 'Survei Populix mencatat 42% Gen Z dan Milenial memisahkan pos tabungan, namun 31% masih sering belanja impulsif.',
           sumber: 'Populix via Katadata',
           tahun: '2025',
-          url: 'https://katadata.co.id',
+          url: '',
         },
         {
           teks: 'Survei Nasional OJK–BPS mencatat indeks literasi keuangan Indonesia berada di kisaran 65%–66%.',
           sumber: 'OJK & BPS',
           tahun: '2025',
-          url: 'https://ojk.go.id',
+          url: '',
         },
       ],
       argumenPerOpsi: [
@@ -719,6 +744,8 @@ const RAW_SPECS: RawSeedSpec[] = [
       ],
       researchedAt: '2026-11-28T00:00:00.000Z',
     },
+    coverImageAlt:
+      'Meja kafe dengan es kopi, kue kecil, buku catatan saku, pena, dan ponsel',
     coverPrompt:
       'Editorial lifestyle photography of cafe table with iced coffee, small pastries, pocket notebook with pen, and smartphone',
   },
@@ -748,13 +775,13 @@ const RAW_SPECS: RawSeedSpec[] = [
           teks: 'Riset Katadata mencatat 74% belanja bulanan anak muda untuk kebutuhan pokok dan 17% untuk gaya hidup termasuk jajan.',
           sumber: 'Katadata Insight Center',
           tahun: '2025',
-          url: 'https://katadata.co.id',
+          url: '',
         },
         {
           teks: 'Laporan Jakpat mencatat pengguna muda makin mengandalkan riwayat e-wallet untuk memantau arus kas harian.',
           sumber: 'Jakpat via GoodStats',
           tahun: '2025',
-          url: 'https://goodstats.id',
+          url: '',
         },
       ],
       argumenPerOpsi: [
@@ -797,6 +824,8 @@ const RAW_SPECS: RawSeedSpec[] = [
       ],
       researchedAt: '2026-11-28T00:00:00.000Z',
     },
+    coverImageAlt:
+      'Seseorang duduk di meja kayu rumah mengecek ponsel di samping struk jajan kafe dan dompet',
     coverPrompt:
       'Editorial lifestyle photography of young Indonesian person at home wooden desk with warm lamp holding smartphone beside cafe receipts and wallet',
   },
@@ -842,6 +871,8 @@ const RAW_SPECS: RawSeedSpec[] = [
       ],
       researchedAt: '2026-11-28T00:00:00.000Z',
     },
+    coverImageAlt:
+      'Stasiun kereta layang dan bus kota di Jakarta saat jam berangkat pagi yang cerah',
     coverPrompt:
       'Editorial urban photography in Jakarta golden hour morning commute showing elevated train station platform and city buses',
   },
@@ -887,13 +918,15 @@ const RAW_SPECS: RawSeedSpec[] = [
       ],
       researchedAt: '2026-11-28T00:00:00.000Z',
     },
+    coverImageAlt:
+      'Halte bus kota teduh di pinggir jalan berpohon dengan penumpang menunggu bus yang mendekat',
     coverPrompt:
       'Editorial street photography of shaded Indonesian city bus stop shelter on tree-lined avenue with commuter and approaching bus',
   },
   {
     code: 'K17',
     pairedCardCode: 'K18',
-    category: 'Brand',
+    category: 'Gaya Hidup',
     jenisKartu: 'INSIGHT',
     kategoriIndustri: 'FMCG',
     tujuanInsight:
@@ -915,13 +948,13 @@ const RAW_SPECS: RawSeedSpec[] = [
           teks: 'Katadata mencatat produk rumah tangga ramah lingkungan sudah dibeli 47,8% konsumen Indonesia.',
           sumber: 'Katadata Insight Center',
           tahun: '2024',
-          url: 'https://katadata.co.id',
+          url: '',
         },
         {
           teks: 'Survei Snapcart mencatat 84% konsumen pernah membeli produk ramah lingkungan dan 50% suka kemasan minim limbah.',
           sumber: 'Snapcart via GoodStats',
           tahun: '2025',
-          url: 'https://goodstats.id',
+          url: '',
         },
       ],
       argumenPerOpsi: [
@@ -956,13 +989,15 @@ const RAW_SPECS: RawSeedSpec[] = [
       ],
       researchedAt: '2026-11-28T00:00:00.000Z',
     },
+    coverImageAlt:
+      'Botol kaca dispenser sabun isi ulang di samping kemasan pouch refill dekat wastafel dapur',
     coverPrompt:
       'Editorial home photography by bright sunlit Indonesian kitchen sink showing reusable glass soap dispenser beside unbranded stand-up refill pouch',
   },
   {
     code: 'K18',
     pairedCardCode: 'K17',
-    category: 'Brand',
+    category: 'Gaya Hidup',
     jenisKartu: 'INSIGHT',
     kategoriIndustri: 'FMCG',
     tujuanInsight:
@@ -985,13 +1020,13 @@ const RAW_SPECS: RawSeedSpec[] = [
           teks: 'Survei Katadata mencatat minat pada kemasan isi ulang tinggi, namun gerai refill fisik masih jauh lebih terbatas.',
           sumber: 'Katadata Insight Center',
           tahun: '2024',
-          url: 'https://katadata.co.id',
+          url: '',
         },
         {
           teks: 'Kemasan pouch refill mendominasi rak ritel modern Indonesia karena harga per mililiternya lebih hemat.',
           sumber: 'GoodStats',
           tahun: '2025',
-          url: 'https://goodstats.id',
+          url: '',
         },
       ],
       argumenPerOpsi: [
@@ -1034,6 +1069,8 @@ const RAW_SPECS: RawSeedSpec[] = [
       ],
       researchedAt: '2026-11-28T00:00:00.000Z',
     },
+    coverImageAlt:
+      'Tas belanja anyaman di meja dapur dengan kemasan refill sabun cuci piring dan botol polos',
     coverPrompt:
       'Editorial everyday shopping photography of woven tote bag on Indonesian kitchen counter with unbranded dish soap refill pouch and plain bottle',
   },
@@ -1079,6 +1116,8 @@ const RAW_SPECS: RawSeedSpec[] = [
       ],
       researchedAt: '2026-11-28T00:00:00.000Z',
     },
+    coverImageAlt:
+      'Kotak paket kardus terbuka dengan bubble wrap di samping ponsel dan earphone di meja rumah',
     coverPrompt:
       'Editorial candid photography at Indonesian home desk with open cardboard parcel box, bubble wrap, smartphone, and earphones',
   },
@@ -1124,6 +1163,8 @@ const RAW_SPECS: RawSeedSpec[] = [
       ],
       researchedAt: '2026-11-28T00:00:00.000Z',
     },
+    coverImageAlt:
+      'Seseorang duduk di sofa rumah memantau layar ponsel dengan tenang sambil menikmati secangkir teh',
     coverPrompt:
       'Editorial lifestyle photography of young Indonesian person sitting comfortably on sofa checking smartphone attentively with cup of tea',
   },
@@ -1153,6 +1194,7 @@ export const INITIAL_K01_K20_POLL_SEEDS: SeedDebatePollEntry[] = RAW_SPECS.map((
       generationError: null,
       coverImageUrl: `/uploads/poll-covers/${codeLower}.webp`,
       coverImagePrompt: spec.coverPrompt,
+      coverImageAlt: spec.coverImageAlt,
       coverNeedsPhoto: false,
       coverPhotoStatus: 'ready',
       coverPhotoError: null,

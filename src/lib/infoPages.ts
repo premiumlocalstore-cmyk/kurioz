@@ -14,6 +14,7 @@ export interface InfoPageMeta {
   label: string;
   title: string;
   description: string;
+  lastModified: string;
 }
 
 export const DEFAULT_COMPANY_LEGAL_NAME = 'PT Digitalisasi Bisnis Indonesia';
@@ -37,6 +38,7 @@ export const INFO_FOOTER_LINKS: readonly InfoPageMeta[] = [
     title: 'Tentang | Kurioz',
     description:
       'Kurioz adalah tempat berbagi pendapat soal hal sehari-hari dan melihat pilihan orang lain, tanpa perlu daftar.',
+    lastModified: '2026-12-05',
   },
   {
     id: 'cara-kerja',
@@ -45,6 +47,7 @@ export const INFO_FOOTER_LINKS: readonly InfoPageMeta[] = [
     title: 'Cara kerja | Kurioz',
     description:
       'Pelajari cara kerja Kurioz bersama Valo: pilih jawabanmu, lihat pilihan orang lain, dan geser foto untuk membaca alasan tiap tim.',
+    lastModified: '2026-12-05',
   },
   {
     id: 'untuk-brand',
@@ -53,6 +56,7 @@ export const INFO_FOOTER_LINKS: readonly InfoPageMeta[] = [
     title: 'Polling bersponsor untuk brand | Kurioz',
     description:
       'Ajukan polling bersponsor di Kurioz dan terima rangkuman pendapat pengguna per usia, provinsi, dan kesibukan. Bayar per jawaban, mulai Rp500.000.',
+    lastModified: '2026-12-05',
   },
   {
     id: 'pedoman-komunitas',
@@ -61,6 +65,7 @@ export const INFO_FOOTER_LINKS: readonly InfoPageMeta[] = [
     title: 'Pedoman komunitas | Kurioz',
     description:
       'Aturan komentar dan usulan polling di Kurioz, proses moderasi setelah 3 laporan, dan cara melaporkan pelanggaran.',
+    lastModified: '2026-12-05',
   },
   {
     id: 'transparansi',
@@ -69,6 +74,7 @@ export const INFO_FOOTER_LINKS: readonly InfoPageMeta[] = [
     title: 'Transparansi data & AI | Kurioz',
     description:
       'Bagaimana Kurioz memakai bantuan AI dengan tinjauan editor, mencantumkan sumber slide, menjaga data insight anonim, dan memberi label polling bersponsor.',
+    lastModified: '2026-12-05',
   },
   {
     id: 'privasi',
@@ -77,6 +83,7 @@ export const INFO_FOOTER_LINKS: readonly InfoPageMeta[] = [
     title: 'Privasi | Kurioz',
     description:
       'Kebijakan privasi Kurioz mengenai data yang disimpan, tujuan penggunaan data anonim, hak hapus data, dan kontak privasi@kurioz.id.',
+    lastModified: '2026-12-05',
   },
   {
     id: 'ketentuan',
@@ -85,6 +92,7 @@ export const INFO_FOOTER_LINKS: readonly InfoPageMeta[] = [
     title: 'Ketentuan | Kurioz',
     description:
       'Syarat penggunaan layanan Kurioz serta aturan poin dan level keanggotaan.',
+    lastModified: '2026-12-05',
   },
   {
     id: 'bantuan',
@@ -93,6 +101,7 @@ export const INFO_FOOTER_LINKS: readonly InfoPageMeta[] = [
     title: 'Bantuan | Kurioz',
     description:
       'Jawaban singkat seputar penggunaan Kurioz, keamanan data, penghapusan data, dan cara mengusulkan polling baru.',
+    lastModified: '2026-12-05',
   },
 ] as const;
 

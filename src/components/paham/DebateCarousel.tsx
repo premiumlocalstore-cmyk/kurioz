@@ -12,6 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import {
+  isHomepageOnlyUrl,
   isTeamSlideType,
   sanitizeSafeHttpUrl,
   toSentenceCaseSlideLabel,
@@ -22,7 +23,7 @@ import {
 import { getTeamColorPalette } from '../../lib/debateCommentTypes';
 import { DebateCategoryIcon, getDebateCategoryVisual } from '../../lib/topicIcons';
 import { MascotBubo } from './design/MascotBubo';
-import { MOTION_EASE, SPRING_SOFT } from '../../lib/motionTokens';
+import { MOTION_EASE } from '../../lib/motionTokens';
 
 export interface CarouselCardSource {
   nama: string;
@@ -48,6 +49,8 @@ interface DebateCarouselProps {
   options?: DebatePollOption[];
   heroVariant?: CarouselHeroVariant;
   compact?: boolean;
+  /** Render the cover poll title as H1 on single-poll pages */
+  titleAsH1?: boolean;
   /** Full-screen snap card mode: fill parent height cleanly without hardcoded height jumps */
   fullScreenMode?: boolean;
   /** Controlled slide jump request: increment nonce to smoothly slide to reasons */
@@ -82,6 +85,7 @@ const CATEGORY_DOMINANT_BG: Record<string, string> = {
   Hiburan: '#2E233A',
   Keluarga: '#352236',
   Teknologi: '#1E273B',
+  'Gaya Hidup': '#2E233A',
   Brand: '#2E233A',
 };
 
@@ -142,6 +146,7 @@ export function DebateCarousel({
   options = [],
   heroVariant = 'two_option',
   compact = false,
+  titleAsH1 = false,
   fullScreenMode = false,
   jumpToSlide = null,
   showMascotTip = false,
@@ -258,6 +263,12 @@ export function DebateCarousel({
   const goToIndex = useCallback(
     (nextIdx: number) => {
       const bounded = Math.max(0, Math.min(safeSlides.length - 1, nextIdx));
+      setIsDragging(false);
+      setDragOffsetPx(0);
+      setPeekOffsetPx(0);
+      if (viewportRef.current && viewportRef.current.scrollLeft !== 0) {
+        viewportRef.current.scrollLeft = 0;
+      }
       if (bounded === activeIndexRef.current) return;
       activeIndexRef.current = bounded;
       setActiveIndex(bounded);
@@ -409,7 +420,11 @@ export function DebateCarousel({
             ? 'h-[250px]'
             : 'h-[300px] sm:h-[340px]';
 
-  const trackX = -(clampedIndex * viewportWidth) + dragOffsetPx + peekOffsetPx;
+  const offsetPx = dragOffsetPx + peekOffsetPx;
+  const trackTransform =
+    offsetPx !== 0
+      ? `translate3d(calc(${-clampedIndex * 100}% + ${offsetPx}px), 0, 0)`
+      : `translate3d(${-clampedIndex * 100}%, 0, 0)`;
 
   return (
     <div
@@ -421,7 +436,13 @@ export function DebateCarousel({
     >
       <div
         ref={viewportRef}
+        data-active-slide={clampedIndex}
         tabIndex={safeSlides.length > 1 ? 0 : undefined}
+        onScroll={(e) => {
+          if (e.currentTarget.scrollLeft !== 0) {
+            e.currentTarget.scrollLeft = 0;
+          }
+        }}
         onKeyDown={(e) => {
           if (safeSlides.length <= 1) return;
           if (e.key === 'ArrowLeft') {
@@ -434,7 +455,7 @@ export function DebateCarousel({
         }}
         data-auto-advance-action="carousel_swipe"
         style={{ backgroundColor: dominantBg }}
-        className={`relative w-full ${containerHeightClass} rounded-[26px] overflow-hidden touch-pan-y focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6B4BF5] ${
+        className={`relative w-full ${containerHeightClass} rounded-[26px] overflow-x-clip overflow-y-hidden touch-pan-y focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6B4BF5] ${
           fullScreenMode ? '' : 'transition-[height] duration-[240ms] ease-[cubic-bezier(0.22,1,0.36,1)]'
         }`}
         onTouchStart={handleTouchStart}
@@ -478,20 +499,21 @@ export function DebateCarousel({
           }`}
         />
 
-        {/* Real-time Finger-Following Horizontal Slide Track */}
-        <motion.div
-          className="relative z-10 flex h-full w-full will-change-transform"
-          animate={{ x: trackX }}
-          transition={
+        {/* Real-time Finger-Following Horizontal Slide Track (pure CSS GPU transform — never drifts mid-slide) */}
+        <div
+          data-testid="carousel-slide-track"
+          style={{ transform: trackTransform }}
+          className={`relative z-10 flex h-full w-full will-change-transform ${
             isDragging
-              ? { duration: 0 }
+              ? ''
               : prefersReducedMotion
-                ? { duration: 0.12 }
-                : SPRING_SOFT
-          }
+                ? 'transition-transform duration-[120ms] ease-linear'
+                : 'transition-transform duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)]'
+          }`}
         >
           {safeSlides.map((slide, slideIdx) => {
             const slideIsCover = slide.type === 'cover';
+            const isActiveSlide = slideIdx === clampedIndex;
             const fallbackStyle = SLIDE_STYLE_MAP[slide.type] || SLIDE_STYLE_MAP.why_debated;
             const linkedTeamOptId = isTeamSlideType(slide.type)
               ? slide.linkedOptionIds?.[0] ||
@@ -524,16 +546,25 @@ export function DebateCarousel({
               : toSentenceCaseSlideLabel(slide.label, slide.type);
             const teamOptionLabel = isTeamSlide ? (linkedOption?.label || '').trim() : '';
 
-            const clickableSources = (slide.sources || []).filter((ref) =>
-              Boolean(ref.nama?.trim() && sanitizeSafeHttpUrl(ref.url))
-            );
+            const namedSources = (slide.sources || [])
+              .filter((ref) => Boolean(ref.nama?.trim()))
+              .map((ref) => {
+                const safeUrl = sanitizeSafeHttpUrl(ref.url);
+                const articleUrl = safeUrl && !isHomepageOnlyUrl(safeUrl) ? safeUrl : '';
+                return {
+                  nama: ref.nama.trim(),
+                  tahun: String(ref.tahun || '').trim(),
+                  url: articleUrl,
+                };
+              });
 
             if (slideIsCover) {
               return (
                 <div
                   key={slide.id || `slide-${slideIdx}`}
-                  style={{ minWidth: viewportWidth, width: viewportWidth }}
-                  className="h-full shrink-0 flex flex-col justify-between p-4"
+                  data-slide-index={slideIdx}
+                  aria-hidden={!isActiveSlide}
+                  className="w-full min-w-full max-w-full basis-full h-full shrink-0 grow-0 box-border flex flex-col justify-between p-4"
                 >
                   {/* Top Zone: Subtle AI label + discreet Save/Share icons + First-visit Mascot Tip */}
                   <div className="space-y-2">
@@ -745,33 +776,44 @@ export function DebateCarousel({
                       )}
                     </div>
 
-                    <h2
-                      className={`font-bold text-white text-[19.5px] sm:text-[21px] leading-[1.18] tracking-[-0.02em] text-balance drop-shadow-xs line-clamp-3 ${
-                        fullScreenMode ? 'kurioz-fs-title' : ''
-                      }`}
-                    >
-                      {slide.heading || title}
-                    </h2>
+                    {titleAsH1 ? (
+                      <h1
+                        className={`font-bold text-white text-[19.5px] sm:text-[21px] leading-[1.18] tracking-[-0.02em] text-balance drop-shadow-xs line-clamp-3 ${
+                          fullScreenMode ? 'kurioz-fs-title' : ''
+                        }`}
+                      >
+                        {slide.heading || title}
+                      </h1>
+                    ) : (
+                      <h2
+                        className={`font-bold text-white text-[19.5px] sm:text-[21px] leading-[1.18] tracking-[-0.02em] text-balance drop-shadow-xs line-clamp-3 ${
+                          fullScreenMode ? 'kurioz-fs-title' : ''
+                        }`}
+                      >
+                        {slide.heading || title}
+                      </h2>
+                    )}
                   </div>
                 </div>
               );
             }
 
-            // Slides 2+: Narrative, team reasons, facts & clickable sources
+            // Slides 2+: Narrative, team reasons, facts & sources (Prev/Next buttons live outside the track)
             return (
               <div
                 key={slide.id || `slide-${slideIdx}`}
-                style={{ minWidth: viewportWidth, width: viewportWidth }}
-                className="h-full shrink-0 flex flex-col justify-between p-4 pb-8"
+                data-slide-index={slideIdx}
+                aria-hidden={!isActiveSlide}
+                className="w-full min-w-full max-w-full basis-full h-full shrink-0 grow-0 box-border flex flex-col justify-between p-4 pb-8"
               >
                 <div className="space-y-2 min-h-0 flex-1 overflow-y-auto pr-0.5 no-scrollbar">
-                  <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-start justify-between gap-2 pr-[84px]">
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-1.5">
                         <p className={`text-[13.5px] font-semibold leading-tight ${styleMeta.labelText}`}>
                           {sentenceLabel}
                         </p>
-                        {slide.type === 'why_debated' && (clickableSources.length > 0 || slide.source) && (
+                        {slide.type === 'why_debated' && (namedSources.length > 0 || slide.source) && (
                           <span className="text-[10.5px] font-medium px-2 py-0.5 rounded-full bg-white/12 text-white/80">
                             Fakta editorial
                           </span>
@@ -782,30 +824,6 @@ export function DebateCarousel({
                           {teamOptionLabel}
                         </p>
                       )}
-                    </div>
-                    <div className="flex items-center -mr-1.5 -mt-1.5 shrink-0">
-                      <button
-                        type="button"
-                        disabled={clampedIndex === 0}
-                        onClick={goPrev}
-                        aria-label="Slide sebelumnya"
-                        className="kurioz-icon-btn min-w-[44px] min-h-[44px] flex items-center justify-center disabled:opacity-30 cursor-pointer group"
-                      >
-                        <span className="w-7 h-7 rounded-full bg-white/14 group-hover:bg-white/24 text-white flex items-center justify-center transition-colors">
-                          <ChevronLeft className="w-4 h-4" />
-                        </span>
-                      </button>
-                      <button
-                        type="button"
-                        disabled={clampedIndex === safeSlides.length - 1}
-                        onClick={goNext}
-                        aria-label="Slide berikutnya"
-                        className="kurioz-icon-btn min-w-[44px] min-h-[44px] flex items-center justify-center disabled:opacity-30 cursor-pointer group"
-                      >
-                        <span className="w-7 h-7 rounded-full bg-white/14 group-hover:bg-white/24 text-white flex items-center justify-center transition-colors">
-                          <ChevronRight className="w-4 h-4" />
-                        </span>
-                      </button>
                     </div>
                   </div>
 
@@ -833,26 +851,33 @@ export function DebateCarousel({
                   )}
                 </div>
 
-                {/* Clickable Sources */}
-                {(clickableSources.length > 0 || slide.source) && (
+                {/* Sources: clickable ONLY for real article URLs; plain text when homepage-only or URL-less */}
+                {(namedSources.length > 0 || slide.source) && (
                   <div className="pt-1.5 border-t border-white/15 shrink-0">
-                    {clickableSources.length > 0 ? (
+                    {namedSources.length > 0 ? (
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11.5px] leading-[16px] text-white/85">
                         <span className="text-white/65">Sumber:</span>
-                        {clickableSources.map((ref, rIdx) => {
-                          const href = sanitizeSafeHttpUrl(ref.url);
+                        {namedSources.map((ref, rIdx) => {
                           const text = ref.tahun ? `${ref.nama}, ${ref.tahun}` : ref.nama;
-                          return (
+                          return ref.url ? (
                             <a
                               key={`${ref.nama}-${rIdx}`}
-                              href={href}
+                              href={ref.url}
                               target="_blank"
                               rel="noopener noreferrer"
+                              tabIndex={isActiveSlide ? undefined : -1}
                               className="inline-flex items-center gap-1 font-medium text-[#FFE082] hover:underline break-words"
                             >
                               <span>{text}</span>
                               <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
                             </a>
+                          ) : (
+                            <span
+                              key={`${ref.nama}-${rIdx}`}
+                              className="font-medium text-white/85 break-words"
+                            >
+                              {text}
+                            </span>
                           );
                         })}
                       </div>
@@ -866,7 +891,35 @@ export function DebateCarousel({
               </div>
             );
           })}
-        </motion.div>
+        </div>
+
+        {/* Fixed Prev/Next arrow controls for Slides 2+ (outside sliding track so focus never scrolls track!) */}
+        {safeSlides.length > 1 && !isCoverSlide && (
+          <div className="absolute top-2.5 right-2.5 z-20 flex items-center">
+            <button
+              type="button"
+              disabled={clampedIndex === 0}
+              onClick={goPrev}
+              aria-label="Slide sebelumnya"
+              className="kurioz-icon-btn min-w-[44px] min-h-[44px] flex items-center justify-center disabled:opacity-30 cursor-pointer group"
+            >
+              <span className="w-7 h-7 rounded-full bg-white/14 group-hover:bg-white/24 text-white flex items-center justify-center transition-colors">
+                <ChevronLeft className="w-4 h-4" />
+              </span>
+            </button>
+            <button
+              type="button"
+              disabled={clampedIndex === safeSlides.length - 1}
+              onClick={goNext}
+              aria-label="Slide berikutnya"
+              className="kurioz-icon-btn min-w-[44px] min-h-[44px] flex items-center justify-center disabled:opacity-30 cursor-pointer group"
+            >
+              <span className="w-7 h-7 rounded-full bg-white/14 group-hover:bg-white/24 text-white flex items-center justify-center transition-colors">
+                <ChevronRight className="w-4 h-4" />
+              </span>
+            </button>
+          </div>
+        )}
 
         {/* Cover-slide next button (44x44 hitbox) for keyboard/mouse discovery of slides 2+ */}
         {safeSlides.length > 1 && isCoverSlide && (

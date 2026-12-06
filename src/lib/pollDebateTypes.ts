@@ -46,15 +46,16 @@ export type DebateCategory = string;
 export const DEFAULT_DEBATE_CATEGORIES: DebateCategory[] = [
   'Makanan',
   'Kerja',
-  'Uang',
-  'Belanja',
   'Keuangan',
+  'Belanja',
   'Mobilitas',
   'Hiburan',
   'Keluarga',
   'Teknologi',
-  'Brand',
+  'Gaya Hidup',
 ];
+
+export const MAX_OPTION_LABEL_CHARS = 40;
 
 export const MIN_PUBLIC_VOTES_FOR_PERCENTAGE = 10;
 export const MIN_SEGMENT_RESPONDENTS = 30;
@@ -327,7 +328,23 @@ const PLACEHOLDER_URL_HOSTS = new Set([
   'test.com',
 ]);
 
+export function isTemporaryGroundingUrl(raw: string | null | undefined): boolean {
+  const s = String(raw || '').trim();
+  if (!s) return false;
+  try {
+    const parsed = new URL(s);
+    const host = parsed.hostname.toLowerCase();
+    return (
+      host === 'vertexaisearch.cloud.google.com' ||
+      host.endsWith('.vertexaisearch.cloud.google.com')
+    );
+  } catch {
+    return /vertexaisearch\.cloud\.google\.com/i.test(s);
+  }
+}
+
 export function isPlaceholderUrl(raw: string | null | undefined): boolean {
+  if (isTemporaryGroundingUrl(raw)) return true;
   const safe = sanitizeSafeHttpUrl(raw);
   if (!safe) return false;
   try {
@@ -429,6 +446,7 @@ export function auditCardFactualSources(card: {
 export function sanitizeSafeHttpUrl(raw: string | null | undefined): string {
   const s = String(raw || '').trim();
   if (!s) return '';
+  if (isTemporaryGroundingUrl(s)) return '';
   try {
     const parsed = new URL(s);
     if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
@@ -506,7 +524,6 @@ const PRESERVED_PROPER_WORDS: Record<string, string> = {
   kamis: 'Kamis',
   jumat: 'Jumat',
   sabtu: 'Sabtu',
-  minggu: 'Minggu',
   rp: 'Rp',
   pns: 'PNS',
   bumn: 'BUMN',
@@ -527,14 +544,21 @@ export function stripEmDashes(raw: string): string {
     .trim();
 }
 
-function toSentenceCaseToken(token: string, capitalizeFirst: boolean): string {
+function toSentenceCaseToken(
+  token: string,
+  capitalizeFirst: boolean,
+  prevTokenLower = ''
+): string {
   const match = token.match(/^([^A-Za-z0-9]*)([A-Za-z0-9-]+)([^A-Za-z0-9]*)$/);
   if (!match) return token;
   const [, prefix, core, suffix] = match;
   const lowerCore = core.toLowerCase();
 
   let nextCore: string;
-  if (PRESERVED_PROPER_WORDS[lowerCore]) {
+  if (lowerCore === 'minggu' && prevTokenLower === 'hari') {
+    // Only capitalize "Minggu" as the day of the week ("hari Minggu"), not "minggu ini"
+    nextCore = 'Minggu';
+  } else if (PRESERVED_PROPER_WORDS[lowerCore]) {
     nextCore = PRESERVED_PROPER_WORDS[lowerCore];
   } else if (core.includes('-')) {
     nextCore = core
@@ -563,9 +587,15 @@ export function toSentenceCaseTeamName(raw: string): string {
   if (!cleaned) return '';
   const withoutPrefix = cleaned.replace(/^tim\s+/i, '').trim();
   if (!withoutPrefix) return 'Tim';
-  const body = withoutPrefix
-    .split(' ')
-    .map((tok) => toSentenceCaseToken(tok, false))
+  const tokens = withoutPrefix.split(' ');
+  const body = tokens
+    .map((tok, idx) =>
+      toSentenceCaseToken(
+        tok,
+        false,
+        idx > 0 ? tokens[idx - 1].replace(/[^A-Za-z]/g, '').toLowerCase() : ''
+      )
+    )
     .join(' ')
     .trim();
   return `Tim ${body}`;
@@ -582,7 +612,13 @@ export function toSentenceCaseTitle(raw: string): string {
   if (!clean) return '';
 
   const tokens = clean.split(' ');
-  const converted = tokens.map((token, idx) => toSentenceCaseToken(token, idx === 0));
+  const converted = tokens.map((token, idx) =>
+    toSentenceCaseToken(
+      token,
+      idx === 0,
+      idx > 0 ? tokens[idx - 1].replace(/[^A-Za-z]/g, '').toLowerCase() : ''
+    )
+  );
   return converted.join(' ').trim();
 }
 
@@ -628,7 +664,9 @@ export function toPublicDebatePollCard(
   const cleanTitle = toSentenceCaseTitle(card.title);
   const sanitizePublicSourceUrl = (raw: string | null | undefined): string => {
     const safe = sanitizeSafeHttpUrl(raw);
-    if (!safe || isHomepageOnlyUrl(safe) || isPlaceholderUrl(safe)) return '';
+    if (!safe || isPlaceholderUrl(safe) || isTemporaryGroundingUrl(safe) || isHomepageOnlyUrl(safe)) {
+      return '';
+    }
     return safe;
   };
 
@@ -648,7 +686,7 @@ export function toPublicDebatePollCard(
   const structuredRefs: StructuredSourceRef[] = [];
   const seenRefKey = new Set<string>();
   for (const s of sources) {
-    if (!s.url) continue;
+    if (!s.nama) continue;
     const key = `${s.nama.toLowerCase()}|${s.tahun}|${s.url}`;
     if (seenRefKey.has(key)) continue;
     seenRefKey.add(key);
@@ -677,7 +715,7 @@ export function toPublicDebatePollCard(
               tahun: String(ref.tahun || '').trim(),
               url: sanitizePublicSourceUrl(ref.url),
             }))
-            .filter((ref) => Boolean(ref.nama && ref.url))
+            .filter((ref) => Boolean(ref.nama))
         : s.type === 'why_debated' && structuredRefs.length > 0
           ? structuredRefs.slice(0, 2)
           : undefined;
@@ -977,14 +1015,17 @@ export const createDebateSlug = generateDebateSlug;
 const LEGACY_CATEGORY_ALIASES: Record<string, string> = {
   'makanan & kebiasaan': 'Makanan',
   'kota & kerja': 'Kerja',
-  'uang & etika sosial': 'Uang',
+  'uang & etika sosial': 'Keuangan',
+  uang: 'Keuangan',
   'harga & belanja': 'Belanja',
   'keuangan & proteksi': 'Keuangan',
   'mobilitas & gaya hidup': 'Mobilitas',
   'budaya internet & hiburan': 'Hiburan',
   'pendidikan & keluarga': 'Keluarga',
   'teknologi & layanan': 'Teknologi',
-  'nilai & brand': 'Brand',
+  'nilai & brand': 'Gaya Hidup',
+  brand: 'Gaya Hidup',
+  'gaya hidup': 'Gaya Hidup',
 };
 
 export function normalizeDebateCategory(
@@ -1003,14 +1044,13 @@ export function normalizeDebateCategory(
   const exact = categories.find((c) => c.toLowerCase() === lower);
   if (exact) return LEGACY_CATEGORY_ALIASES[exact.toLowerCase()] || exact;
   if (/makan|bubur|kopi|kuliner|kebiasaan|nasi|mie|martabak/.test(lower)) return 'Makanan';
-  if (/etika|patungan|utang|tip|amplop|sosial|uang/.test(lower)) return 'Uang';
+  if (/keuangan|asuransi|proteksi|investasi|nabung|tabungan|kredit|etika|patungan|utang|tip|amplop|sosial|uang/.test(lower)) return 'Keuangan';
   if (/kerja|kantor|wfh|wfo|kota|gaji|karir|lembur|boss|rapat/.test(lower)) return 'Kerja';
   if (/pendidikan|sekolah|kuliah|keluarga|anak|orang tua|nikah/.test(lower)) return 'Keluarga';
   if (/internet|hiburan|medsos|sosmed|film|musik|viral|konten/.test(lower)) return 'Hiburan';
   if (/harga|belanja|diskon|promo|ongkir|marketplace|paylater/.test(lower)) return 'Belanja';
-  if (/keuangan|asuransi|proteksi|investasi|nabung|tabungan|kredit/.test(lower)) return 'Keuangan';
-  if (/mobilitas|transport|ojol|mobil|motor|travel|liburan|gaya hidup/.test(lower)) return 'Mobilitas';
-  if (/nilai|brand|merek|lokal|lingkungan|ramah|boikot/.test(lower)) return 'Brand';
+  if (/mobilitas|transport|ojol|mobil|motor|travel|liburan/.test(lower)) return 'Mobilitas';
+  if (/gaya hidup|nilai|brand|merek|lokal|lingkungan|ramah|boikot|baju|pakaian|sabun/.test(lower)) return 'Gaya Hidup';
   if (/teknologi|ai|aplikasi|layanan|digital|privasi|langganan/.test(lower)) return 'Teknologi';
   const partial = categories.find(
     (c) => lower.includes(c.toLowerCase()) || c.toLowerCase().includes(lower)
@@ -1827,8 +1867,17 @@ export function validateDebateCard(input: {
     }
   }
 
-  // Also block any slide bullet quoting an actual option label inside quotes as a fake template
+  // Also validate option label length (max 40 chars) without silent truncation (R1)
   const nonEmptyOptions = input.options.filter((o) => o.label.trim().length > 0);
+  for (const opt of nonEmptyOptions) {
+    if (opt.label.trim().length > MAX_OPTION_LABEL_CHARS) {
+      warnings.push({
+        code: `WARN_OPTION_LABEL_TOO_LONG_${opt.id}`,
+        severity: 'warning',
+        message: `Label opsi ${opt.id} melebihi ${MAX_OPTION_LABEL_CHARS} karakter (${opt.label.trim().length} karakter). Ringkas agar tetap utuh dan tidak terpotong.`,
+      });
+    }
+  }
   if (nonEmptyOptions.length > 0 && slides.length > 0) {
     const allSlidePoints = slides.flatMap((s) => s.points || []);
     const quotesOptionAsTemplate = allSlidePoints.some((pt) =>

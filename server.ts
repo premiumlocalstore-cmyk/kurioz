@@ -44,9 +44,17 @@ import {
   ensureVoteParticipantCountsBackfilled,
   getDebateCardBySlugOrId,
   listAllDebateCards,
+  runUatRevisionsMigrationV5,
+  runUatRevisionsMigrationV6,
+  runUatRevisionsMigrationV7,
+  runUatRevisionsMigrationV8,
+  runUatRevisionsMigrationV9,
   startDebateCardScheduler,
   stopDebateCardScheduler,
 } from './src/admin-server/debatePollStore.ts';
+import { rotateLegacyAdminPasswordMigrationV1 } from './src/admin-server/auth.ts';
+import { ensureDemoSigningKeyHydrated } from './src/admin-server/demoReaderAuth.ts';
+import { hydrateDemoAccountFromDb } from './src/admin-server/readerStore.ts';
 import { ensureAllWargaAssetsGenerated } from './src/admin-server/wargaKuriozAssets.ts';
 import {
   DEFAULT_DEBATE_CATEGORIES,
@@ -57,10 +65,10 @@ import {
   resolveInfoPageFromPath,
   type InfoPageMeta,
 } from './src/lib/infoPages.ts';
-import { categoryToSlug } from './src/lib/searchAndCategories.ts';
+import { categoryToSlug, slugToCategory } from './src/lib/searchAndCategories.ts';
 import { stopScheduledPublisher } from './src/admin-server/queue.ts';
 import { createPool } from './src/db/index.ts';
-import { listAdminArticles } from './src/admin-server/db.ts';
+import { getMediaAsset, listAdminArticles } from './src/admin-server/db.ts';
 import {
   findArticleBySlug,
   formatRelativeTimeId,
@@ -643,6 +651,28 @@ async function startServer() {
 
   // Admin Dashboard API & Public Published Feed / Metrics
   app.use('/uploads', express.static(path.resolve(process.cwd(), 'public', 'uploads')));
+  // R2: Persistent PostgreSQL fallback for runtime uploads + strict 404 (never fall through to SPA HTML)
+  app.use('/uploads', async (req, res) => {
+    if (req.method !== 'GET' && req.method !== 'HEAD') {
+      return res.status(404).set({ 'Content-Type': 'text/plain; charset=utf-8' }).send('Not Found');
+    }
+    const cleanSubPath = String(req.path || '').replace(/\\/g, '/');
+    const asset = await getMediaAsset(`/uploads${cleanSubPath}`);
+    if (asset) {
+      res.set({
+        'Content-Type': asset.mimeType,
+        'Cache-Control': 'public, max-age=31536000, immutable',
+      });
+      if (req.method === 'HEAD') {
+        return res.status(200).end();
+      }
+      return res.status(200).send(asset.buffer);
+    }
+    return res
+      .status(404)
+      .set({ 'Content-Type': 'text/plain; charset=utf-8' })
+      .send('File not found');
+  });
   app.use(
     '/warga-kurioz',
     express.static(path.resolve(process.cwd(), 'public', 'warga-kurioz'), {
@@ -987,7 +1017,44 @@ async function startServer() {
       .replace('</head>', `${headInjection}\n  </head>`);
   };
 
-  // Dynamic XML sitemap including home, 8 public info pages, categories, and active published polls
+  // R7: Serve plain-text robots.txt
+  app.get('/robots.txt', (_req, res) => {
+    const robotsTxt = [
+      'User-agent: *',
+      'Allow: /',
+      'Disallow: /admin',
+      'Disallow: /api/',
+      'Sitemap: https://kurioz.ai.studio/sitemap.xml',
+    ].join('\n') + '\n';
+    res.status(200).set({ 'Content-Type': 'text/plain; charset=utf-8' }).send(robotsTxt);
+  });
+
+  // R10: Permanent 301 redirects for legacy/merged category slugs
+  const LEGACY_CATEGORY_SLUG_REDIRECTS: Record<string, string> = {
+    uang: 'keuangan',
+    'uang-etika-sosial': 'keuangan',
+    'keuangan-proteksi': 'keuangan',
+    brand: 'gaya-hidup',
+    'nilai-brand': 'gaya-hidup',
+    'makanan-kebiasaan': 'makanan',
+    'kota-kerja': 'kerja',
+    'harga-belanja': 'belanja',
+    'mobilitas-gaya-hidup': 'mobilitas',
+    'budaya-internet-hiburan': 'hiburan',
+    'pendidikan-keluarga': 'keluarga',
+    'teknologi-layanan': 'teknologi',
+  };
+
+  app.get('/kategori/:slug', (req, res, next) => {
+    const rawSlug = String(req.params.slug || '').trim().toLowerCase();
+    const targetSlug = LEGACY_CATEGORY_SLUG_REDIRECTS[rawSlug];
+    if (targetSlug && targetSlug !== rawSlug) {
+      return res.redirect(301, `/kategori/${targetSlug}`);
+    }
+    return next();
+  });
+
+  // Dynamic XML sitemap including home, 8 public info pages, categories, and active published polls (R14: real lastmod)
   app.get('/sitemap.xml', async (req, res) => {
     try {
       const forwardedProto =
@@ -996,37 +1063,65 @@ async function startServer() {
           : req.protocol || 'https';
       const host = req.get('host') || 'kurioz.id';
       const origin = `${forwardedProto}://${host}`;
-      const todayIso = new Date().toISOString().slice(0, 10);
+      const fallbackStaticDate = '2026-12-05';
 
-      const urlEntries: Array<{ loc: string; lastmod?: string; priority?: string }> = [
-        { loc: `${origin}/`, lastmod: todayIso, priority: '1.0' },
-        ...INFO_FOOTER_LINKS.map((page) => ({
-          loc: `${origin}${page.path}`,
-          lastmod: todayIso,
-          priority: '0.6',
-        })),
-        ...DEFAULT_DEBATE_CATEGORIES.map((cat) => ({
-          loc: `${origin}/kategori/${encodeURIComponent(categoryToSlug(cat))}`,
-          lastmod: todayIso,
-          priority: '0.7',
-        })),
-      ];
+      const toYmd = (iso: string | null | undefined): string => {
+        const s = String(iso || '').trim();
+        return /^\d{4}-\d{2}-\d{2}/.test(s) ? s.slice(0, 10) : '';
+      };
+
+      let publishedPolls: Array<{
+        slug: string;
+        category: string;
+        updatedAt?: string | null;
+        publishedAt?: string | null;
+      }> = [];
 
       try {
         const allCards = await listAllDebateCards();
-        const publishedPolls = allCards.filter(
+        publishedPolls = allCards.filter(
           (c) => !c.isTest && c.status === 'published' && Boolean(c.coverImageUrl?.trim())
         );
-        for (const poll of publishedPolls) {
-          urlEntries.push({
-            loc: `${origin}/poll/${encodeURIComponent(poll.slug)}`,
-            lastmod: (poll.updatedAt || poll.publishedAt || todayIso).slice(0, 10),
-            priority: '0.8',
-          });
-        }
       } catch {
-        // fallback to static + info + category entries
+        publishedPolls = [];
       }
+
+      let maxPollDate = '';
+      const categoryMaxDate = new Map<string, string>();
+      for (const poll of publishedPolls) {
+        const d = toYmd(poll.updatedAt) || toYmd(poll.publishedAt) || fallbackStaticDate;
+        if (!maxPollDate || d > maxPollDate) {
+          maxPollDate = d;
+        }
+        const catSlug = categoryToSlug(poll.category);
+        const prevCatDate = categoryMaxDate.get(catSlug) || '';
+        if (!prevCatDate || d > prevCatDate) {
+          categoryMaxDate.set(catSlug, d);
+        }
+      }
+      const homeLastmod = maxPollDate || fallbackStaticDate;
+
+      const urlEntries: Array<{ loc: string; lastmod?: string; priority?: string }> = [
+        { loc: `${origin}/`, lastmod: homeLastmod, priority: '1.0' },
+        ...INFO_FOOTER_LINKS.map((page) => ({
+          loc: `${origin}${page.path}`,
+          lastmod: page.lastModified || fallbackStaticDate,
+          priority: '0.6',
+        })),
+        ...DEFAULT_DEBATE_CATEGORIES.map((cat) => {
+          const catSlug = categoryToSlug(cat);
+          return {
+            loc: `${origin}/kategori/${encodeURIComponent(catSlug)}`,
+            lastmod: categoryMaxDate.get(catSlug) || homeLastmod,
+            priority: '0.7',
+          };
+        }),
+        ...publishedPolls.map((poll) => ({
+          loc: `${origin}/poll/${encodeURIComponent(poll.slug)}`,
+          lastmod: toYmd(poll.updatedAt) || toYmd(poll.publishedAt) || homeLastmod,
+          priority: '0.8',
+        })),
+      ];
 
       const xml = [
         '<?xml version="1.0" encoding="UTF-8"?>',
@@ -1045,6 +1140,29 @@ async function startServer() {
   });
 
   const infoPagePaths = INFO_FOOTER_LINKS.map((p) => p.path);
+  const VALID_STATIC_APP_PATHS = new Set<string>([
+    '/',
+    '/jelajah',
+    '/trending',
+    '/tersimpan',
+    '/profil',
+    '/admin',
+    ...infoPagePaths,
+  ]);
+
+  const isValidFrontendRoutePath = (rawPath: string): boolean => {
+    const clean = (rawPath || '/').replace(/\/+$/, '') || '/';
+    const lower = clean.toLowerCase();
+    if (VALID_STATIC_APP_PATHS.has(lower)) return true;
+    if (lower.startsWith('/admin/')) return true;
+    if (lower.startsWith('/poll/') && lower.length > '/poll/'.length) return true;
+    if (lower.startsWith('/berita/') && lower.length > '/berita/'.length) return true;
+    if (lower.startsWith('/kategori/')) {
+      const slug = decodeURIComponent(clean.slice('/kategori/'.length)).split('/')[0] || '';
+      return Boolean(slugToCategory(slug));
+    }
+    return false;
+  };
 
   // Mount Vite in dev or serve production dist bundle
   if (process.env.NODE_ENV !== 'production') {
@@ -1076,7 +1194,7 @@ async function startServer() {
         const card = await getDebateCardBySlugOrId(slug);
         const prepared = card ? injectPollSsrHtml(rawTemplate, card, req) : rawTemplate;
         const transformed = await vite.transformIndexHtml(req.originalUrl, prepared);
-        res.status(200).set({ 'Content-Type': 'text/html; charset=utf-8' }).end(transformed);
+        res.status(card ? 200 : 404).set({ 'Content-Type': 'text/html; charset=utf-8' }).end(transformed);
       } catch (err) {
         next(err);
       }
@@ -1096,6 +1214,39 @@ async function startServer() {
       } catch (err) {
         next(err);
       }
+    });
+
+    // R6: Return HTTP 404 for unknown HTML routes in dev instead of soft-404 200
+    app.use(async (req, res, next) => {
+      if (req.method !== 'GET') return next();
+      const reqPath = req.path || '/';
+      if (
+        reqPath.startsWith('/@') ||
+        reqPath.startsWith('/src/') ||
+        reqPath.startsWith('/node_modules/') ||
+        reqPath.startsWith('/assets/') ||
+        reqPath.startsWith('/api/') ||
+        reqPath.startsWith('/uploads/') ||
+        reqPath.startsWith('/warga-kurioz/') ||
+        reqPath.startsWith('/stickers/') ||
+        /\.[a-z0-9]{1,8}$/i.test(reqPath)
+      ) {
+        return next();
+      }
+      const accept = String(req.headers.accept || '');
+      if (accept && !accept.includes('text/html') && !accept.includes('*/*')) {
+        return next();
+      }
+      if (!isValidFrontendRoutePath(reqPath)) {
+        try {
+          const rawTemplate = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf-8');
+          const transformed = await vite.transformIndexHtml(req.originalUrl, rawTemplate);
+          return res.status(404).set({ 'Content-Type': 'text/html; charset=utf-8' }).end(transformed);
+        } catch (err) {
+          return next(err);
+        }
+      }
+      return next();
     });
 
     app.use(vite.middlewares);
@@ -1119,7 +1270,7 @@ async function startServer() {
         const rawTemplate = fs.readFileSync(path.join(distPath, 'index.html'), 'utf-8');
         const card = await getDebateCardBySlugOrId(slug);
         const html = card ? injectPollSsrHtml(rawTemplate, card, req) : rawTemplate;
-        res.status(200).set({ 'Content-Type': 'text/html; charset=utf-8' }).end(html);
+        res.status(card ? 200 : 404).set({ 'Content-Type': 'text/html; charset=utf-8' }).end(html);
       } catch {
         res.sendFile(path.join(distPath, 'index.html'));
       }
@@ -1138,10 +1289,22 @@ async function startServer() {
     });
 
     app.use(express.static(distPath));
-    app.get('*', (_req, res) => {
-      res.sendFile(path.join(distPath, 'index.html'));
+    // R6: Return HTTP 404 for unknown routes instead of soft-404 200
+    app.get('*', (req, res) => {
+      const statusCode = isValidFrontendRoutePath(req.path) ? 200 : 404;
+      res.status(statusCode).sendFile(path.join(distPath, 'index.html'));
     });
   }
+
+  await ensureDemoSigningKeyHydrated().catch((err) => {
+    console.warn('[DemoAuth] Signing key hydration error:', err);
+  });
+  await hydrateDemoAccountFromDb().catch((err) => {
+    console.warn('[ReaderStore] Demo account hydration error:', err);
+  });
+  await rotateLegacyAdminPasswordMigrationV1().catch((err) => {
+    console.warn('[AdminAuth] Legacy admin password rotation error:', err);
+  });
 
   const PORT = Number(process.env.PORT) || 3000;
   httpServer.listen(PORT, '0.0.0.0', () => {
@@ -1179,6 +1342,31 @@ async function startServer() {
       .then(() =>
         ensureVoteParticipantCountsBackfilled().catch((err) => {
           console.warn('[Koleksi] Vote participant count backfill error:', err);
+        })
+      )
+      .then(() =>
+        runUatRevisionsMigrationV5().catch((err) => {
+          console.warn('[UAT Revisions V5] Migration error:', err);
+        })
+      )
+      .then(() =>
+        runUatRevisionsMigrationV6().catch((err) => {
+          console.warn('[UAT Revisions V6] Migration error:', err);
+        })
+      )
+      .then(() =>
+        runUatRevisionsMigrationV7().catch((err) => {
+          console.warn('[UAT Revisions V7] Migration error:', err);
+        })
+      )
+      .then(() =>
+        runUatRevisionsMigrationV8().catch((err) => {
+          console.warn('[UAT Revisions V8] Migration error:', err);
+        })
+      )
+      .then(() =>
+        runUatRevisionsMigrationV9().catch((err) => {
+          console.warn('[UAT Revisions V9] Migration error:', err);
         })
       );
     startDebateCardScheduler();

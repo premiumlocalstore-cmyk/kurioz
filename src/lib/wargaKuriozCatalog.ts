@@ -83,18 +83,18 @@ export const WARGA_KURIOZ_CARDS: readonly WargaCardDefinition[] = [
     assetUrl: '/warga-kurioz/kerja.webp',
   },
   {
-    id: 'uang',
+    id: 'keuangan',
     order: 3,
-    name: 'Si Celengan',
-    categoryLabel: 'Uang',
-    category: 'Uang',
+    name: 'Si Kalkulator',
+    categoryLabel: 'Keuangan',
+    category: 'Keuangan',
     kind: 'category',
     bgColor: '#3FD0A8',
     goldBgColor: WARGA_GOLD_BG,
-    visualConcept: 'Celengan ayam tanah liat khas Indonesia dengan koin di atas',
+    visualConcept: 'Kalkulator berkacamata bulat dengan tombol warna-warni',
     aiSubjectPrompt:
-      'A traditional Indonesian terracotta rooster piggy bank (celengan ayam) mascot in warm clay orange with red comb, coin slot on top holding a shiny flat gold coin, joyful cartoon eyes, chunky sneakers',
-    assetUrl: '/warga-kurioz/uang.webp',
+      'A smart upright pocket calculator mascot in cool teal-slate with round thick-rimmed black glasses over big alert cartoon eyes, mint LCD display, neat grid of flat colorful buttons, confident smile, chunky sneakers',
+    assetUrl: '/warga-kurioz/keuangan.webp',
   },
   {
     id: 'belanja',
@@ -111,22 +111,8 @@ export const WARGA_KURIOZ_CARDS: readonly WargaCardDefinition[] = [
     assetUrl: '/warga-kurioz/belanja.webp',
   },
   {
-    id: 'keuangan',
-    order: 5,
-    name: 'Si Kalkulator',
-    categoryLabel: 'Keuangan',
-    category: 'Keuangan',
-    kind: 'category',
-    bgColor: '#FFFFFF',
-    goldBgColor: WARGA_GOLD_BG,
-    visualConcept: 'Kalkulator berkacamata bulat dengan tombol warna-warni',
-    aiSubjectPrompt:
-      'A smart upright pocket calculator mascot in cool teal-slate with round thick-rimmed black glasses over big alert cartoon eyes, mint LCD display, neat grid of flat colorful buttons, confident smile, chunky sneakers',
-    assetUrl: '/warga-kurioz/keuangan.webp',
-  },
-  {
     id: 'mobilitas',
-    order: 6,
+    order: 5,
     name: 'Si Helm',
     categoryLabel: 'Mobilitas',
     category: 'Mobilitas',
@@ -140,7 +126,7 @@ export const WARGA_KURIOZ_CARDS: readonly WargaCardDefinition[] = [
   },
   {
     id: 'hiburan',
-    order: 7,
+    order: 6,
     name: 'Si Popcorn',
     categoryLabel: 'Hiburan',
     category: 'Hiburan',
@@ -154,7 +140,7 @@ export const WARGA_KURIOZ_CARDS: readonly WargaCardDefinition[] = [
   },
   {
     id: 'keluarga',
-    order: 8,
+    order: 7,
     name: 'Si Rantang',
     categoryLabel: 'Keluarga',
     category: 'Keluarga',
@@ -168,7 +154,7 @@ export const WARGA_KURIOZ_CARDS: readonly WargaCardDefinition[] = [
   },
   {
     id: 'teknologi',
-    order: 9,
+    order: 8,
     name: 'Si Charger',
     categoryLabel: 'Teknologi',
     category: 'Teknologi',
@@ -182,10 +168,10 @@ export const WARGA_KURIOZ_CARDS: readonly WargaCardDefinition[] = [
   },
   {
     id: 'brand',
-    order: 10,
+    order: 9,
     name: 'Si Label Diskon',
-    categoryLabel: 'Brand',
-    category: 'Brand',
+    categoryLabel: 'Gaya Hidup',
+    category: 'Gaya Hidup',
     kind: 'category',
     bgColor: '#FF4D4D',
     goldBgColor: WARGA_GOLD_BG,
@@ -196,7 +182,7 @@ export const WARGA_KURIOZ_CARDS: readonly WargaCardDefinition[] = [
   },
   {
     id: 'valo',
-    order: 11,
+    order: 10,
     name: 'Valo',
     categoryLabel: 'Spesial',
     category: null,
@@ -210,7 +196,7 @@ export const WARGA_KURIOZ_CARDS: readonly WargaCardDefinition[] = [
   },
   {
     id: 'si-peta',
-    order: 12,
+    order: 11,
     name: 'Si Peta',
     categoryLabel: 'Spesial',
     category: null,
@@ -224,12 +210,15 @@ export const WARGA_KURIOZ_CARDS: readonly WargaCardDefinition[] = [
   },
 ];
 
-export const WARGA_CARD_BY_ID: Record<WargaCardId, WargaCardDefinition> = WARGA_KURIOZ_CARDS.reduce(
+export const TOTAL_WARGA_CARDS = WARGA_KURIOZ_CARDS.length;
+export const TOTAL_CATEGORY_CARDS = WARGA_KURIOZ_CARDS.filter((c) => c.kind === 'category').length;
+
+export const WARGA_CARD_BY_ID: Partial<Record<WargaCardId, WargaCardDefinition>> = WARGA_KURIOZ_CARDS.reduce(
   (acc, item) => {
     acc[item.id] = item;
     return acc;
   },
-  {} as Record<WargaCardId, WargaCardDefinition>
+  {} as Partial<Record<WargaCardId, WargaCardDefinition>>
 );
 
 export const WARGA_CARD_BY_CATEGORY: Partial<Record<DebateCategory, WargaCardDefinition>> =
@@ -251,8 +240,15 @@ export function getWargaCardForCategory(
   category: string | null | undefined
 ): WargaCardDefinition | null {
   if (!category) return null;
-  const key = category.trim() as DebateCategory;
-  return WARGA_CARD_BY_CATEGORY[key] ?? null;
+  const trimmed = category.trim();
+  const lower = trimmed.toLowerCase();
+  if (lower === 'uang' || lower === 'uang & etika sosial') {
+    return WARGA_CARD_BY_CATEGORY['Keuangan'] ?? null;
+  }
+  if (lower === 'brand' || lower === 'nilai & brand') {
+    return WARGA_CARD_BY_CATEGORY['Gaya Hidup'] ?? null;
+  }
+  return WARGA_CARD_BY_CATEGORY[trimmed as DebateCategory] ?? null;
 }
 
 export function getLockedRequirementCopy(

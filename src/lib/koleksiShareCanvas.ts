@@ -1,5 +1,9 @@
 import type { KoleksiCardItem, KoleksiPayload } from './pollDebateTypes';
-import type { WargaCardTier } from './wargaKuriozCatalog';
+import {
+  TOTAL_CATEGORY_CARDS,
+  TOTAL_WARGA_CARDS,
+  type WargaCardTier,
+} from './wargaKuriozCatalog';
 
 export interface KoleksiShareCanvasData {
   ownedCount: number;
@@ -199,13 +203,13 @@ export async function renderKoleksiShareCanvas(
 
   const subLine =
     data.goldCount > 0
-      ? `${data.unlockedCategoryCount} dari 10 kategori · ${data.goldCount} kartu Emas`
-      : `${data.unlockedCategoryCount} dari 10 kategori terbuka`;
+      ? `${data.unlockedCategoryCount} dari ${TOTAL_CATEGORY_CARDS} kategori · ${data.goldCount} kartu Emas`
+      : `${data.unlockedCategoryCount} dari ${TOTAL_CATEGORY_CARDS} kategori terbuka`;
   ctx.fillStyle = '#595270';
   ctx.font = `600 26px ${FONT_STACK}`;
   ctx.fillText(subLine, 96, 286);
 
-  const visibleCards = data.cards.slice(0, 12);
+  const visibleCards = data.cards.slice(0, data.totalCards || TOTAL_WARGA_CARDS);
   const [valoImg, ...cardImgs] = await Promise.all([
     loadImageSafe('/warga-kurioz/valo.webp'),
     ...visibleCards.map((c) => loadImageSafe(c.assetUrl)),

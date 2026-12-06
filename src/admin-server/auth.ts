@@ -569,3 +569,108 @@ export function isRequestFromAdminSession(req: Request): boolean {
   }
 }
 
+const ADMIN_PASSWORD_ROTATION_V1_KEY = 'admin_password_rotated_2026_12_05_v1';
+
+/**
+ * Idempotent security migration: rotates the legacy demo/UAT Super Admin account (`admin`)
+ * in Cloud SQL to a fresh cryptographically strong random 32-char password (scrypt-hashed)
+ * and revokes active sessions. Never prints, returns, or stores the plaintext password.
+ */
+export async function rotateLegacyAdminPasswordMigrationV1(): Promise<{
+  skipped: boolean;
+  rotatedCount: number;
+}> {
+  const marker = await getAdminKvSetting<{ done?: boolean } | null>(
+    ADMIN_PASSWORD_ROTATION_V1_KEY,
+    null
+  );
+  if (marker?.done) {
+    return { skipped: true, rotatedCount: 0 };
+  }
+
+  const users = await listAdminUsers();
+  let rotatedCount = 0;
+
+  for (const user of users) {
+    if (user.id === 'adm-super-admin' || user.email.trim().toLowerCase() === 'admin') {
+      const strongRandomPassword = crypto.randomBytes(24).toString('base64url');
+      await saveAdminUser({
+        ...user,
+        passwordHash: hashPassword(strongRandomPassword),
+      });
+      rotatedCount += 1;
+    }
+  }
+
+  if (rotatedCount > 0) {
+    activeSessions.clear();
+  }
+
+  await saveAdminKvSetting(ADMIN_PASSWORD_ROTATION_V1_KEY, {
+    done: true,
+    rotatedCount,
+    rotatedAt: new Date().toISOString(),
+  });
+
+  return { skipped: false, rotatedCount };
+}
+
+const DEFAULT_OWNER_ADMIN_EMAIL = 'premiumlocalstore@gmail.com';
+
+function getAllowedGoogleAdminEmails(): Set<string> {
+  const allowed = new Set<string>([DEFAULT_OWNER_ADMIN_EMAIL]);
+  const rawEnv = process.env.ADMIN_GOOGLE_EMAILS?.trim();
+  if (rawEnv) {
+    for (const part of rawEnv.split(/[,;\s]+/)) {
+      const clean = part.trim().toLowerCase();
+      if (clean && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean)) {
+        allowed.add(clean);
+      }
+    }
+  }
+  const envSuper = process.env.ADMIN_SUPER_EMAIL?.trim().toLowerCase();
+  if (envSuper && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(envSuper)) {
+    allowed.add(envSuper);
+  }
+  return allowed;
+}
+
+/**
+ * Authorizes a Firebase-verified Google identity for /admin access.
+ * Only allows the project owner email, emails listed in ADMIN_GOOGLE_EMAILS,
+ * or existing admin accounts stored in Cloud SQL.
+ */
+export async function authenticateAdminByGoogleEmail(params: {
+  email: string;
+  name?: string | null;
+}): Promise<AdminPublicUser | null> {
+  const normalized = params.email.trim().toLowerCase();
+  if (!normalized) return null;
+
+  const allowedSuperEmails = getAllowedGoogleAdminEmails();
+  const stored = await getAdminUserByEmail(normalized);
+  if (stored) {
+    const industriesMap = await getClientIndustriesMap();
+    return {
+      id: stored.id,
+      email: stored.email,
+      name: stored.name || params.name?.trim() || 'Admin Kurioz',
+      role: allowedSuperEmails.has(normalized) ? 'super_admin' : stored.role,
+      createdAt: stored.createdAt,
+      ...(stored.role === 'klien' ? { assignedIndustries: industriesMap[stored.id] ?? [] } : {}),
+    };
+  }
+
+  if (allowedSuperEmails.has(normalized)) {
+    return {
+      id: `google-super-${crypto.createHash('sha256').update(normalized).digest('hex').slice(0, 12)}`,
+      email: normalized,
+      name: params.name?.trim() || 'Super Admin',
+      role: 'super_admin',
+      createdAt: new Date().toISOString(),
+    };
+  }
+
+  return null;
+}
+

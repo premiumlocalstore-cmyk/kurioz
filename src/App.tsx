@@ -32,6 +32,7 @@ import {
   buildHomeCategoryChips,
   categoryToSlug,
   getCategoryShortLabel,
+  slugToCategory,
 } from './lib/searchAndCategories';
 import type { PublicVoteSummary } from './admin-server/debatePollStore';
 import {
@@ -224,45 +225,79 @@ function resolveTabFromPath(): {
   pollSlug: string | null;
   categorySlug: string | null;
   infoPageId: InfoPageId | null;
+  isNotFound: boolean;
 } {
   if (typeof window === 'undefined') {
-    return { tab: 'beranda', pollSlug: null, categorySlug: null, infoPageId: null };
+    return { tab: 'beranda', pollSlug: null, categorySlug: null, infoPageId: null, isNotFound: false };
   }
   const p = window.location.pathname.replace(/\/+$/, '') || '/';
+  if (p === '/') {
+    return { tab: 'beranda', pollSlug: null, categorySlug: null, infoPageId: null, isNotFound: false };
+  }
   const infoPage = resolveInfoPageFromPath(p);
   if (infoPage) {
-    return { tab: 'beranda', pollSlug: null, categorySlug: null, infoPageId: infoPage.id };
+    return { tab: 'beranda', pollSlug: null, categorySlug: null, infoPageId: infoPage.id, isNotFound: false };
   }
   if (p.startsWith('/poll/')) {
+    const rawSlug = p.slice('/poll/'.length).trim();
+    if (!rawSlug || rawSlug.includes('/')) {
+      return { tab: 'beranda', pollSlug: null, categorySlug: null, infoPageId: null, isNotFound: true };
+    }
     return {
       tab: 'beranda',
-      pollSlug: decodeURIComponent(p.slice('/poll/'.length)),
+      pollSlug: decodeURIComponent(rawSlug),
       categorySlug: null,
       infoPageId: null,
+      isNotFound: false,
     };
   }
   if (p.startsWith('/kategori/')) {
-    const slug = decodeURIComponent(p.slice('/kategori/'.length)).trim().toLowerCase();
+    const rawSlug = decodeURIComponent(p.slice('/kategori/'.length)).trim().toLowerCase();
+    if (!rawSlug || rawSlug.includes('/')) {
+      return { tab: 'beranda', pollSlug: null, categorySlug: null, infoPageId: null, isNotFound: true };
+    }
+    if (rawSlug === 'untukmu') {
+      return {
+        tab: 'beranda',
+        pollSlug: null,
+        categorySlug: 'untukmu',
+        infoPageId: null,
+        isNotFound: false,
+      };
+    }
+    const resolvedCategory = slugToCategory(rawSlug);
+    if (!resolvedCategory) {
+      return { tab: 'beranda', pollSlug: null, categorySlug: null, infoPageId: null, isNotFound: true };
+    }
+    const canonicalSlug = categoryToSlug(resolvedCategory);
+    if (canonicalSlug !== rawSlug) {
+      try {
+        window.history.replaceState({}, '', `/kategori/${encodeURIComponent(canonicalSlug)}`);
+      } catch {
+        // ignore history errors
+      }
+    }
     return {
       tab: 'beranda',
       pollSlug: null,
-      categorySlug: slug || 'untukmu',
+      categorySlug: canonicalSlug,
       infoPageId: null,
+      isNotFound: false,
     };
   }
   if (p === '/jelajah' || p === '/cari') {
-    return { tab: 'jelajah', pollSlug: null, categorySlug: null, infoPageId: null };
+    return { tab: 'jelajah', pollSlug: null, categorySlug: null, infoPageId: null, isNotFound: false };
   }
   if (p === '/trending' || p === '/lagi-ramai') {
-    return { tab: 'lagi_ramai', pollSlug: null, categorySlug: null, infoPageId: null };
+    return { tab: 'lagi_ramai', pollSlug: null, categorySlug: null, infoPageId: null, isNotFound: false };
   }
   if (p === '/tersimpan') {
-    return { tab: 'tersimpan', pollSlug: null, categorySlug: null, infoPageId: null };
+    return { tab: 'tersimpan', pollSlug: null, categorySlug: null, infoPageId: null, isNotFound: false };
   }
   if (p === '/profil') {
-    return { tab: 'profil', pollSlug: null, categorySlug: null, infoPageId: null };
+    return { tab: 'profil', pollSlug: null, categorySlug: null, infoPageId: null, isNotFound: false };
   }
-  return { tab: 'beranda', pollSlug: null, categorySlug: null, infoPageId: null };
+  return { tab: 'beranda', pollSlug: null, categorySlug: null, infoPageId: null, isNotFound: true };
 }
 
 const IS_DEV_MODE = import.meta.env.DEV;
@@ -325,6 +360,7 @@ export default function App() {
   const initialRoute = useMemo(() => resolveTabFromPath(), []);
   const [activeTab, setActiveTabState] = useState<BottomTab>(initialRoute.tab);
   const [activeInfoPage, setActiveInfoPage] = useState<InfoPageId | null>(initialRoute.infoPageId);
+  const [isNotFoundRoute, setIsNotFoundRoute] = useState<boolean>(initialRoute.isNotFound);
   const [siteInfo, setSiteInfo] = useState<PublicSiteBrandInfo>({
     companyLegalName: DEFAULT_COMPANY_LEGAL_NAME,
     brandContactEmail: DEFAULT_BRAND_CONTACT_EMAIL,
@@ -353,8 +389,9 @@ export default function App() {
   const anonymousId = deviceIdentity.anonymousId;
   const shareCode = deviceIdentity.shareCode;
   const [firebaseUser, setFirebaseUser] = useState<FirebaseUser | null>(null);
-  // Demo end-user session token stays strictly in React memory (never persisted to localStorage/sessionStorage)
+  // Demo end-user session token stays in React memory and is restored across refreshes from a verified HttpOnly cookie
   const [demoUser, setDemoUser] = useState<EndUserAuth | null>(null);
+  const [demoSessionChecked, setDemoSessionChecked] = useState<boolean>(false);
   const activeUser: EndUserAuth | null = firebaseUser ?? demoUser;
   const [authLoading, setAuthLoading] = useState(false);
 
@@ -429,7 +466,12 @@ export default function App() {
   const entryPath: 'beranda' | 'share_link' = arrivedFromShareLink ? 'share_link' : 'beranda';
   const entrySource = initialEntrySource || (arrivedFromShareLink ? 'share_link' : 'direct');
   const [isFirstOpenSplash] = useState<boolean>(() => {
-    if (typeof window === 'undefined' || arrivedFromShareLink || initialRoute.infoPageId) {
+    if (
+      typeof window === 'undefined' ||
+      arrivedFromShareLink ||
+      initialRoute.infoPageId ||
+      initialRoute.isNotFound
+    ) {
       return false;
     }
     try {
@@ -441,14 +483,23 @@ export default function App() {
       return false;
     }
   });
-  const [splashVisible, setSplashVisible] = useState<boolean>(() => !initialRoute.infoPageId);
+  const [splashVisible, setSplashVisible] = useState<boolean>(
+    () => !initialRoute.infoPageId && !initialRoute.isNotFound
+  );
   const splashStartedAtRef = useRef<number>(Date.now());
-  const splashDismissedRef = useRef<boolean>(Boolean(initialRoute.infoPageId));
+  const splashDismissedRef = useRef<boolean>(
+    Boolean(initialRoute.infoPageId || initialRoute.isNotFound)
+  );
   const splashResultRef = useRef<{ durationMs: number; timedOut: boolean } | null>(null);
   const splashDurationLoggedRef = useRef<boolean>(false);
   const [welcomeSheetOpen, setWelcomeSheetOpen] = useState<boolean>(() => {
     if (initialRoute.infoPageId === 'cara-kerja') return true;
-    if (typeof window === 'undefined' || arrivedFromShareLink || initialRoute.infoPageId) {
+    if (
+      typeof window === 'undefined' ||
+      arrivedFromShareLink ||
+      initialRoute.infoPageId ||
+      initialRoute.isNotFound
+    ) {
       return false;
     }
     try {
@@ -636,10 +687,14 @@ export default function App() {
   const setActiveTab = useCallback(
     (next: BottomTab) => {
       const leavingInfoPage = activeInfoPage !== null;
+      const leavingNotFound = isNotFoundRoute;
       if (leavingInfoPage) {
         setActiveInfoPage(null);
       }
-      if (next === activeTab && !leavingInfoPage) {
+      if (leavingNotFound) {
+        setIsNotFoundRoute(false);
+      }
+      if (next === activeTab && !leavingInfoPage && !leavingNotFound) {
         if (next === 'beranda' && berandaScrollRef.current) {
           berandaScrollRef.current.scrollTo({ top: 0, behavior: 'smooth' });
         } else {
@@ -647,11 +702,11 @@ export default function App() {
         }
         return;
       }
-      if (activeTab === 'beranda' && !leavingInfoPage) {
+      if (activeTab === 'beranda' && !leavingInfoPage && !leavingNotFound) {
         const y = berandaScrollRef.current?.scrollTop ?? 0;
         tabScrollRef.current.beranda = y;
         chipScrollPositionsRef.current[activeHomeChipSlug] = y;
-      } else if (!leavingInfoPage) {
+      } else if (!leavingInfoPage && !leavingNotFound) {
         tabScrollRef.current[activeTab] = window.scrollY;
       }
       cancelAutoAdvanceRef.current?.('navigation');
@@ -685,7 +740,7 @@ export default function App() {
         }
       });
     },
-    [activeHomeChipSlug, activeInfoPage, activeTab]
+    [activeHomeChipSlug, activeInfoPage, activeTab, isNotFoundRoute]
   );
 
   // Theme application
@@ -1750,6 +1805,7 @@ export default function App() {
       const page = resolveInfoPageFromPath(path);
       if (!page) return;
       cancelAutoAdvanceRef.current?.('navigation');
+      setIsNotFoundRoute(false);
       setHighlightedSlug(null);
       setReturnedFromLagiRamai(false);
       if (window.location.pathname !== page.path) {
@@ -1867,27 +1923,28 @@ export default function App() {
   useEffect(() => {
     const onPop = () => {
       const r = resolveTabFromPath();
+      setIsNotFoundRoute(r.isNotFound);
       setActiveInfoPage(r.infoPageId);
       if (r.infoPageId === 'cara-kerja') {
         setWelcomeSheetOpen(true);
-      } else if (r.infoPageId) {
+      } else if (r.infoPageId || r.isNotFound) {
         setWelcomeSheetOpen(false);
       }
       setActiveTabState(r.tab);
       setHighlightedSlug(r.pollSlug);
-      if (r.tab === 'beranda' && !r.infoPageId) {
+      if (r.tab === 'beranda' && !r.infoPageId && !r.isNotFound) {
         const nextSlug = r.categorySlug || 'untukmu';
         setActiveHomeChipSlug(nextSlug);
       } else {
         setReturnedFromLagiRamai(false);
       }
-      const savedY = r.infoPageId
+      const savedY = r.infoPageId || r.isNotFound
         ? 0
         : r.tab === 'beranda' && r.categorySlug
           ? chipScrollPositionsRef.current[r.categorySlug] ?? 0
           : tabScrollRef.current[r.tab] ?? 0;
       window.requestAnimationFrame(() => {
-        if (r.tab === 'beranda' && !r.infoPageId && berandaScrollRef.current) {
+        if (r.tab === 'beranda' && !r.infoPageId && !r.isNotFound && berandaScrollRef.current) {
           berandaScrollRef.current.scrollTo({ top: savedY, behavior: 'auto' });
         } else {
           window.scrollTo({ top: savedY, behavior: 'auto' });
@@ -1903,17 +1960,21 @@ export default function App() {
     (nextSlugRaw: string) => {
       const nextSlug = (nextSlugRaw || 'untukmu').trim().toLowerCase();
       const leavingInfo = activeInfoPage !== null;
+      const leavingNotFound = isNotFoundRoute;
       if (leavingInfo) {
         setActiveInfoPage(null);
       }
-      if (activeTab === 'beranda' && !leavingInfo) {
+      if (leavingNotFound) {
+        setIsNotFoundRoute(false);
+      }
+      if (activeTab === 'beranda' && !leavingInfo && !leavingNotFound) {
         chipScrollPositionsRef.current[activeHomeChipSlug] =
           berandaScrollRef.current?.scrollTop ?? 0;
       }
       setHighlightedSlug(null);
       setReturnedFromLagiRamai(false);
       cancelAutoAdvance('navigation');
-      if (nextSlug === activeHomeChipSlug && activeTab === 'beranda' && !leavingInfo) {
+      if (nextSlug === activeHomeChipSlug && activeTab === 'beranda' && !leavingInfo && !leavingNotFound) {
         berandaScrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
@@ -1931,7 +1992,7 @@ export default function App() {
         berandaScrollRef.current?.scrollTo({ top: savedY, behavior: 'auto' });
       });
     },
-    [activeHomeChipSlug, activeInfoPage, activeTab, cancelAutoAdvance, trackAnalyticsEvent]
+    [activeHomeChipSlug, activeInfoPage, activeTab, cancelAutoAdvance, isNotFoundRoute, trackAnalyticsEvent]
   );
 
   // Fetch real public Lagi Ramai payload when user visits Lagi Ramai (no anonymousId in query string!)
@@ -2367,8 +2428,66 @@ export default function App() {
     showToast,
   ]);
 
-  // Clear stale persisted demo accountUid after full reload (demo bearer tokens live in memory only)
+  // Restore active demo reader session across page refreshes from server-verified HttpOnly cookie
   useEffect(() => {
+    let cancelled = false;
+    void (async () => {
+      try {
+        const res = await fetch('/api/public/auth/demo-session', {
+          credentials: 'include',
+          cache: 'no-store',
+        });
+        const data = (await res.json().catch(() => ({}))) as {
+          ok?: boolean;
+          authenticated?: boolean;
+          token?: string;
+          user?: {
+            uid: string;
+            username?: string;
+            email: string;
+            displayName: string;
+            isDemo?: boolean;
+          };
+        };
+        if (!cancelled && res.ok && data.ok && data.authenticated && data.token && data.user) {
+          const restoredToken = data.token;
+          const restoredUser = data.user;
+          setDemoUser({
+            uid: restoredUser.uid,
+            email: restoredUser.email,
+            displayName: restoredUser.displayName,
+            photoURL: null,
+            isDemo: true,
+            getIdToken: async () => restoredToken,
+          });
+          setPersonalization((prev) =>
+            prev.accountUid && prev.accountUid !== restoredUser.uid
+              ? prev
+              : {
+                  ...prev,
+                  accountUid: restoredUser.uid,
+                  accountEmail: restoredUser.email,
+                  accountDisplayName: restoredUser.displayName,
+                  accountPhotoUrl: null,
+                }
+          );
+        }
+      } catch {
+        // ignore network errors during session restore
+      } finally {
+        if (!cancelled) {
+          setDemoSessionChecked(true);
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // Clear stale persisted demo accountUid only after confirming no active demo session cookie exists
+  useEffect(() => {
+    if (!demoSessionChecked) return;
     if (personalization.accountUid === 'demo-reader-kurioz' && !demoUser) {
       setPersonalization((prev) =>
         prev.accountUid === 'demo-reader-kurioz'
@@ -2382,7 +2501,7 @@ export default function App() {
           : prev
       );
     }
-  }, [demoUser, personalization.accountUid]);
+  }, [demoSessionChecked, demoUser, personalization.accountUid]);
 
   // Lazy-load Firebase Auth listener only if previously signed in with Google
   useEffect(() => {
@@ -2415,6 +2534,13 @@ export default function App() {
       const provider = new GoogleAuthProvider();
       const cred = await signInWithPopup(auth, provider);
       const user = cred.user;
+      if (demoUser) {
+        setDemoUser(null);
+        void fetch('/api/public/auth/demo-logout', {
+          method: 'POST',
+          credentials: 'include',
+        }).catch(() => {});
+      }
       setFirebaseUser(user);
       const token = await user.getIdToken();
       const deviceHeaders = buildDeviceAuthHeaders(deviceIdentity);
@@ -2476,7 +2602,7 @@ export default function App() {
     } finally {
       setAuthLoading(false);
     }
-  }, [anonymousId, applyServerReaderProfile, fetchFeed, fetchMembershipPerks, personalization, showToast]);
+  }, [anonymousId, applyServerReaderProfile, demoUser, fetchFeed, fetchMembershipPerks, personalization, showToast]);
 
   const handleDemoSignIn = useCallback(
     async (session: DemoAuthSessionPayload) => {
@@ -2569,6 +2695,7 @@ export default function App() {
           const token = await demoUser.getIdToken();
           await fetch('/api/public/auth/demo-logout', {
             method: 'POST',
+            credentials: 'include',
             headers: { Authorization: `Bearer ${token}` },
           });
         } catch {
@@ -2779,6 +2906,37 @@ export default function App() {
               [votedCard.category]: ((prev.categoryVoteCounts ?? {})[votedCard.category] ?? 0) + 1,
             };
             const prevServerCount = prev.serverVoteCount ?? Object.keys(prev.votedPolls ?? {}).length;
+            const todayWib = getLocalDateKey();
+            const yesterdayWib = getLocalDateKey(new Date(Date.now() - 86_400_000));
+            const prevTodayIds = prev.todayReadDate === todayWib ? prev.todayReadIds : [];
+            const nextTodayIds = prevTodayIds.includes(params.cardId)
+              ? prevTodayIds
+              : [...prevTodayIds, params.cardId];
+            const prevDailyCount =
+              prev.dailyCardCompleteDate === todayWib ? prev.dailyCardCompleteCount ?? 0 : 0;
+            const nextDailyCount = Math.max(prevDailyCount, nextTodayIds.length);
+            const prevStreak = prev.streak ?? {
+              currentStreak: 0,
+              longestStreak: 0,
+              lastActiveDate: null,
+              activeDates: [],
+            };
+            let nextStreak = prevStreak;
+            if (prevStreak.lastActiveDate !== todayWib) {
+              const nextCurrent =
+                prevStreak.lastActiveDate === yesterdayWib
+                  ? (prevStreak.currentStreak || 0) + 1
+                  : 1;
+              const nextActiveDates = Array.from(
+                new Set([...(prevStreak.activeDates ?? []), todayWib])
+              ).slice(-60);
+              nextStreak = {
+                currentStreak: nextCurrent,
+                longestStreak: Math.max(prevStreak.longestStreak || 0, nextCurrent),
+                lastActiveDate: todayWib,
+                activeDates: nextActiveDates,
+              };
+            }
             return {
               ...prev,
               votedPolls: nextVotedPolls,
@@ -2799,6 +2957,12 @@ export default function App() {
                 Object.keys(nextVotedPolls).length
               ),
               categoryVoteCounts: nextCatCounts,
+              todayReadDate: todayWib,
+              todayReadIds: nextTodayIds,
+              dailyCardCompleteDate: todayWib,
+              dailyCompletedCardIds: nextTodayIds,
+              dailyCardCompleteCount: nextDailyCount,
+              streak: nextStreak,
             };
           });
           if (data.profile) {
@@ -2818,9 +2982,9 @@ export default function App() {
 
           // Koleksi V2 Warga Kurioz card unlock handling (max 1 reveal modal per session, strictly after auto-advance)
           const unlockedCard = data.cardUnlocked ?? data.allUnlockedCards?.[0] ?? null;
+          void fetchKoleksi();
           if (unlockedCard) {
             setHasUnseenCard(true);
-            void fetchKoleksi();
             if (!cardRevealShownInSessionRef.current) {
               pendingCardUnlockRef.current = unlockedCard;
             }
@@ -3893,9 +4057,9 @@ export default function App() {
   }, [showThirdVoteTopicPicker, trackAnalyticsEvent]);
 
   const isInfoTextPage = Boolean(activeInfoPage && activeInfoPage !== 'cara-kerja');
-  const isBerandaFullScreen = activeTab === 'beranda' && !isInfoTextPage;
+  const isBerandaFullScreen = activeTab === 'beranda' && !isInfoTextPage && !isNotFoundRoute;
   const showShareInlineFooter =
-    arrivedFromShareLink && totalUserVotesCount === 0 && !activeInfoPage;
+    arrivedFromShareLink && totalUserVotesCount === 0 && !activeInfoPage && !isNotFoundRoute;
   const desktopSidePopularPolls = useMemo(
     () =>
       [...allKnownCards]
@@ -3986,6 +4150,9 @@ export default function App() {
                   <span>{effectiveStreak} hari</span>
                 </span>
               </div>
+              <p className="text-[11px] leading-relaxed text-[#595270] dark:text-[#AFA8C7]">
+                Vote menambah target harian dan streak. Poin didapat dari membaca konteks atau berbagi polling.
+              </p>
               {!personalization.accountEmail && (
                 <button
                   type="button"
@@ -4226,9 +4393,9 @@ export default function App() {
                           height={76}
                           className="w-[76px] h-[76px] object-contain mx-auto pointer-events-none select-none"
                         />
-                        <h2 className="font-display text-lg font-bold text-[#16131F] dark:text-white">
+                        <h1 className="font-display text-lg font-bold text-[#16131F] dark:text-white">
                           Polling tidak ditemukan
-                        </h2>
+                        </h1>
                         <p className="text-xs text-[#6B6679] dark:text-[#AFA8C7] max-w-xs mx-auto leading-relaxed">
                           Tautan polling ini tidak tersedia atau sudah dihapus. Kamu tetap bisa menjawab polling lain di Beranda.
                         </p>
@@ -4324,6 +4491,10 @@ export default function App() {
                               anonymousId={anonymousId}
                               isSaved={personalization.savedIds.includes(card.id)}
                               isHighlighted={
+                                Boolean(highlightedSlug) &&
+                                (card.slug === highlightedSlug || card.id === highlightedSlug)
+                              }
+                              titleAsH1={
                                 Boolean(highlightedSlug) &&
                                 (card.slug === highlightedSlug || card.id === highlightedSlug)
                               }
@@ -4520,15 +4691,17 @@ export default function App() {
 
                     <div className="hidden lg:block">
                       <span className="font-display text-[15px] font-bold text-[#16131F] dark:text-[#F8F7FB]">
-                        {isInfoTextPage && activeInfoPage
-                          ? getInfoPageById(activeInfoPage).label
-                          : activeTab === 'jelajah'
-                            ? 'Jelajah topik'
-                            : activeTab === 'lagi_ramai'
-                              ? 'Trending'
-                              : activeTab === 'tersimpan'
-                                ? 'Polling tersimpan'
-                                : 'Profil'}
+                        {isNotFoundRoute
+                          ? 'Halaman tidak ditemukan'
+                          : isInfoTextPage && activeInfoPage
+                            ? getInfoPageById(activeInfoPage).label
+                            : activeTab === 'jelajah'
+                              ? 'Jelajah topik'
+                              : activeTab === 'lagi_ramai'
+                                ? 'Trending'
+                                : activeTab === 'tersimpan'
+                                  ? 'Polling tersimpan'
+                                  : 'Profil'}
                       </span>
                     </div>
 
@@ -4595,7 +4768,13 @@ export default function App() {
 
                 {/* CONTENT BY ACTIVE ROUTE (Info page OR Jelajah / Trending / Tersimpan / Profil) */}
                 <motion.div
-                  key={isInfoTextPage ? `info-${activeInfoPage}` : activeTab}
+                  key={
+                    isNotFoundRoute
+                      ? 'not-found'
+                      : isInfoTextPage
+                        ? `info-${activeInfoPage}`
+                        : activeTab
+                  }
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ duration: 0.16, ease: MOTION_EASE.out }}
@@ -4603,7 +4782,43 @@ export default function App() {
                     activeInfoPage === 'untuk-brand' ? 'max-w-[720px]' : 'max-w-[520px]'
                   } mx-auto pt-1.5 sm:pt-2.5 space-y-4 px-4`}
                 >
-              {isInfoTextPage && activeInfoPage && activeInfoPage !== 'cara-kerja' ? (
+              {isNotFoundRoute ? (
+                <div className="py-10">
+                  <div className="w-full rounded-[26px] bg-white dark:bg-[#191324] p-7 text-center space-y-3.5 border border-[#16131F]/10 dark:border-white/10">
+                    <img
+                      src="/assets/mascot/valo-berpikir.webp"
+                      alt=""
+                      width={84}
+                      height={84}
+                      className="w-[84px] h-[84px] object-contain mx-auto pointer-events-none select-none"
+                    />
+                    <h1 className="font-display text-xl font-bold text-[#16131F] dark:text-white">
+                      Halaman tidak ditemukan
+                    </h1>
+                    <p className="text-sm text-[#6B6679] dark:text-[#AFA8C7] max-w-xs mx-auto leading-relaxed">
+                      Tautan yang kamu buka tidak tersedia atau sudah dipindahkan. Kamu tetap bisa menjawab polling seru di Beranda.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsNotFoundRoute(false);
+                        setHighlightedSlug(null);
+                        setHighlightedCard(null);
+                        setHighlightedNotFound(false);
+                        setActiveInfoPage(null);
+                        setActiveHomeChipSlug('untukmu');
+                        setActiveTabState('beranda');
+                        if (window.location.pathname !== '/') {
+                          window.history.pushState({}, '', '/');
+                        }
+                      }}
+                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#6B4BF5] text-white text-sm font-bold cursor-pointer min-h-[44px]"
+                    >
+                      <span>Kembali ke Beranda</span>
+                    </button>
+                  </div>
+                </div>
+              ) : isInfoTextPage && activeInfoPage && activeInfoPage !== 'cara-kerja' ? (
                 <InfoPageView
                   pageId={activeInfoPage}
                   companyLegalName={companyLegalName}
@@ -4760,7 +4975,7 @@ export default function App() {
                     }
                     onUpdateSelectedTopics={handleUpdateSelectedTopicsSynced}
                     onGoogleSignIn={handleGoogleSignIn}
-                    onDemoSignIn={IS_DEV_MODE ? handleDemoSignIn : undefined}
+                    onDemoSignIn={handleDemoSignIn}
                     isDemoUser={Boolean(demoUser)}
                     onGoogleSignOut={handleGoogleSignOut}
                     onRedeemShopItem={handleRedeemShopItem}
@@ -4965,7 +5180,7 @@ export default function App() {
               firebaseUser={activeUser}
               authLoading={authLoading}
               onGoogleSignIn={handleGoogleSignIn}
-              onDemoSignIn={IS_DEV_MODE ? handleDemoSignIn : undefined}
+              onDemoSignIn={handleDemoSignIn}
               onClose={() => setCommentingCard(null)}
               onApprovedCountChange={handleApprovedCommentCountChange}
             />

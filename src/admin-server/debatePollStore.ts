@@ -15,6 +15,8 @@ import {
   generateDebateSlug,
   getIslandGroupFromProvince,
   hasUnsourcedStatClaim,
+  isHomepageOnlyUrl,
+  isTemporaryGroundingUrl,
   normalizeDebateCategory,
   sanitizeSafeHttpUrl,
   stripEmDashes,
@@ -74,6 +76,7 @@ import {
   listArticleStats,
   purgeAllNewsContent,
   saveAdminKvSetting,
+  saveMediaAsset,
 } from './db.ts';
 import {
   clearAllPollVotesAndArticleRefs,
@@ -219,12 +222,15 @@ function mergeSettings(raw: Partial<DebateAdminSettings> | undefined): DebateAdm
       : typeof rawCompat?.BRAND_CONTACT_EMAIL === 'string'
         ? rawCompat.BRAND_CONTACT_EMAIL.trim()
         : '';
+  const normalizedRawBrandEmail =
+    rawBrandEmail.toLowerCase() === 'brand@kurioz.co.id' ? 'brand@kurioz.id' : rawBrandEmail;
   const resolvedBrandEmail =
-    rawBrandEmail && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(rawBrandEmail)
-      ? rawBrandEmail.toLowerCase().slice(0, 150)
+    normalizedRawBrandEmail && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(normalizedRawBrandEmail)
+      ? normalizedRawBrandEmail.toLowerCase().slice(0, 150)
       : (process.env.BRAND_CONTACT_EMAIL || DEFAULT_DEBATE_ADMIN_SETTINGS.brandContactEmail)
           .trim()
           .toLowerCase()
+          .replace(/^brand@kurioz\.co\.id$/, 'brand@kurioz.id')
           .slice(0, 150);
 
   const envPilotSlots = Number(process.env.PILOT_SLOTS_LEFT);
@@ -302,8 +308,6 @@ function mergeSettings(raw: Partial<DebateAdminSettings> | undefined): DebateAdm
   };
 }
 
-const MAX_OPTION_LABEL_CHARS = 28;
-
 const LEGACY_OPTION_LABEL_MAP: Record<string, string> = {
   'skip dulu, mending beli / minum yang lain': 'Beli jadi aja',
   'skip dulu, mending beli': 'Beli jadi aja',
@@ -320,17 +324,12 @@ const LEGACY_OPTION_LABEL_MAP: Record<string, string> = {
   'telepon langsung customer service': 'Telepon langsung CS',
 };
 
-function sanitizeOptionLabelMax28(rawLabel: string): string {
-  const cleaned = stripEmojisFromText(String(rawLabel || '')).replace(/\s+/g, ' ').trim();
+function sanitizeOptionLabel(rawLabel: string): string {
+  const cleaned = stripEmDashes(stripEmojisFromText(String(rawLabel || '')))
+    .replace(/\s+/g, ' ')
+    .trim();
   const mapped = LEGACY_OPTION_LABEL_MAP[cleaned.toLowerCase()];
-  const candidate = mapped || cleaned;
-  if (candidate.length <= MAX_OPTION_LABEL_CHARS) return candidate;
-  const sliced = candidate.slice(0, MAX_OPTION_LABEL_CHARS).trim();
-  const lastSpace = sliced.lastIndexOf(' ');
-  if (lastSpace >= 12) {
-    return sliced.slice(0, lastSpace).trim();
-  }
-  return sliced;
+  return mapped || cleaned;
 }
 
 function normalizeLoadedCard(raw: DebatePollCardRecord): DebatePollCardRecord {
@@ -341,7 +340,7 @@ function normalizeLoadedCard(raw: DebatePollCardRecord): DebatePollCardRecord {
   const normalizedNarrative = stripEmDashes(raw.narrative ?? raw.context ?? '');
   const normalizedOptions = Array.isArray(raw.options)
     ? raw.options.map((opt, idx) => {
-        const cleanLabel = stripEmDashes(sanitizeOptionLabelMax28(opt.label));
+        const cleanLabel = sanitizeOptionLabel(opt.label);
         return {
           ...opt,
           label: cleanLabel,
@@ -360,6 +359,7 @@ function normalizeLoadedCard(raw: DebatePollCardRecord): DebatePollCardRecord {
               ...f,
               teks: stripEmDashes(f.teks || ''),
               sumber: stripEmDashes(f.sumber || ''),
+              url: isTemporaryGroundingUrl(f.url) ? '' : sanitizeSafeHttpUrl(f.url),
             }))
           : [],
         argumenPerOpsi: Array.isArray(raw.research.argumenPerOpsi)
@@ -379,10 +379,17 @@ function normalizeLoadedCard(raw: DebatePollCardRecord): DebatePollCardRecord {
         const isTeam =
           s.type === 'side_a' || s.type === 'side_b' || s.type === 'side_c' || s.type === 'side_d';
         const label = toSentenceCaseSlideLabel(isTeam ? s.campName || s.label : s.label, s.type);
+        const cleanSources = Array.isArray(s.sources)
+          ? s.sources.map((src) => ({
+              ...src,
+              url: isTemporaryGroundingUrl(src.url) ? '' : sanitizeSafeHttpUrl(src.url),
+            }))
+          : s.sources;
         return {
           ...s,
           label,
           ...(isTeam ? { campName: label } : {}),
+          ...(cleanSources ? { sources: cleanSources } : {}),
           ...(s.type === 'cover' ? { heading: normalizedTitle } : {}),
           ...(s.body ? { body: stripEmDashes(s.body) } : {}),
           ...(Array.isArray(s.points) ? { points: s.points.map((p) => stripEmDashes(p)) } : {}),
@@ -843,7 +850,7 @@ function normalizeOptions(
   const letters = ['A', 'B', 'C', 'D'];
   return raw
     .map((o, i) => {
-      const label = sanitizeOptionLabelMax28(String(o.label || ''));
+      const label = sanitizeOptionLabel(String(o.label || ''));
       const optionIcon =
         normalizeOptionIconName(o.optionIcon) ?? inferOptionIconName(label, category, i);
       return {
@@ -2690,43 +2697,46 @@ export async function submitDebatePollVote(params: {
       timestamp: voteRecord.timestamp,
     }).catch(() => {});
 
-    // Koleksi V2 ("Warga Kurioz"): evaluated on qualifying non-sponsored, non-test votes (ZERO points)
-    if (qualifiesForKoleksi) {
+    // Koleksi V2 ("Warga Kurioz"): Valo unlocks on the 1st saved non-sponsored, non-test vote;
+    // category cards require qualifying votes (openedContextSlide or dwell >= 8s). ZERO points awarded.
+    if (!card.isSponsored && !card.isTest) {
       const afterState = computeKoleksiSnapshotSync({
         linkedAnons,
         effectiveUid,
       });
 
-      const catCardDef = getWargaCardForCategory(card.category);
-      if (catCardDef) {
-        const afterCatItem = afterState.cards.find((c) => c.id === catCardDef.id);
-        if (afterCatItem) {
-          const targetCount =
-            afterCatItem.tier === 'locked' ? REGULAR_CARD_THRESHOLD : GOLD_CARD_THRESHOLD;
-          koleksiProgress = {
-            cardId: catCardDef.id,
-            categoryLabel: catCardDef.categoryLabel,
-            qualifyingCount: afterCatItem.qualifyingCount,
-            targetCount,
-          };
-          void recordDebateAnalyticsEvent({
-            event: 'card_progress',
-            actorKey,
-            cardId: card.id,
-            meta: {
-              wargaCardId: catCardDef.id,
-              category: catCardDef.categoryLabel,
+      if (qualifiesForKoleksi) {
+        const catCardDef = getWargaCardForCategory(card.category);
+        if (catCardDef) {
+          const afterCatItem = afterState.cards.find((c) => c.id === catCardDef.id);
+          if (afterCatItem) {
+            const targetCount =
+              afterCatItem.tier === 'locked' ? REGULAR_CARD_THRESHOLD : GOLD_CARD_THRESHOLD;
+            koleksiProgress = {
+              cardId: catCardDef.id,
+              categoryLabel: catCardDef.categoryLabel,
               qualifyingCount: afterCatItem.qualifyingCount,
               targetCount,
-              tier: afterCatItem.tier,
-            },
-            entryPath: resolvedEntryPath,
-            entrySource: params.entrySource ?? null,
-            sessionId: params.sessionId ?? null,
-            isAdminOrTest: isTestOrAdminVote,
-            fromRefPoll: Boolean(params.fromRefPoll),
-            timestamp: voteRecord.timestamp,
-          }).catch(() => {});
+            };
+            void recordDebateAnalyticsEvent({
+              event: 'card_progress',
+              actorKey,
+              cardId: card.id,
+              meta: {
+                wargaCardId: catCardDef.id,
+                category: catCardDef.categoryLabel,
+                qualifyingCount: afterCatItem.qualifyingCount,
+                targetCount,
+                tier: afterCatItem.tier,
+              },
+              entryPath: resolvedEntryPath,
+              entrySource: params.entrySource ?? null,
+              sessionId: params.sessionId ?? null,
+              isAdminOrTest: isTestOrAdminVote,
+              fromRefPoll: Boolean(params.fromRefPoll),
+              timestamp: voteRecord.timestamp,
+            }).catch(() => {});
+          }
         }
       }
 
@@ -4726,11 +4736,12 @@ function computeKoleksiSnapshotSync(params: {
     const userOption = card.options.find((o) => o.id === vote.choice);
     const qualifies = isVoteQualifyingV2(vote, card);
 
+    const canonicalCategory = normalizeDebateCategory(card.category);
     const answeredItem: KoleksiAnsweredPollItem = {
       pollId: card.id,
       slug: card.slug,
       title: card.title,
-      category: card.category,
+      category: canonicalCategory,
       votedAt: vote.timestamp,
       userChoice: vote.choice,
       userChoiceLabel: userOption?.label || vote.choice,
@@ -4750,16 +4761,16 @@ function computeKoleksiSnapshotSync(params: {
     };
 
     allAnsweredPolls.push(answeredItem);
-    const catList = answeredByCategory.get(card.category) || [];
+    const catList = answeredByCategory.get(canonicalCategory) || [];
     catList.push(answeredItem);
-    answeredByCategory.set(card.category, catList);
+    answeredByCategory.set(canonicalCategory, catList);
 
     if (qualifies) {
       const ms = Date.parse(vote.timestamp) || 0;
-      qualifyingVotesAll.push({ ts: vote.timestamp, ms, category: card.category });
-      const qCat = qualifyingByCategory.get(card.category) || [];
+      qualifyingVotesAll.push({ ts: vote.timestamp, ms, category: canonicalCategory });
+      const qCat = qualifyingByCategory.get(canonicalCategory) || [];
       qCat.push({ ts: vote.timestamp, ms });
-      qualifyingByCategory.set(card.category, qCat);
+      qualifyingByCategory.set(canonicalCategory, qCat);
     }
   }
 
@@ -4854,11 +4865,15 @@ function computeKoleksiSnapshotSync(params: {
     }
 
     if (def.id === 'valo') {
-      const unlocked = qualifyingVotesAll.length >= 1;
-      const unlockedAt = unlocked ? qualifyingVotesAll[0].ts : null;
+      // Valo unlocks automatically on the user's 1st saved non-sponsored, non-test vote
+      const unlocked = allAnsweredPolls.length >= 1;
+      const earliestAnswered = unlocked
+        ? allAnsweredPolls[allAnsweredPolls.length - 1]
+        : null;
+      const unlockedAt = earliestAnswered?.votedAt ?? null;
       if (unlocked) {
         ownedCount += 1;
-        const ms = Date.parse(unlockedAt!) || 0;
+        const ms = unlockedAt ? Date.parse(unlockedAt) || 0 : 0;
         if (ms > latestUnlockMs) latestUnlockMs = ms;
       }
       const newParticipantsTotal = allAnsweredPolls.reduce((sum, p) => sum + p.newParticipants, 0);
@@ -4873,12 +4888,12 @@ function computeKoleksiSnapshotSync(params: {
         goldBgColor: def.goldBgColor,
         assetUrl: def.assetUrl,
         tier: unlocked ? 'regular' : 'locked',
-        qualifyingCount: qualifyingVotesAll.length,
+        qualifyingCount: allAnsweredPolls.length,
         targetForRegular: 1,
         targetForGold: null,
         unlockedAt,
         goldUnlockedAt: null,
-        lockedRequirementText: getLockedRequirementCopy(def, qualifyingVotesAll.length, unlockedCategoryCount),
+        lockedRequirementText: getLockedRequirementCopy(def, allAnsweredPolls.length, unlockedCategoryCount),
         newParticipantsTotal,
         answeredPollsCount: allAnsweredPolls.length,
         answeredPolls: allAnsweredPolls.slice(0, 15),
@@ -5202,5 +5217,569 @@ export async function getAdminKoleksiPreviewByShareCode(
     recentPoll,
   };
 }
+
+const UAT_REVISIONS_V5_KEY = 'kurioz_debate_uat_revisions_v5';
+
+const TRUNCATED_OPTION_RESTORE_RULES: Array<{ match: RegExp; restored: string }> = [
+  { match: /^tetap mati,\s*cukup pakai\b/i, restored: 'Tetap mati, cukup pakai suara' },
+  { match: /^tanya dulu,\s*["“]?masih ada\b/i, restored: 'Tanya dulu, "Masih ada yang mau?"' },
+  { match: /^tunggu sampai ada yang\b/i, restored: 'Tunggu sampai ada yang ambil dulu' },
+  { match: /^relakan,\s*walau sebenarnya\b/i, restored: 'Relakan, walau sebenarnya pengin' },
+  { match: /^belum bisa memilih tanpa\b/i, restored: 'Belum bisa memilih tanpa tahu harganya' },
+  { match: /^0 kali,\s*meski sempat\b/i, restored: '0 kali, meski sempat kepikiran' },
+  { match: /^pisah ke rekening atau$/i, restored: 'Pisah ke rekening atau kantong khusus' },
+  { match: /^langsung beliin emas\s*\/?$/i, restored: 'Langsung beliin emas / investasi' },
+  { match: /^sudah pindah ke$/i, restored: 'Sudah pindah ke rekening/kantong khusus' },
+  { match: /^sudah jadi emas\s*\/\s*produk$/i, restored: 'Sudah jadi emas / produk investasi' },
+  { match: /^habis kepakai\s*\/\s*belum$/i, restored: 'Habis kepakai / belum sempat nyisihin' },
+  { match: /^model yang lagi tren dan$/i, restored: 'Model yang lagi tren dan stylish' },
+  { match: /^pakaian polos\s*\/\s*dasar yang$/i, restored: 'Pakaian polos / dasar yang awet' },
+  { match: /^pakaian model kekinian\s*\/?$/i, restored: 'Pakaian model kekinian / lagi tren' },
+  { match: /^lupa\s*\/\s*sudah lama nggak$/i, restored: 'Lupa / sudah lama nggak beli baju' },
+  { match: /^rapi,\s*cuma ada barang yang$/i, restored: 'Rapi, cuma ada barang yang dipakai' },
+  { match: /^penuh barang,\s*tapi tahu$/i, restored: 'Penuh barang, tapi tahu letaknya' },
+  { match: /^ngebut malam sebelum$/i, restored: 'Ngebut malam sebelum berangkat' },
+  { match: /^langsung cas pas menyentuh$/i, restored: 'Langsung cas pas menyentuh 20%' },
+  { match: /^biarin aja selama masih$/i, restored: 'Biarin aja selama masih bisa dibuka' },
+  { match: /^sama aja,\s*yang penting$/i, restored: 'Sama aja, yang penting totalnya turun' },
+  { match: /^nggak pakai voucher sama$/i, restored: 'Nggak pakai voucher sama sekali' },
+];
+
+const STATIC_ADMIN_COVER_REMAP: Array<{
+  titlePattern: RegExp;
+  brokenUrlPattern?: RegExp;
+  staticUrl: string;
+  alt: string;
+}> = [
+  {
+    titlePattern: /kamera saat rapat online/i,
+    brokenUrlPattern: /cover-1795874237500-f5eb159b\.webp/i,
+    staticUrl: '/uploads/poll-covers/kamera-rapat-online.webp',
+    alt: 'Laptop terbuka untuk rapat online di meja kerja rumah dengan pencahayaan hangat dan cangkir kopi',
+  },
+  {
+    titlePattern: /gorengan terakhir di meja/i,
+    brokenUrlPattern: /cover-1795873138072-9372cffe\.webp/i,
+    staticUrl: '/uploads/poll-covers/gorengan-terakhir.webp',
+    alt: 'Satu potong gorengan terakhir tersisa di atas piring dengan cabai rawit di meja santai',
+  },
+  {
+    titlePattern: /sambal di piring/i,
+    brokenUrlPattern: /cover-1795873246339-74742153\.webp/i,
+    staticUrl: '/uploads/poll-covers/sambal-di-piring.webp',
+    alt: 'Sepiring hidangan makan khas Indonesia lengkap dengan sambal merah segar di pinggir piring',
+  },
+  {
+    titlePattern: /seberapa penting barang tiba besok/i,
+    brokenUrlPattern: /cover-1795873435094-a294b4a6\.webp/i,
+    staticUrl: '/uploads/poll-covers/pengiriman-besok.webp',
+    alt: 'Paket kardus pengiriman cepat diletakkan di dekat pintu rumah Indonesia pada pagi hari',
+  },
+  {
+    titlePattern: /ongkir cepat terakhir kali dipakai kapan/i,
+    brokenUrlPattern: /cover-1795874014373-01d30126\.webp/i,
+    staticUrl: '/uploads/poll-covers/ongkir-cepat.webp',
+    alt: 'Kotak paket belanja online baru tiba di teras pintu rumah Indonesia di pagi hari',
+  },
+];
+
+/**
+ * Idempotent startup migration for UAT 5 Dec 2026 revisions (R1, R2, R3, R9, R10, R11, R12, test vote cleanup).
+ * Preserves existing card.updatedAt timestamps so /sitemap.xml lastmod stays accurate (R14).
+ */
+export async function runUatRevisionsMigrationV5(): Promise<{
+  skipped: boolean;
+  updatedCards: number;
+  removedTestVotes: number;
+  removedQaCards: number;
+}> {
+  await ensureDebateDbLoaded();
+
+  const alreadyDone = await getAdminKvSetting<{ done?: boolean } | null>(UAT_REVISIONS_V5_KEY, null);
+  if (alreadyDone?.done) {
+    return { skipped: true, updatedCards: 0, removedTestVotes: 0, removedQaCards: 0 };
+  }
+
+  // Build seed lookup maps for K01..K40
+  const seedById = new Map<
+    string,
+    {
+      title: string;
+      category: string;
+      options: Array<{ id: string; label: string }>;
+      coverImageAlt: string;
+    }
+  >();
+  const OPTION_LETTERS = ['A', 'B', 'C', 'D'] as const;
+  for (const s of INITIAL_K01_K20_POLL_SEEDS) {
+    seedById.set(`poll-${s.code.toLowerCase()}`, {
+      title: s.payload.title,
+      category: s.payload.category,
+      options: s.payload.options.map((o, idx) => ({
+        id: o.id || OPTION_LETTERS[idx] || String(idx),
+        label: o.label,
+      })),
+      coverImageAlt: s.payload.coverImageAlt || '',
+    });
+  }
+  for (const s of BATCH_K21_K40_POLL_SEEDS) {
+    seedById.set(`poll-${s.code.toLowerCase()}`, {
+      title: s.payload.title,
+      category: s.payload.category,
+      options: s.payload.options.map((o, idx) => ({
+        id: o.id || OPTION_LETTERS[idx] || String(idx),
+        label: o.label,
+      })),
+      coverImageAlt: s.payload.coverImageAlt || '',
+    });
+  }
+
+  // Persist the 5 permanent admin cover WebPs into PostgreSQL media store too (R2)
+  const coversDir = path.resolve(process.cwd(), 'public', 'uploads', 'poll-covers');
+  for (const entry of STATIC_ADMIN_COVER_REMAP) {
+    const fileName = path.basename(entry.staticUrl);
+    const absPath = path.resolve(coversDir, fileName);
+    if (absPath.startsWith(coversDir + path.sep) && fs.existsSync(absPath)) {
+      try {
+        const buf = fs.readFileSync(absPath);
+        await saveMediaAsset(entry.staticUrl, 'image/webp', buf);
+      } catch {
+        // Non-fatal
+      }
+    }
+  }
+
+  let updatedCards = 0;
+  let dbDirty = false;
+
+  // R9 & R10: Normalize settings email domain & merged categories
+  const prevEmail = memoryDb.settings.brandContactEmail;
+  if (prevEmail.toLowerCase() === 'brand@kurioz.co.id') {
+    memoryDb.settings.brandContactEmail = 'brand@kurioz.id';
+    dbDirty = true;
+  }
+  const normalizedSettingsCategories = Array.from(
+    new Set(memoryDb.settings.categories.map((c) => normalizeDebateCategory(c)).filter(Boolean))
+  );
+  if (JSON.stringify(normalizedSettingsCategories) !== JSON.stringify(memoryDb.settings.categories)) {
+    memoryDb.settings.categories = normalizedSettingsCategories;
+    dbDirty = true;
+  }
+
+  // Remove leftover dev QA verification cards if present
+  const leftoverQaCardIds = new Set([
+    'poll-39402111-42c',
+    'poll-4924be80-f87',
+    'poll-ff2d1550-310',
+    'poll-038e4697-ca4',
+  ]);
+  const beforeCardCount = memoryDb.cards.length;
+  memoryDb.cards = memoryDb.cards.filter((c) => !leftoverQaCardIds.has(c.id));
+  const removedQaCards = beforeCardCount - memoryDb.cards.length;
+  if (removedQaCards > 0) {
+    dbDirty = true;
+  }
+
+  for (const card of memoryDb.cards) {
+    let changed = false;
+    const seed = seedById.get(card.id);
+
+    // R10: Migrate category Uang -> Keuangan, Brand -> Gaya Hidup
+    const nextCategory = normalizeDebateCategory(seed?.category || card.category);
+    if (card.category !== nextCategory) {
+      card.category = nextCategory;
+      changed = true;
+    }
+
+    // R11: Fix "Jujur, Minggu ini sempat hitung uang jajan nggak?"
+    if (card.id === 'poll-k14' || /jujur,\s*Minggu ini sempat hitung uang jajan/i.test(card.title)) {
+      const fixedTitle = 'Jujur, minggu ini sempat hitung uang jajan nggak?';
+      if (card.title !== fixedTitle) {
+        card.title = fixedTitle;
+        if (Array.isArray(card.slides) && card.slides[0]?.type === 'cover') {
+          card.slides[0] = { ...card.slides[0], heading: fixedTitle };
+        }
+        changed = true;
+      }
+    }
+
+    // R1: Restore truncated option labels (seed exact match + 4 admin/AI polls)
+    if (Array.isArray(card.options)) {
+      const nextOptions = card.options.map((opt) => {
+        if (seed) {
+          const seedOpt = seed.options.find((so) => so.id === opt.id);
+          if (seedOpt && seedOpt.label && opt.label !== seedOpt.label) {
+            changed = true;
+            return { ...opt, label: seedOpt.label };
+          }
+        }
+        for (const rule of TRUNCATED_OPTION_RESTORE_RULES) {
+          if (rule.match.test(opt.label.trim()) && opt.label !== rule.restored) {
+            changed = true;
+            return { ...opt, label: rule.restored };
+          }
+        }
+        return opt;
+      });
+      card.options = nextOptions;
+    }
+
+    // R2: Remap broken /uploads/poll-covers/cover-*.webp URLs for the 5 admin/AI polls
+    const adminCoverEntry = STATIC_ADMIN_COVER_REMAP.find(
+      (entry) =>
+        entry.titlePattern.test(card.title) ||
+        (entry.brokenUrlPattern && card.coverImageUrl && entry.brokenUrlPattern.test(card.coverImageUrl))
+    );
+    if (adminCoverEntry) {
+      const currentCover = String(card.coverImageUrl || '').trim();
+      const needsRemap =
+        !currentCover ||
+        (adminCoverEntry.brokenUrlPattern && adminCoverEntry.brokenUrlPattern.test(currentCover)) ||
+        (currentCover.startsWith('/uploads/poll-covers/') &&
+          !fs.existsSync(path.resolve(coversDir, path.basename(currentCover))));
+      if (needsRemap && currentCover !== adminCoverEntry.staticUrl) {
+        card.coverImageUrl = adminCoverEntry.staticUrl;
+        card.coverNeedsPhoto = false;
+        card.coverPhotoStatus = 'ready';
+        card.coverPhotoError = null;
+        changed = true;
+      }
+    }
+
+    // R3: Strip temporary vertexaisearch.cloud.google.com redirect URLs everywhere
+    if (card.research && Array.isArray(card.research.fakta)) {
+      const nextFakta = card.research.fakta.map((f) => {
+        if (isTemporaryGroundingUrl(f.url)) {
+          changed = true;
+          return { ...f, url: '' };
+        }
+        return f;
+      });
+      card.research = { ...card.research, fakta: nextFakta };
+    }
+    if (Array.isArray(card.slides)) {
+      card.slides = card.slides.map((s) => {
+        if (!Array.isArray(s.sources)) return s;
+        let slideSrcChanged = false;
+        const nextSources = s.sources.map((src) => {
+          if (isTemporaryGroundingUrl(src.url)) {
+            slideSrcChanged = true;
+            changed = true;
+            return { ...src, url: '' };
+          }
+          return src;
+        });
+        return slideSrcChanged ? { ...s, sources: nextSources } : s;
+      });
+    }
+
+    // R12: Backfill coverImageAlt for all polls missing alt text
+    if (!String(card.coverImageAlt || '').trim()) {
+      const alt =
+        seed?.coverImageAlt ||
+        adminCoverEntry?.alt ||
+        `Ilustrasi foto untuk polling ${card.title.replace(/\?+$/, '')}`;
+      card.coverImageAlt = alt;
+      changed = true;
+    }
+
+    if (changed) {
+      updatedCards += 1;
+      dbDirty = true;
+    }
+  }
+
+  // Catatan tambahan: Remove 4 UAT test votes from 5 Dec 2026 WIB on k25, k11, k29, k12
+  // + any leftover qa-verify-* votes or votes belonging to removed QA cards.
+  const uatTargetCards = new Set(['poll-k25', 'poll-k11', 'poll-k29', 'poll-k12']);
+  const uatDayStartMs = Date.parse('2026-12-04T17:00:00.000Z'); // 2026-12-05 00:00:00 WIB
+  const uatDayEndMs = Date.parse('2026-12-05T17:00:00.000Z'); // 2026-12-06 00:00:00 WIB
+
+  const beforeVoteCount = memoryDb.votes.length;
+  memoryDb.votes = memoryDb.votes.filter((v) => {
+    if (leftoverQaCardIds.has(v.cardId)) return false;
+    if (String(v.anonymousId || '').startsWith('qa-verify-')) return false;
+    if (uatTargetCards.has(v.cardId)) {
+      const ts = Date.parse(v.timestamp || '');
+      if (Number.isFinite(ts) && ts >= uatDayStartMs && ts < uatDayEndMs) {
+        return false;
+      }
+    }
+    return true;
+  });
+  const removedTestVotes = beforeVoteCount - memoryDb.votes.length;
+  if (removedTestVotes > 0) {
+    dbDirty = true;
+  }
+
+  if (dbDirty) {
+    await persistImmediately();
+  }
+
+  await saveAdminKvSetting(UAT_REVISIONS_V5_KEY, {
+    done: true,
+    ranAt: new Date().toISOString(),
+    updatedCards,
+    removedTestVotes,
+    removedQaCards,
+  });
+
+  return { skipped: false, updatedCards, removedTestVotes, removedQaCards };
+}
+
+const UAT_REVISIONS_V6_KEY = 'kurioz_debate_uat_revisions_v6';
+
+/**
+ * Idempotent follow-up UAT revisions migration (5 Des 2026):
+ * - B2: Strip bare homepage-only source URLs (katadata.co.id/, ojk.go.id/, goodstats.id/, etc.)
+ *   so sources without real article URLs render cleanly as plain text without misleading links.
+ * - B4: Remove 3 UAT test votes cast on 5 Dec 2026 WIB on poll-k22 (nasi padang),
+ *   poll-k23 (kado nikahan), and poll-k09 (film asing).
+ */
+export async function runUatRevisionsMigrationV6(force = false): Promise<{
+  skipped: boolean;
+  cleanedHomepageUrlCards: number;
+  removedTestVotes: number;
+}> {
+  await ensureDebateDbLoaded();
+  if (!force) {
+    const marker = await getAdminKvSetting<{ done?: boolean } | null>(UAT_REVISIONS_V6_KEY, null);
+    if (marker?.done) {
+      return { skipped: true, cleanedHomepageUrlCards: 0, removedTestVotes: 0 };
+    }
+  }
+
+  let cleanedHomepageUrlCards = 0;
+  let dbDirty = false;
+
+  for (const card of memoryDb.cards) {
+    let changed = false;
+
+    if (card.research && Array.isArray(card.research.fakta)) {
+      const nextFakta = card.research.fakta.map((f) => {
+        if (f.url && isHomepageOnlyUrl(f.url)) {
+          changed = true;
+          return { ...f, url: '' };
+        }
+        return f;
+      });
+      if (changed) {
+        card.research = { ...card.research, fakta: nextFakta };
+      }
+    }
+
+    if (Array.isArray(card.slides)) {
+      card.slides = card.slides.map((s) => {
+        if (!Array.isArray(s.sources)) return s;
+        let slideSrcChanged = false;
+        const nextSources = s.sources.map((src) => {
+          if (src.url && isHomepageOnlyUrl(src.url)) {
+            slideSrcChanged = true;
+            changed = true;
+            return { ...src, url: '' };
+          }
+          return src;
+        });
+        return slideSrcChanged ? { ...s, sources: nextSources } : s;
+      });
+    }
+
+    if (changed) {
+      cleanedHomepageUrlCards += 1;
+      dbDirty = true;
+    }
+  }
+
+  // B4: Remove UAT test votes from 5 Dec 2026 (WIB & UTC window) on k22, k23, and k09
+  const b4TargetCards = new Set(['poll-k22', 'poll-k23', 'poll-k09']);
+  const uatDayStartMs = Date.parse('2026-12-04T17:00:00.000Z'); // 2026-12-05 00:00:00 WIB
+  const uatDayEndMs = Date.parse('2026-12-06T00:00:00.000Z'); // 2026-12-06 00:00:00 UTC (07:00 WIB)
+
+  const beforeVoteCount = memoryDb.votes.length;
+  memoryDb.votes = memoryDb.votes.filter((v) => {
+    if (b4TargetCards.has(v.cardId)) {
+      const ts = Date.parse(v.timestamp || '');
+      if (Number.isFinite(ts) && ts >= uatDayStartMs && ts < uatDayEndMs) {
+        return false;
+      }
+    }
+    return true;
+  });
+  const removedTestVotes = beforeVoteCount - memoryDb.votes.length;
+  if (removedTestVotes > 0) {
+    dbDirty = true;
+  }
+
+  if (dbDirty) {
+    await persistImmediately();
+  }
+
+  await saveAdminKvSetting(UAT_REVISIONS_V6_KEY, {
+    done: true,
+    ranAt: new Date().toISOString(),
+    cleanedHomepageUrlCards,
+    removedTestVotes,
+  });
+
+  return { skipped: false, cleanedHomepageUrlCards, removedTestVotes };
+}
+
+const UAT_REVISIONS_V7_KEY = 'kurioz_debate_uat_revisions_v7';
+
+/**
+ * Idempotent follow-up cleanup migration (5 Des 2026):
+ * - Removes test vote(s) cast on 5 Dec 2026 (WIB & UTC window) on poll-k30 ("Nonton serial baru").
+ */
+export async function runUatRevisionsMigrationV7(force = false): Promise<{
+  skipped: boolean;
+  removedTestVotes: number;
+}> {
+  await ensureDebateDbLoaded();
+  if (!force) {
+    const marker = await getAdminKvSetting<{ done?: boolean } | null>(UAT_REVISIONS_V7_KEY, null);
+    if (marker?.done) {
+      return { skipped: true, removedTestVotes: 0 };
+    }
+  }
+
+  const uatDayStartMs = Date.parse('2026-12-04T17:00:00.000Z'); // 2026-12-05 00:00:00 WIB
+  const uatDayEndMs = Date.parse('2026-12-06T00:00:00.000Z'); // 2026-12-06 00:00:00 UTC
+
+  const beforeVoteCount = memoryDb.votes.length;
+  memoryDb.votes = memoryDb.votes.filter((v) => {
+    if (v.cardId === 'poll-k30') {
+      const ts = Date.parse(v.timestamp || '');
+      if (Number.isFinite(ts) && ts >= uatDayStartMs && ts < uatDayEndMs) {
+        return false;
+      }
+    }
+    return true;
+  });
+  const removedTestVotes = beforeVoteCount - memoryDb.votes.length;
+
+  if (removedTestVotes > 0) {
+    await persistImmediately();
+  }
+
+  await saveAdminKvSetting(UAT_REVISIONS_V7_KEY, {
+    done: true,
+    ranAt: new Date().toISOString(),
+    removedTestVotes,
+  });
+
+  return { skipped: false, removedTestVotes };
+}
+
+const UAT_REVISIONS_V8_KEY = 'kurioz_debate_uat_revisions_v8';
+
+/**
+ * Idempotent follow-up cleanup migration (5 Des 2026):
+ * - Removes test vote(s) cast on 5 Dec 2026 (WIB & UTC window) by demo account
+ *   (demo-reader-kurioz) on poll-k10 ("Nonton video panjang").
+ */
+export async function runUatRevisionsMigrationV8(force = false): Promise<{
+  skipped: boolean;
+  removedTestVotes: number;
+}> {
+  await ensureDebateDbLoaded();
+  if (!force) {
+    const marker = await getAdminKvSetting<{ done?: boolean } | null>(UAT_REVISIONS_V8_KEY, null);
+    if (marker?.done) {
+      return { skipped: true, removedTestVotes: 0 };
+    }
+  }
+
+  const uatDayStartMs = Date.parse('2026-12-04T17:00:00.000Z'); // 2026-12-05 00:00:00 WIB
+  const uatDayEndMs = Date.parse('2026-12-06T00:00:00.000Z'); // 2026-12-06 00:00:00 UTC
+
+  const beforeVoteCount = memoryDb.votes.length;
+  memoryDb.votes = memoryDb.votes.filter((v) => {
+    if (v.cardId === 'poll-k10') {
+      const ts = Date.parse(v.timestamp || '');
+      const isDemoVoter =
+        v.userId === 'demo-reader-kurioz' ||
+        v.anonymousId === 'uid_demo-reader-kurioz';
+      if (isDemoVoter && Number.isFinite(ts) && ts >= uatDayStartMs && ts < uatDayEndMs) {
+        return false;
+      }
+    }
+    return true;
+  });
+  const removedTestVotes = beforeVoteCount - memoryDb.votes.length;
+
+  if (removedTestVotes > 0) {
+    await persistImmediately();
+  }
+
+  await saveAdminKvSetting(UAT_REVISIONS_V8_KEY, {
+    done: true,
+    ranAt: new Date().toISOString(),
+    removedTestVotes,
+  });
+
+  return { skipped: false, removedTestVotes };
+}
+
+const UAT_REVISIONS_V9_KEY = 'kurioz_debate_uat_revisions_v9';
+
+/**
+ * Idempotent follow-up cleanup migration (5 Des 2026, post-comment-test):
+ * - Removes test vote(s) cast on 5 Dec 2026 (WIB & UTC window) by demo account
+ *   (demo-reader-kurioz or its linked anonymousIds) on poll-k10 ("Nonton video panjang").
+ */
+export async function runUatRevisionsMigrationV9(force = false): Promise<{
+  skipped: boolean;
+  removedTestVotes: number;
+}> {
+  await ensureDebateDbLoaded();
+  if (!force) {
+    const marker = await getAdminKvSetting<{ done?: boolean } | null>(UAT_REVISIONS_V9_KEY, null);
+    if (marker?.done) {
+      return { skipped: true, removedTestVotes: 0 };
+    }
+  }
+
+  const uatDayStartMs = Date.parse('2026-12-04T17:00:00.000Z'); // 2026-12-05 00:00:00 WIB
+  const uatDayEndMs = Date.parse('2026-12-06T00:00:00.000Z'); // 2026-12-06 00:00:00 UTC
+
+  const demoLinkedAnons = new Set<string>(['uid_demo-reader-kurioz']);
+  const demoProfile = findReaderProfile(null, 'demo-reader-kurioz');
+  if (demoProfile) {
+    for (const anon of demoProfile.anonymousIds || []) {
+      if (anon) demoLinkedAnons.add(anon);
+    }
+  }
+
+  const beforeVoteCount = memoryDb.votes.length;
+  memoryDb.votes = memoryDb.votes.filter((v) => {
+    if (v.cardId === 'poll-k10') {
+      const ts = Date.parse(v.timestamp || '');
+      const isDemoVoter =
+        v.userId === 'demo-reader-kurioz' || demoLinkedAnons.has(v.anonymousId);
+      if (isDemoVoter && Number.isFinite(ts) && ts >= uatDayStartMs && ts < uatDayEndMs) {
+        return false;
+      }
+    }
+    return true;
+  });
+  const removedTestVotes = beforeVoteCount - memoryDb.votes.length;
+
+  if (removedTestVotes > 0) {
+    await persistImmediately();
+  }
+
+  await saveAdminKvSetting(UAT_REVISIONS_V9_KEY, {
+    done: true,
+    ranAt: new Date().toISOString(),
+    removedTestVotes,
+  });
+
+  return { skipped: false, removedTestVotes };
+}
+
+
+
+
+
 
 

@@ -18,40 +18,41 @@ export const HOME_SPECIAL_CHIPS: HomeCategoryChip[] = [
 const KNOWN_CATEGORY_META: Record<string, { slug: string; shortLabel: string }> = {
   Makanan: { slug: 'makanan', shortLabel: 'Makanan' },
   Kerja: { slug: 'kerja', shortLabel: 'Kerja' },
-  Uang: { slug: 'uang', shortLabel: 'Uang' },
-  Belanja: { slug: 'belanja', shortLabel: 'Belanja' },
   Keuangan: { slug: 'keuangan', shortLabel: 'Keuangan' },
+  Belanja: { slug: 'belanja', shortLabel: 'Belanja' },
   Mobilitas: { slug: 'mobilitas', shortLabel: 'Mobilitas' },
   Hiburan: { slug: 'hiburan', shortLabel: 'Hiburan' },
   Keluarga: { slug: 'keluarga', shortLabel: 'Keluarga' },
   Teknologi: { slug: 'teknologi', shortLabel: 'Teknologi' },
-  Brand: { slug: 'brand', shortLabel: 'Brand' },
+  'Gaya Hidup': { slug: 'gaya-hidup', shortLabel: 'Gaya Hidup' },
 };
 
 const LEGACY_LONG_TO_CANONICAL: Record<string, string> = {
   'makanan & kebiasaan': 'Makanan',
   'kota & kerja': 'Kerja',
-  'uang & etika sosial': 'Uang',
+  'uang & etika sosial': 'Keuangan',
+  uang: 'Keuangan',
   'harga & belanja': 'Belanja',
   'keuangan & proteksi': 'Keuangan',
   'mobilitas & gaya hidup': 'Mobilitas',
   'budaya internet & hiburan': 'Hiburan',
   'pendidikan & keluarga': 'Keluarga',
   'teknologi & layanan': 'Teknologi',
-  'nilai & brand': 'Brand',
+  'nilai & brand': 'Gaya Hidup',
+  brand: 'Gaya Hidup',
+  'gaya-hidup': 'Gaya Hidup',
 };
 
 const PRIORITY_CATEGORY_ORDER = [
   'Makanan',
   'Kerja',
-  'Uang',
-  'Belanja',
   'Keuangan',
+  'Belanja',
   'Mobilitas',
   'Hiburan',
   'Keluarga',
   'Teknologi',
-  'Brand',
+  'Gaya Hidup',
 ];
 
 function canonicalizeShortCategory(raw: string): string {

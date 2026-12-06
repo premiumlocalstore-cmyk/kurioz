@@ -58,6 +58,7 @@ import {
   assignTiedRanks,
   type LagiRamaiTopPointsUser,
 } from '../lib/lagiRamaiTypes.ts';
+import { getAdminKvSetting, saveAdminKvSetting } from './db.ts';
 
 export interface PollVoteRecord {
   vote_id: string;
@@ -159,10 +160,12 @@ interface ShareCodeOwnerRef {
 }
 
 export interface PersistedDemoAccountRecord {
+  username?: string;
   email: string;
   displayName: string;
   passwordHash: string;
   claimedAt: string;
+  source?: 'setup' | 'admin';
 }
 
 interface PersistedReaderDatabase {
@@ -360,6 +363,10 @@ function loadDatabaseFromDisk(): PersistedReaderDatabase {
           typeof parsed.demoAccount === 'object' &&
           typeof parsed.demoAccount.passwordHash === 'string'
             ? {
+                username:
+                  typeof parsed.demoAccount.username === 'string' && parsed.demoAccount.username.trim()
+                    ? parsed.demoAccount.username.trim().toLowerCase()
+                    : undefined,
                 email: String(parsed.demoAccount.email || ''),
                 displayName: String(parsed.demoAccount.displayName || ''),
                 passwordHash: parsed.demoAccount.passwordHash,
@@ -401,13 +408,108 @@ function schedulePersist(): void {
   }, 150);
 }
 
+function persistStoreNow(): void {
+  if (persistTimer) {
+    clearTimeout(persistTimer);
+    persistTimer = null;
+  }
+  try {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+    const tmp = `${DATA_FILE}.tmp`;
+    fs.writeFileSync(tmp, JSON.stringify(store, null, 2), 'utf8');
+    fs.renameSync(tmp, DATA_FILE);
+  } catch (err) {
+    console.warn('[ReaderStore] Immediate persist failed:', err);
+  }
+}
+
+const DEMO_ACCOUNT_KV_KEY = 'demo_reader_account_v1';
+let demoAccountHydratedFromDb = false;
+
+function normalizePersistedDemoAccount(raw: unknown): PersistedDemoAccountRecord | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const rec = raw as Partial<PersistedDemoAccountRecord>;
+  if (typeof rec.passwordHash !== 'string' || !rec.passwordHash.startsWith('scrypt$')) {
+    return null;
+  }
+  return {
+    username:
+      typeof rec.username === 'string' && rec.username.trim()
+        ? rec.username.trim().toLowerCase()
+        : undefined,
+    email: String(rec.email || ''),
+    displayName: String(rec.displayName || ''),
+    passwordHash: rec.passwordHash,
+    claimedAt: String(rec.claimedAt || ''),
+    source: rec.source === 'admin' ? 'admin' : rec.source === 'setup' ? 'setup' : undefined,
+  };
+}
+
+export async function hydrateDemoAccountFromDb(): Promise<PersistedDemoAccountRecord | null> {
+  try {
+    const dbRecord = normalizePersistedDemoAccount(
+      await getAdminKvSetting<PersistedDemoAccountRecord | null>(DEMO_ACCOUNT_KV_KEY, null)
+    );
+    if (dbRecord) {
+      store.demoAccount = dbRecord;
+      demoAccountHydratedFromDb = true;
+      schedulePersist();
+      return dbRecord;
+    }
+
+    const localRecord = normalizePersistedDemoAccount(getPersistedDemoAccount());
+    if (localRecord) {
+      await saveAdminKvSetting(DEMO_ACCOUNT_KV_KEY, localRecord);
+      demoAccountHydratedFromDb = true;
+      return localRecord;
+    }
+    demoAccountHydratedFromDb = true;
+  } catch (err) {
+    console.warn('[ReaderStore] Failed to hydrate demo account from DB:', err);
+  }
+  return getPersistedDemoAccount();
+}
+
+export function isDemoAccountHydrated(): boolean {
+  return demoAccountHydratedFromDb;
+}
+
 export function getPersistedDemoAccount(): PersistedDemoAccountRecord | null {
-  return store.demoAccount ?? null;
+  if (store.demoAccount?.passwordHash) {
+    return store.demoAccount;
+  }
+  try {
+    if (fs.existsSync(DATA_FILE)) {
+      const raw = fs.readFileSync(DATA_FILE, 'utf8');
+      const parsed = JSON.parse(raw) as Partial<PersistedReaderDatabase>;
+      const normalized = normalizePersistedDemoAccount(parsed.demoAccount);
+      if (normalized) {
+        store.demoAccount = normalized;
+        return store.demoAccount;
+      }
+    }
+  } catch {
+    // Ignore transient disk read errors
+  }
+  return null;
 }
 
 export function savePersistedDemoAccount(record: PersistedDemoAccountRecord): void {
   store.demoAccount = record;
-  schedulePersist();
+  demoAccountHydratedFromDb = true;
+  persistStoreNow();
+  void saveAdminKvSetting(DEMO_ACCOUNT_KV_KEY, record).catch((err) => {
+    console.warn('[ReaderStore] Failed to persist demo account to DB:', err);
+  });
+}
+
+export async function savePersistedDemoAccountAsync(
+  record: PersistedDemoAccountRecord
+): Promise<void> {
+  store.demoAccount = record;
+  demoAccountHydratedFromDb = true;
+  persistStoreNow();
+  await saveAdminKvSetting(DEMO_ACCOUNT_KV_KEY, record);
 }
 
 export function sanitizeAnonymousId(raw: unknown): string {
@@ -895,6 +997,78 @@ export function awardCardCompletionPoints(params: {
     leveledUpFrom,
     leveledUpTo,
   };
+}
+
+/**
+ * R5: Updates daily poll target and active streak whenever a user submits a vote
+ * (anonymous or signed in). Awards ZERO points — voting never earns points.
+ */
+export function recordVoteDailyProgress(params: {
+  anonymousId: string;
+  userId?: string | null;
+  cardId: string;
+}): {
+  profile: ServerReaderProfile;
+  shieldConsumed: boolean;
+} {
+  const profile = getOrCreateReaderProfile(params.anonymousId, params.userId || null);
+  const cleanCardId = String(params.cardId || '').trim().slice(0, 120);
+  const today = getServerDateKey();
+
+  if (profile.dailyCardCompleteDate !== today) {
+    profile.dailyCardCompleteDate = today;
+    profile.dailyCardCompleteCount = 0;
+    profile.dailyCompletedCardIds = [];
+  }
+
+  if (cleanCardId) {
+    if (!profile.completedReadIds.includes(cleanCardId)) {
+      profile.completedReadIds = [...profile.completedReadIds, cleanCardId].slice(-400);
+    }
+    const existingTodayCompleted = Array.isArray(profile.dailyCompletedCardIds)
+      ? profile.dailyCompletedCardIds
+      : [];
+    const nextTodayCompleted = existingTodayCompleted.includes(cleanCardId)
+      ? existingTodayCompleted
+      : [...existingTodayCompleted, cleanCardId].slice(-50);
+    profile.dailyCompletedCardIds = nextTodayCompleted;
+    profile.dailyCardCompleteCount = Math.max(
+      profile.dailyCardCompleteCount || 0,
+      nextTodayCompleted.length
+    );
+  }
+
+  const prevStreak = profile.streak;
+  const yesterday = shiftDateKeyYmd(today, -1);
+  const twoDaysAgo = shiftDateKeyYmd(today, -2);
+  let shieldConsumed = false;
+
+  if (prevStreak.lastActiveDate !== today) {
+    let nextCurrent = 1;
+    if (prevStreak.lastActiveDate === yesterday) {
+      nextCurrent = prevStreak.currentStreak + 1;
+    } else if (prevStreak.lastActiveDate === twoDaysAgo && profile.streakShields > 0) {
+      nextCurrent = prevStreak.currentStreak + 1;
+      profile.streakShields = Math.max(0, profile.streakShields - 1);
+      shieldConsumed = true;
+    }
+    const activeDates = prevStreak.activeDates.includes(today)
+      ? prevStreak.activeDates
+      : [...prevStreak.activeDates, today].slice(-60);
+    profile.streak = {
+      currentStreak: nextCurrent,
+      longestStreak: Math.max(prevStreak.longestStreak, nextCurrent),
+      lastActiveDate: today,
+      activeDates,
+    };
+  } else if (!prevStreak.activeDates.includes(today)) {
+    profile.streak.activeDates = [...prevStreak.activeDates, today].slice(-60);
+  }
+
+  profile.updatedAt = new Date().toISOString();
+  schedulePersist();
+
+  return { profile, shieldConsumed };
 }
 
 /**

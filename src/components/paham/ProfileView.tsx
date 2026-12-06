@@ -602,7 +602,7 @@ export function ProfileView({
                 <p className="text-[13px] text-[#595270] dark:text-[#B8B0CE]">
                   Simpan riwayat dan poinmu di semua HP
                 </p>
-                {import.meta.env.DEV && onDemoSignIn && !demoLoginOpen && (
+                {onDemoSignIn && !demoLoginOpen && (
                   <button
                     type="button"
                     data-testid="demo-login-toggle"
@@ -613,7 +613,7 @@ export function ProfileView({
                   </button>
                 )}
               </div>
-              {import.meta.env.DEV && onDemoSignIn && demoLoginOpen && (
+              {onDemoSignIn && demoLoginOpen && (
                 <DemoLoginPanel
                   onSuccess={async (session) => {
                     await onDemoSignIn(session);
@@ -696,6 +696,11 @@ export function ProfileView({
               </span>
             </button>
           </section>
+
+          <p className="text-[12px] leading-relaxed text-[#595270] dark:text-[#B8B0CE] px-1">
+            Vote menambah target harian dan streak. Poin didapat dari membaca konteks atau berbagi polling
+            {isLoggedIn ? '.' : ', dan tersimpan penuh saat masuk dengan Google.'}
+          </p>
 
           {/* C. Target Hari Ini — Clean Flat Purple Accent Card */}
           <button

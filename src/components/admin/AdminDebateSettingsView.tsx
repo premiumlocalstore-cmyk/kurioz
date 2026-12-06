@@ -88,12 +88,29 @@ export function AdminDebateSettingsView({
   const [userMsg, setUserMsg] = useState<string | null>(null);
   const [userErr, setUserErr] = useState<string | null>(null);
 
+  // Demo reader account (Super Admin only)
+  const [demoUsername, setDemoUsername] = useState('demo');
+  const [demoEmail, setDemoEmail] = useState('demo@kurioz.id');
+  const [demoDisplayName, setDemoDisplayName] = useState('Akun Demo');
+  const [demoPassword, setDemoPassword] = useState('');
+  const [demoBusy, setDemoBusy] = useState(false);
+  const [demoMsg, setDemoMsg] = useState<string | null>(null);
+  const [demoErr, setDemoErr] = useState<string | null>(null);
+
   const loadUsers = useCallback(async () => {
     if (!isSuperAdmin) return;
     setUsersLoading(true);
     try {
-      const res = await adminApi.listUsers();
-      setUsers(res.users);
+      const [usersRes, demoRes] = await Promise.all([
+        adminApi.listUsers(),
+        adminApi.getDemoAccountStatus().catch(() => null),
+      ]);
+      setUsers(usersRes.users);
+      if (demoRes) {
+        setDemoUsername(demoRes.username || 'demo');
+        setDemoEmail(demoRes.email || 'demo@kurioz.id');
+        setDemoDisplayName(demoRes.displayName || 'Akun Demo');
+      }
     } catch {
       // ignore
     } finally {
@@ -104,6 +121,34 @@ export function AdminDebateSettingsView({
   useEffect(() => {
     void loadUsers();
   }, [loadUsers]);
+
+  const handleSaveDemoAccount = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!demoPassword || demoPassword.length < 6) {
+      setDemoErr('Kata sandi akun demo minimal 6 karakter.');
+      return;
+    }
+    setDemoBusy(true);
+    setDemoErr(null);
+    setDemoMsg(null);
+    try {
+      const res = await adminApi.updateDemoAccountCredentials({
+        username: demoUsername.trim() || 'demo',
+        email: demoEmail.trim() || 'demo@kurioz.id',
+        displayName: demoDisplayName.trim() || 'Akun Demo',
+        password: demoPassword,
+      });
+      setDemoUsername(res.user.username);
+      setDemoEmail(res.user.email);
+      setDemoDisplayName(res.user.displayName);
+      setDemoPassword('');
+      setDemoMsg(`Kredensial akun demo (${res.user.username}) berhasil disimpan ke database.`);
+    } catch (err) {
+      setDemoErr(err instanceof Error ? err.message : 'Gagal memperbarui akun demo.');
+    } finally {
+      setDemoBusy(false);
+    }
+  };
 
   const handleAddCategory = () => {
     const clean = newCategoryName.trim();
@@ -741,6 +786,62 @@ export function AdminDebateSettingsView({
             >
               <UserPlus className="w-3.5 h-3.5" />
               <span>Tambah Akun</span>
+            </button>
+          </form>
+        </div>
+      )}
+
+      {isSuperAdmin && (
+        <div className="rounded-2xl border border-stone-200 dark:border-slate-800 bg-white dark:bg-[#121721] p-5 space-y-4">
+          <div className="space-y-1">
+            <h3 className="text-sm font-black">Akun Demo Pembaca (UAT)</h3>
+            <p className="text-xs text-stone-500 dark:text-slate-400">
+              Atur username dan kata sandi akun demo untuk tombol Masuk akun demo di halaman Profil. Tersimpan terenkripsi di database dan langsung aktif tanpa mengubah variabel lingkungan.
+            </p>
+          </div>
+
+          <form onSubmit={(e) => void handleSaveDemoAccount(e)} className="space-y-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <input
+                type="text"
+                placeholder="Username (contoh: demo)"
+                value={demoUsername}
+                onChange={(e) => setDemoUsername(e.target.value)}
+                className="px-3 py-2 rounded-xl border border-stone-200 dark:border-slate-700 bg-transparent text-xs"
+              />
+              <input
+                type="email"
+                placeholder="Email akun demo"
+                value={demoEmail}
+                onChange={(e) => setDemoEmail(e.target.value)}
+                className="px-3 py-2 rounded-xl border border-stone-200 dark:border-slate-700 bg-transparent text-xs"
+              />
+              <input
+                type="text"
+                placeholder="Nama tampilan"
+                value={demoDisplayName}
+                onChange={(e) => setDemoDisplayName(e.target.value)}
+                className="px-3 py-2 rounded-xl border border-stone-200 dark:border-slate-700 bg-transparent text-xs"
+              />
+              <input
+                type="password"
+                placeholder="Kata sandi baru (min. 6 karakter)"
+                value={demoPassword}
+                onChange={(e) => setDemoPassword(e.target.value)}
+                className="px-3 py-2 rounded-xl border border-stone-200 dark:border-slate-700 bg-transparent text-xs"
+              />
+            </div>
+
+            {demoErr && <p className="text-xs font-semibold text-rose-600">{demoErr}</p>}
+            {demoMsg && <p className="text-xs font-semibold text-emerald-600">{demoMsg}</p>}
+
+            <button
+              type="submit"
+              disabled={demoBusy}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-stone-950 dark:bg-violet-600 text-white text-xs font-bold disabled:opacity-50 cursor-pointer"
+            >
+              {demoBusy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
+              <span>Simpan akun demo</span>
             </button>
           </form>
         </div>

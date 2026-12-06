@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Lock, ShieldCheck, ArrowLeft, AlertTriangle, Clock } from 'lucide-react';
+import { signInWithPopup } from 'firebase/auth';
 import { adminApi, AdminApiError } from '../../lib/adminApi';
+import { auth, googleAuthProvider } from '../../lib/firebase';
 import type { AdminPublicUser } from '../../admin-server/types';
 import { BrandLogo } from '../BrandLogo';
 
@@ -24,6 +26,7 @@ export function AdminLoginPage({
   const [confirmPassword, setConfirmPassword] = useState('');
 
   const [submitting, setSubmitting] = useState(false);
+  const [googleSubmitting, setGoogleSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [lockoutSeconds, setLockoutSeconds] = useState(0);
 
@@ -83,6 +86,28 @@ export function AdminLoginPage({
     }
   };
 
+  const handleGoogleLogin = async () => {
+    if (submitting || googleSubmitting) return;
+    setError(null);
+    setGoogleSubmitting(true);
+    try {
+      const cred = await signInWithPopup(auth, googleAuthProvider);
+      const idToken = await cred.user.getIdToken(true);
+      const res = await adminApi.loginWithGoogle(idToken);
+      onAuthenticated(res.user, res.idleExpiresAt);
+    } catch (err) {
+      if (err instanceof AdminApiError) {
+        setError(err.message);
+      } else if (err instanceof Error && err.message.includes('popup-closed-by-user')) {
+        setError('Login Google dibatalkan.');
+      } else {
+        setError('Gagal masuk dengan akun Google. Coba lagi.');
+      }
+    } finally {
+      setGoogleSubmitting(false);
+    }
+  };
+
   const formatCountdown = (secs: number) => {
     const m = Math.floor(secs / 60);
     const s = secs % 60;
@@ -91,13 +116,13 @@ export function AdminLoginPage({
 
   return (
     <div className="min-h-screen bg-[#F7F7F8] dark:bg-[#0A0D12] text-stone-950 dark:text-slate-100 flex flex-col">
-      <header className="h-16 px-6 border-b border-stone-200 dark:border-slate-800 bg-white dark:bg-[#121721] flex items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <BrandLogo height={30} />
-          <span aria-hidden="true" className="text-stone-300 dark:text-slate-700">
+      <header className="h-16 px-4 sm:px-6 border-b border-stone-200 dark:border-slate-800 bg-white dark:bg-[#121721] flex items-center justify-between gap-2 sm:gap-4">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+          <BrandLogo height={28} />
+          <span aria-hidden="true" className="hidden sm:inline text-stone-300 dark:text-slate-700">
             /
           </span>
-          <span className="text-sm font-medium text-stone-600 dark:text-slate-400 whitespace-nowrap">
+          <span className="hidden sm:inline text-sm font-medium text-stone-600 dark:text-slate-400 whitespace-nowrap">
             Ruang Redaksi
           </span>
         </div>
@@ -105,10 +130,11 @@ export function AdminLoginPage({
         <button
           type="button"
           onClick={onBackToApp}
-          className="inline-flex items-center gap-2 text-sm font-medium text-stone-700 dark:text-slate-300 hover:text-stone-950 dark:hover:text-white transition-colors cursor-pointer whitespace-nowrap min-h-[40px]"
+          className="inline-flex items-center gap-1.5 sm:gap-2 text-sm font-medium text-stone-700 dark:text-slate-300 hover:text-stone-950 dark:hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0 min-h-[40px]"
         >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Kembali ke Aplikasi Pembaca</span>
+          <ArrowLeft className="w-4 h-4 shrink-0" />
+          <span className="hidden sm:inline">Kembali ke Aplikasi Pembaca</span>
+          <span className="sm:hidden">Kembali</span>
         </button>
       </header>
 
@@ -199,16 +225,16 @@ export function AdminLoginPage({
                   htmlFor="admin-email"
                   className="block text-xs font-semibold text-stone-700 dark:text-slate-300"
                 >
-                  Email Redaksi
+                  {needsSetup ? 'Email redaksi' : 'Username atau email'}
                 </label>
                 <input
                   id="admin-email"
-                  type="email"
+                  type={needsSetup ? 'email' : 'text'}
                   required
-                  autoComplete="email"
+                  autoComplete="username"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="redaksi@kurioz.id"
+                  placeholder={needsSetup ? 'redaksi@kurioz.id' : 'Masukkan username atau email'}
                   className="w-full h-11 px-3.5 rounded-xl border border-stone-300 dark:border-slate-700 bg-white dark:bg-[#0D1119] text-sm text-stone-950 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600"
                 />
               </div>
@@ -257,7 +283,7 @@ export function AdminLoginPage({
 
               <button
                 type="submit"
-                disabled={submitting || lockoutSeconds > 0}
+                disabled={submitting || googleSubmitting || lockoutSeconds > 0}
                 className="w-full h-11 rounded-xl bg-stone-950 hover:bg-stone-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white text-sm font-semibold transition-colors disabled:opacity-50 cursor-pointer"
               >
                 {submitting
@@ -268,6 +294,45 @@ export function AdminLoginPage({
                       ? 'Aktifkan Akun Super Admin'
                       : 'Masuk ke Dashboard'}
               </button>
+
+              {!needsSetup && (
+                <>
+                  <div className="relative flex items-center py-1">
+                    <div className="flex-1 border-t border-stone-200 dark:border-slate-800" />
+                    <span className="px-3 text-[11px] font-medium text-stone-400 dark:text-slate-500">
+                      atau
+                    </span>
+                    <div className="flex-1 border-t border-stone-200 dark:border-slate-800" />
+                  </div>
+
+                  <button
+                    type="button"
+                    disabled={submitting || googleSubmitting}
+                    onClick={() => void handleGoogleLogin()}
+                    className="w-full h-11 rounded-xl border border-stone-300 dark:border-slate-700 bg-white dark:bg-[#0D1119] hover:bg-stone-50 dark:hover:bg-slate-800 text-stone-900 dark:text-slate-100 text-sm font-semibold transition-colors disabled:opacity-50 cursor-pointer inline-flex items-center justify-center gap-2.5"
+                  >
+                    <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        fill="#4285F4"
+                        d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.45a5.52 5.52 0 0 1-2.39 3.62v3.01h3.87c2.26-2.08 3.56-5.15 3.56-8.66z"
+                      />
+                      <path
+                        fill="#34A853"
+                        d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.87-3.01c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.94H1.28v3.1A12 12 0 0 0 12 24z"
+                      />
+                      <path
+                        fill="#FBBC05"
+                        d="M5.28 14.29A7.18 7.18 0 0 1 4.9 12c0-.79.14-1.56.38-2.29v-3.1H1.28A12 12 0 0 0 0 12c0 1.94.46 3.77 1.28 5.39l4-3.1z"
+                      />
+                      <path
+                        fill="#EA4335"
+                        d="M12 4.77c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0 7.31 0 3.25 2.69 1.28 6.61l4 3.1c.95-2.83 3.6-4.94 6.72-4.94z"
+                      />
+                    </svg>
+                    <span>{googleSubmitting ? 'Menghubungkan Google...' : 'Masuk dengan Google'}</span>
+                  </button>
+                </>
+              )}
             </form>
           )}
 

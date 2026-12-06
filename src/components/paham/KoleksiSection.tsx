@@ -5,6 +5,7 @@ import {
   buildKoleksiShareDataFromPayload,
   renderKoleksiShareCanvas,
 } from '../../lib/koleksiShareCanvas';
+import { TOTAL_CATEGORY_CARDS, TOTAL_WARGA_CARDS } from '../../lib/wargaKuriozCatalog';
 import { WargaCard } from './WargaCard';
 
 interface KoleksiSectionProps {
@@ -32,7 +33,7 @@ export function KoleksiSection({
   const cards = koleksi?.cards ?? [];
   const recentOwnedCards = koleksi?.recentOwnedCards ?? [];
   const ownedCount = koleksi?.ownedCount ?? 0;
-  const totalCards = koleksi?.totalCards ?? 12;
+  const totalCards = koleksi?.totalCards ?? TOTAL_WARGA_CARDS;
   const goldCount = koleksi?.goldCount ?? 0;
   const unlockedCategoryCount = koleksi?.unlockedCategoryCount ?? 0;
 
@@ -108,7 +109,10 @@ export function KoleksiSection({
     setShareNote('Gambar koleksi berhasil diunduh.');
   };
 
-  const categoryProgressPct = Math.min(100, Math.round((unlockedCategoryCount / 10) * 100));
+  const categoryProgressPct = Math.min(
+    100,
+    Math.round((unlockedCategoryCount / TOTAL_CATEGORY_CARDS) * 100)
+  );
 
   return (
     <section
@@ -155,7 +159,7 @@ export function KoleksiSection({
                   data-testid="koleksi-count"
                   className="font-display text-[20px] font-bold tabular-nums text-[#181326] dark:text-[#F8F7FB]"
                 >
-                  {unlockedCategoryCount} dari 10 kategori
+                  {unlockedCategoryCount} dari {TOTAL_CATEGORY_CARDS} kategori
                 </h2>
                 {goldCount > 0 && (
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#FFF4CC] dark:bg-[#F5C43D]/20 text-[#6A4A00] dark:text-[#FFE27A] text-[12px] font-bold tabular-nums">
@@ -236,7 +240,7 @@ export function KoleksiSection({
                   onClick={onOpenAll}
                   className="inline-flex items-center justify-center px-4 min-h-[44px] rounded-xl bg-[#F2EFFA] hover:bg-[#E7E1F6] dark:bg-white/[0.08] text-[#231535] dark:text-[#F8F7FB] text-[13.5px] font-semibold transition-colors cursor-pointer"
                 >
-                  Lihat 12 karakter
+                  Lihat {totalCards} karakter
                 </button>
               )}
             </div>
@@ -287,7 +291,7 @@ export function KoleksiSection({
                   onClick={onOpenAll}
                   className="inline-flex items-center gap-1 px-2.5 min-h-[38px] rounded-xl text-[12.5px] font-semibold text-[#595270] dark:text-[#B8B0CE] hover:text-[#181326] dark:hover:text-white cursor-pointer"
                 >
-                  <span>{unlockedCategoryCount} dari 10 kategori</span>
+                  <span>{unlockedCategoryCount} dari {TOTAL_CATEGORY_CARDS} kategori</span>
                   <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
               )}

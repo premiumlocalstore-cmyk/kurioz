@@ -6,6 +6,7 @@ import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 import {
   DEFAULT_DEBATE_CATEGORIES,
   INDUSTRY_CATEGORIES,
+  MAX_OPTION_LABEL_CHARS,
   MAX_SLIDE_CHARS,
   MAX_SLIDE_POINTS,
   buildSlidesFromResearch,
@@ -15,6 +16,7 @@ import {
   inferIndustryCategory,
   isHomepageOnlyUrl,
   isPlaceholderUrl,
+  isTemporaryGroundingUrl,
   normalizeDebateCategory,
   sanitizeSafeHttpUrl,
   stripEmDashes,
@@ -40,6 +42,81 @@ import {
   type OptionIconName,
 } from '../lib/optionIconNames.ts';
 import { computeTextSimilarity } from '../lib/searchAndCategories.ts';
+import { saveMediaAsset } from './db.ts';
+
+function isPrivateOrLocalHostname(hostname: string): boolean {
+  const h = hostname.toLowerCase();
+  if (
+    h === 'localhost' ||
+    h.endsWith('.local') ||
+    h.endsWith('.internal') ||
+    h === '0.0.0.0' ||
+    h === '::1' ||
+    h.startsWith('127.') ||
+    h.startsWith('10.') ||
+    h.startsWith('192.168.') ||
+    h.startsWith('169.254.') ||
+    /^172\.(1[6-9]|2\d|3[0-1])\./.test(h)
+  ) {
+    return true;
+  }
+  return false;
+}
+
+/**
+ * Resolves temporary Gemini Google Search grounding redirect URLs
+ * (vertexaisearch.cloud.google.com/grounding-api-redirect/...) to their real destination URL.
+ * Never returns a vertexaisearch.cloud.google.com URL — returns '' if unresolved.
+ */
+async function resolveGroundingRedirectUrl(rawUrl: string | null | undefined): Promise<string> {
+  const trimmed = String(rawUrl || '').trim();
+  if (!trimmed) return '';
+  if (!isTemporaryGroundingUrl(trimmed)) {
+    const safe = sanitizeSafeHttpUrl(trimmed);
+    return safe && !isPlaceholderUrl(safe) ? safe : '';
+  }
+
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return '';
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 4500);
+    try {
+      const resp = await fetch(parsed.toString(), {
+        method: 'HEAD',
+        redirect: 'manual',
+        signal: controller.signal,
+      });
+      const loc = resp.headers.get('location');
+      if (loc) {
+        const dest = new URL(loc, parsed.toString());
+        if (
+          (dest.protocol === 'https:' || dest.protocol === 'http:') &&
+          !isTemporaryGroundingUrl(dest.toString()) &&
+          !isPlaceholderUrl(dest.toString()) &&
+          !isPrivateOrLocalHostname(dest.hostname)
+        ) {
+          return dest.toString();
+        }
+      }
+      if (
+        resp.url &&
+        !isTemporaryGroundingUrl(resp.url) &&
+        !isPlaceholderUrl(resp.url)
+      ) {
+        const finalUrl = new URL(resp.url);
+        if (!isPrivateOrLocalHostname(finalUrl.hostname)) {
+          return finalUrl.toString();
+        }
+      }
+    } finally {
+      clearTimeout(timeout);
+    }
+  } catch {
+    // Unresolved grounding redirect must be discarded rather than stored
+  }
+  return '';
+}
 
 const PRIMARY_TEXT_MODEL = 'gemini-4-hydrogen';
 const FALLBACK_TEXT_MODEL = 'gemini-3.1-flash-lite';
@@ -423,50 +500,53 @@ KELUARKAN HANYA SATU OBJEK JSON VALID (tanpa teks tambahan di luar JSON) dengan 
     ? (rawInd as IndustryCategory)
     : inferIndustryCategory(`${category} ${title} ${narrative} ${parsed.tujuan_insight || ''}`);
 
-  // Sanitize & cross-verify facts strictly against Google Search grounding chunks (reject homepage-only or placeholder URLs)
-  const validGroundingChunks = groundingChunks.filter((g) => {
-    const safe = sanitizeSafeHttpUrl(g.uri);
-    return Boolean(safe) && !isPlaceholderUrl(safe) && !isHomepageOnlyUrl(safe);
-  });
+  // Sanitize & cross-verify facts strictly against resolved Google Search grounding chunks (never store temporary vertexaisearch redirects!)
+  const resolvedGroundingChunks: Array<{ uri: string; title?: string }> = [];
+  for (const g of groundingChunks.slice(0, 8)) {
+    const resolvedUri = await resolveGroundingRedirectUrl(g.uri);
+    if (resolvedUri && !isPlaceholderUrl(resolvedUri) && !isTemporaryGroundingUrl(resolvedUri)) {
+      resolvedGroundingChunks.push({ uri: resolvedUri, title: g.title });
+    }
+  }
 
-  const fakta: ResearchFactItem[] = (Array.isArray(parsed.fakta) ? parsed.fakta : [])
-    .map((f, idx) => {
-      const teks = stripEmDashes(stripEmojisFromText(String(f?.teks || ''))).slice(0, 190);
-      let sumber = stripEmDashes(stripEmojisFromText(String(f?.sumber || ''))).slice(0, 80);
-      const explicitYear = stripEmojisFromText(String(f?.tahun || '')).slice(0, 10);
-      let url = sanitizeSafeHttpUrl(f?.url);
-      if (isPlaceholderUrl(url) || isHomepageOnlyUrl(url)) {
-        url = '';
-      }
+  const rawFaktaEntries = Array.isArray(parsed.fakta) ? parsed.fakta : [];
+  const mappedFakta: ResearchFactItem[] = [];
+  for (let idx = 0; idx < rawFaktaEntries.length; idx += 1) {
+    const f = rawFaktaEntries[idx];
+    const teks = stripEmDashes(stripEmojisFromText(String(f?.teks || ''))).slice(0, 190);
+    let sumber = stripEmDashes(stripEmojisFromText(String(f?.sumber || ''))).slice(0, 80);
+    const explicitYear = stripEmojisFromText(String(f?.tahun || '')).slice(0, 10);
+    let url = await resolveGroundingRedirectUrl(f?.url);
+    if (isPlaceholderUrl(url) || isTemporaryGroundingUrl(url)) {
+      url = '';
+    }
 
-      // If model omitted URL or returned homepage/placeholder URL, attach matching specific grounded chunk URL
-      if (!url && validGroundingChunks.length > 0) {
-        const matchedChunk =
-          validGroundingChunks.find(
-            (g) =>
-              sumber &&
-              (g.title?.toLowerCase().includes(sumber.toLowerCase()) ||
-                g.uri?.toLowerCase().includes(sumber.toLowerCase().replace(/\s+/g, '')))
-          ) || validGroundingChunks[idx % validGroundingChunks.length];
-        if (matchedChunk?.uri) {
-          url = sanitizeSafeHttpUrl(matchedChunk.uri);
-          if (!sumber && matchedChunk.title) {
-            sumber = stripEmDashes(stripEmojisFromText(matchedChunk.title)).slice(0, 60);
-          }
+    // If model omitted URL or returned temporary/placeholder URL, attach matching resolved grounded chunk URL
+    if (!url && resolvedGroundingChunks.length > 0) {
+      const matchedChunk =
+        resolvedGroundingChunks.find(
+          (g) =>
+            sumber &&
+            (g.title?.toLowerCase().includes(sumber.toLowerCase()) ||
+              g.uri?.toLowerCase().includes(sumber.toLowerCase().replace(/\s+/g, '')))
+        ) || resolvedGroundingChunks[idx % resolvedGroundingChunks.length];
+      if (matchedChunk?.uri) {
+        url = sanitizeSafeHttpUrl(matchedChunk.uri);
+        if (!sumber && matchedChunk.title) {
+          sumber = stripEmDashes(stripEmojisFromText(matchedChunk.title)).slice(0, 60);
         }
       }
-      const { nama, tahun } = extractSourceNameAndYear(sumber, explicitYear);
-      return { teks, sumber: nama, tahun, url };
-    })
-    .filter(
-      (f) =>
-        f.teks.length >= 12 &&
-        f.sumber.length >= 2 &&
-        Boolean(f.url) &&
-        !isPlaceholderUrl(f.url) &&
-        !isHomepageOnlyUrl(f.url)
-    )
-    .slice(0, 4);
+    }
+    const { nama, tahun } = extractSourceNameAndYear(sumber, explicitYear);
+    if (
+      teks.length >= 12 &&
+      nama.length >= 2 &&
+      (!url || (!isPlaceholderUrl(url) && !isTemporaryGroundingUrl(url)))
+    ) {
+      mappedFakta.push({ teks, sumber: nama, tahun, url });
+    }
+  }
+  const fakta: ResearchFactItem[] = mappedFakta.slice(0, 4);
 
   const pemicuTerkini = stripEmDashes(clampWords(parsed.pemicu_terkini || '', 26));
 
@@ -836,8 +916,11 @@ Rules: authentic Indonesian everyday setting, warm natural lighting, NO brand na
         throw new Error('File foto WebP gagal tersimpan dengan utuh.');
       }
 
+      const publicUrl = `/uploads/poll-covers/${fileName}`;
+      await saveMediaAsset(publicUrl, 'image/webp', webpBuf);
+
       variations.push({
-        url: `/uploads/poll-covers/${fileName}`,
+        url: publicUrl,
         prompt: variantPrompt,
       });
     } catch (err) {
@@ -889,7 +972,9 @@ export async function saveUploadedCoverPhoto(
     throw new Error('Path upload tidak valid.');
   }
   fs.writeFileSync(absPath, webpBuf);
-  return { url: `/uploads/poll-covers/${fileName}` };
+  const publicUrl = `/uploads/poll-covers/${fileName}`;
+  await saveMediaAsset(publicUrl, 'image/webp', webpBuf);
+  return { url: publicUrl };
 }
 
 export interface TopicSuggestionModerationResult {
@@ -939,7 +1024,7 @@ export async function moderateAndPolishTopicSuggestionWithGemini(params: {
 }): Promise<TopicSuggestionModerationResult> {
   const cleanTitle = stripEmojisFromText(params.question).slice(0, 80);
   const cleanOptions = params.options
-    .map((o) => stripEmojisFromText(o).slice(0, 24))
+    .map((o) => stripEmojisFromText(o).slice(0, MAX_OPTION_LABEL_CHARS))
     .filter(Boolean)
     .slice(0, 4);
   const cleanReason = stripEmojisFromText(params.reason || '').slice(0, 200);

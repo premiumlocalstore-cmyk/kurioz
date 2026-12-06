@@ -1,5 +1,15 @@
 {
   "comments": [],
-  "profiles": {},
+  "userProfiles": {
+    "demo-reader-kurioz": {
+      "userId": "demo-reader-kurioz",
+      "nickname": "Akun",
+      "rulesAcceptedAt": "2026-12-05T14:20:50.534Z",
+      "bannedFromComments": false,
+      "bannedAt": null,
+      "bannedReason": null,
+      "updatedAt": "2026-12-05T14:20:50.534Z"
+    }
+  },
   "events": []
 }

@@ -81,6 +81,7 @@ import {
   recordPollOfDayParticipation,
   recordReaderIpHash,
   recordReaderSearchQuery,
+  recordVoteDailyProgress,
   redeemShopItemServer,
   removeReaderLearnedInterest,
   sanitizeShareCode,
@@ -91,7 +92,11 @@ import {
   updateReaderInterestSignal,
   updateReaderSelectedTopics,
 } from './readerStore.ts';
-import { getClientIpFromRequest, resolveReaderAuth } from './readerAuth.ts';
+import {
+  extractOptionalFirebaseIdentity,
+  getClientIpFromRequest,
+  resolveReaderAuth,
+} from './readerAuth.ts';
 import {
   createTopicSuggestion,
   getPublishedSuggestionNotificationsForUser,
@@ -114,7 +119,6 @@ import {
 } from '../lib/pollDebateTypes.ts';
 import { extractFirstNameOnly } from '../lib/debateCommentTypes.ts';
 import { getLevelInfo, isAtLeastLevel } from '../lib/pointsSystem.ts';
-import { adminAuth } from '../lib/firebase-admin.ts';
 import {
   checkBriefRateLimit,
   checkWaitlistRateLimit,
@@ -126,36 +130,6 @@ import {
   normalizeBriefStatus,
   updateBrandBrief,
 } from './brandBriefStore.ts';
-
-interface VerifiedFirebaseIdentity {
-  uid: string;
-  name: string | null;
-  email: string | null;
-}
-
-async function extractOptionalFirebaseIdentity(
-  req: Request
-): Promise<VerifiedFirebaseIdentity | null> {
-  const authHeader = req.headers.authorization;
-  if (!authHeader || !authHeader.startsWith('Bearer ')) return null;
-  const token = authHeader.slice(7).trim();
-  if (!token) return null;
-  try {
-    const decoded = await adminAuth.verifyIdToken(token);
-    return {
-      uid: decoded.uid,
-      name: typeof decoded.name === 'string' ? decoded.name : null,
-      email: typeof decoded.email === 'string' ? decoded.email : null,
-    };
-  } catch {
-    return null;
-  }
-}
-
-async function extractOptionalFirebaseUid(req: Request): Promise<string | null> {
-  const id = await extractOptionalFirebaseIdentity(req);
-  return id?.uid ?? null;
-}
 
 async function isVerifiedEditorialAdminEmail(email?: string | null): Promise<boolean> {
   if (!email) return false;
@@ -967,7 +941,7 @@ export function registerDebateAdminRoutes(router: Router): void {
             : undefined;
         const editedOptions = Array.isArray(req.body?.editedOptions)
           ? (req.body.editedOptions as unknown[])
-              .map((o) => String(o || '').trim().slice(0, 24))
+              .map((o) => String(o || '').trim().slice(0, 40))
               .filter(Boolean)
               .slice(0, 4)
           : undefined;
@@ -1688,12 +1662,20 @@ export function registerDebatePublicRoutes(router: Router): void {
         ip: getClientIpFromRequest(req),
       });
 
-      // Voting itself gives 0 points. If user voted on Poll Hari Ini, track 7-day consecutive weekly bonus!
+      // Voting itself gives 0 points (R5). Update daily target & streak on every successful vote,
+      // and track 7-day consecutive weekly bonus on Poll Hari Ini!
       let weeklyBonusAwarded = 0;
       let pollOfDayConsecutiveDays = 0;
       let leveledUpTo: string | null = null;
       let updatedProfile = null;
       if (result.ok && !Boolean(req.body?.isUndoChange)) {
+        const dailyProgress = recordVoteDailyProgress({
+          anonymousId: auth.effectiveAnonymousId,
+          userId: auth.userId,
+          cardId,
+        });
+        updatedProfile = toPublicReaderProfile(dailyProgress.profile);
+
         const votedCard = await getDebateCardById(cardId);
         if (votedCard?.isPollOfTheDay) {
           const streakRes = recordPollOfDayParticipation({
@@ -1709,8 +1691,9 @@ export function registerDebatePublicRoutes(router: Router): void {
 
       res.status(result.statusCode).json({
         ...result,
+        ...(updatedProfile ? { profile: updatedProfile } : {}),
         ...(weeklyBonusAwarded > 0
-          ? { weeklyBonusAwarded, pollOfDayConsecutiveDays, leveledUpTo, profile: updatedProfile }
+          ? { weeklyBonusAwarded, pollOfDayConsecutiveDays, leveledUpTo }
           : pollOfDayConsecutiveDays > 0
             ? { pollOfDayConsecutiveDays }
             : {}),
@@ -2073,7 +2056,7 @@ export function registerDebatePublicRoutes(router: Router): void {
       const auth = await resolveReaderAuth(req);
       if (!auth.fbUser) {
         return res.status(401).json({
-          error: 'Masuk dengan Google terlebih dahulu untuk ikut ngobrol.',
+          error: 'Masuk terlebih dahulu untuk ikut ngobrol.',
           requiresAuth: true,
         });
       }
@@ -2133,7 +2116,7 @@ export function registerDebatePublicRoutes(router: Router): void {
         const auth = await resolveReaderAuth(req);
         if (!auth.fbUser) {
           return res.status(401).json({
-            error: 'Masuk dengan Google dulu untuk menyukai komentar.',
+            error: 'Masuk dulu untuk menyukai komentar.',
             requiresAuth: true,
           });
         }
@@ -2162,7 +2145,7 @@ export function registerDebatePublicRoutes(router: Router): void {
         const auth = await resolveReaderAuth(req);
         if (!auth.fbUser) {
           return res.status(401).json({
-            error: 'Masuk dengan Google dulu untuk melaporkan komentar.',
+            error: 'Masuk dulu untuk melaporkan komentar.',
             requiresAuth: true,
           });
         }
@@ -2193,7 +2176,7 @@ export function registerDebatePublicRoutes(router: Router): void {
         const fbUser = await extractOptionalFirebaseIdentity(req);
         if (!fbUser) {
           return res.status(401).json({
-            error: 'Masuk dengan Google terlebih dahulu.',
+            error: 'Masuk terlebih dahulu.',
             requiresAuth: true,
           });
         }
@@ -2254,12 +2237,12 @@ export function registerDebatePublicRoutes(router: Router): void {
     }
   });
 
-  // Get & update user's comment nickname / rules acceptance (Google Login REQUIRED)
+  // Get & update user's comment nickname / rules acceptance (Google or Demo Login REQUIRED)
   router.get('/reader/comment-profile', async (req: Request, res: Response) => {
     try {
       const fbUser = await extractOptionalFirebaseIdentity(req);
       if (!fbUser) {
-        return res.status(401).json({ error: 'Masuk dengan Google terlebih dahulu.' });
+        return res.status(401).json({ error: 'Masuk terlebih dahulu.' });
       }
       const profile = await getCommentUserProfile(fbUser.uid, fbUser.name);
       res.json({ ok: true, profile });
@@ -2274,7 +2257,7 @@ export function registerDebatePublicRoutes(router: Router): void {
     try {
       const fbUser = await extractOptionalFirebaseIdentity(req);
       if (!fbUser) {
-        return res.status(401).json({ error: 'Masuk dengan Google terlebih dahulu.' });
+        return res.status(401).json({ error: 'Masuk terlebih dahulu.' });
       }
       const nickname = typeof req.body?.nickname === 'string' ? req.body.nickname : undefined;
       const rulesAccepted =

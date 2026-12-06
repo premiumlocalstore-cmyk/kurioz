@@ -1,15 +1,90 @@
 import crypto from 'crypto';
-import { getPersistedDemoAccount, savePersistedDemoAccount } from './readerStore.ts';
+import type { Response } from 'express';
+import { getAdminKvSetting, saveAdminKvSetting } from './db.ts';
+import {
+  getPersistedDemoAccount,
+  savePersistedDemoAccount,
+  savePersistedDemoAccountAsync,
+} from './readerStore.ts';
 
 export const DEMO_USER_UID = 'demo-reader-kurioz';
 export const DEMO_TOKEN_PREFIX = 'kzd.';
-const DEMO_TOKEN_TTL_SECONDS = 8 * 60 * 60; // 8 hours
+export const DEMO_COOKIE_NAME = 'kurioz_demo_session';
+const DEMO_TOKEN_TTL_SECONDS = 7 * 24 * 60 * 60; // 7 days (persists across refreshes until explicit logout)
+const DEFAULT_DEMO_USERNAME = 'demo';
 const DEFAULT_DEMO_EMAIL = 'demo@kurioz.id';
-const DEFAULT_DEMO_NAME = 'Budi Demo';
+const DEFAULT_DEMO_NAME = 'Akun Demo';
+const DEMO_SIGNING_KEY_KV_KEY = 'kurioz_demo_session_signing_key_v1';
 
-// Ephemeral per-process fallback if DEMO_SESSION_SECRET is unset (never hardcoded or stored in files)
-const DEMO_SESSION_SIGNING_KEY =
+// Ephemeral per-process fallback until env or Cloud SQL key is loaded (never hardcoded or stored in local files)
+let demoSessionSigningKey =
   process.env.DEMO_SESSION_SECRET?.trim() || crypto.randomBytes(32).toString('hex');
+let demoSigningKeyHydrated = Boolean(process.env.DEMO_SESSION_SECRET?.trim());
+
+export async function ensureDemoSigningKeyHydrated(): Promise<void> {
+  if (demoSigningKeyHydrated) return;
+  try {
+    const stored = await getAdminKvSetting<{ key?: string } | null>(DEMO_SIGNING_KEY_KV_KEY, null);
+    if (stored?.key && typeof stored.key === 'string' && stored.key.length >= 32) {
+      demoSessionSigningKey = stored.key;
+      demoSigningKeyHydrated = true;
+      return;
+    }
+    const generated = crypto.randomBytes(32).toString('hex');
+    await saveAdminKvSetting(DEMO_SIGNING_KEY_KV_KEY, {
+      key: generated,
+      createdAt: new Date().toISOString(),
+    });
+    demoSessionSigningKey = generated;
+    demoSigningKeyHydrated = true;
+  } catch {
+    // Keep ephemeral in-memory signing key if DB unavailable
+  }
+}
+
+export function setDemoSessionCookie(res: Response, token: string): void {
+  const cookieParts = [
+    `${DEMO_COOKIE_NAME}=${encodeURIComponent(token)}`,
+    'Path=/',
+    'HttpOnly',
+    'Secure',
+    'SameSite=None',
+    'Partitioned',
+    `Max-Age=${DEMO_TOKEN_TTL_SECONDS}`,
+  ];
+  res.append('Set-Cookie', cookieParts.join('; '));
+}
+
+export function clearDemoSessionCookie(res: Response): void {
+  const cookieParts = [
+    `${DEMO_COOKIE_NAME}=`,
+    'Path=/',
+    'HttpOnly',
+    'Secure',
+    'SameSite=None',
+    'Partitioned',
+    'Max-Age=0',
+  ];
+  res.append('Set-Cookie', cookieParts.join('; '));
+}
+
+export function extractDemoCookieToken(cookieHeader: string | undefined): string {
+  if (!cookieHeader) return '';
+  for (const part of cookieHeader.split(';')) {
+    const eq = part.indexOf('=');
+    if (eq <= 0) continue;
+    const key = part.slice(0, eq).trim();
+    if (key !== DEMO_COOKIE_NAME) continue;
+    const rawVal = part.slice(eq + 1).trim();
+    if (!rawVal) return '';
+    try {
+      return decodeURIComponent(rawVal).trim();
+    } catch {
+      return rawVal;
+    }
+  }
+  return '';
+}
 
 interface DemoTokenPayload {
   typ: 'kurioz_demo_reader';
@@ -32,6 +107,7 @@ export interface DemoUserStatus {
   enabled: boolean;
   configured: boolean;
   canClaim: boolean;
+  username: string;
   email: string;
   displayName: string;
 }
@@ -78,7 +154,7 @@ export function clearDemoAuthFailures(ip: string): void {
   failedAttemptsByIp.delete(ip);
 }
 
-function hashDemoPassword(plain: string): string {
+export function hashDemoPassword(plain: string): string {
   const salt = crypto.randomBytes(16).toString('hex');
   const derived = crypto.scryptSync(plain, salt, 64).toString('hex');
   return `scrypt$${salt}$${derived}`;
@@ -119,17 +195,35 @@ function isBasicValidEmail(email: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
+function sanitizeUsername(raw: unknown): string {
+  if (typeof raw !== 'string') return '';
+  return raw.trim().toLowerCase().slice(0, 64);
+}
+
 export function getDemoUserStatus(): DemoUserStatus {
   const envPassword = process.env.DEMO_USER_PASSWORD?.trim() || '';
+  const envUsername = sanitizeUsername(process.env.DEMO_USER_USERNAME) || DEFAULT_DEMO_USERNAME;
   const envEmail = sanitizeEmail(process.env.DEMO_USER_EMAIL) || DEFAULT_DEMO_EMAIL;
   const envName = sanitizeDisplayName(process.env.DEMO_USER_NAME) || DEFAULT_DEMO_NAME;
   const persisted = getPersistedDemoAccount();
+
+  if (persisted?.passwordHash && persisted.source === 'admin') {
+    return {
+      enabled: true,
+      configured: true,
+      canClaim: false,
+      username: sanitizeUsername(persisted.username) || envUsername,
+      email: persisted.email || envEmail,
+      displayName: persisted.displayName || envName,
+    };
+  }
 
   if (envPassword.length > 0) {
     return {
       enabled: true,
       configured: true,
       canClaim: false,
+      username: envUsername,
       email: envEmail,
       displayName: envName,
     };
@@ -140,6 +234,7 @@ export function getDemoUserStatus(): DemoUserStatus {
       enabled: true,
       configured: true,
       canClaim: false,
+      username: sanitizeUsername(persisted.username) || envUsername,
       email: persisted.email || envEmail,
       displayName: persisted.displayName || envName,
     };
@@ -149,6 +244,7 @@ export function getDemoUserStatus(): DemoUserStatus {
     enabled: true,
     configured: false,
     canClaim: true,
+    username: envUsername,
     email: envEmail,
     displayName: envName,
   };
@@ -156,17 +252,18 @@ export function getDemoUserStatus(): DemoUserStatus {
 
 export function claimDemoUserAccount(input: {
   password: string;
+  username?: string;
   email?: string;
   displayName?: string;
 }):
-  | { ok: true; user: { uid: string; email: string; displayName: string } }
+  | { ok: true; user: { uid: string; username: string; email: string; displayName: string } }
   | { ok: false; statusCode: number; error: string } {
   const status = getDemoUserStatus();
   if (!status.canClaim) {
     return {
       ok: false,
       statusCode: 409,
-      error: 'Akun demo sudah aktif. Silakan masuk menggunakan email dan kata sandi akun demo.',
+      error: 'Akun demo sudah aktif. Silakan masuk menggunakan username dan kata sandi akun demo.',
     };
   }
 
@@ -188,10 +285,12 @@ export function claimDemoUserAccount(input: {
     };
   }
 
+  const usernameCandidate = sanitizeUsername(input.username) || status.username;
   const displayName = sanitizeDisplayName(input.displayName) || status.displayName;
   const passwordHash = hashDemoPassword(password);
 
   savePersistedDemoAccount({
+    username: usernameCandidate,
     email: emailCandidate,
     displayName,
     passwordHash,
@@ -202,6 +301,58 @@ export function claimDemoUserAccount(input: {
     ok: true,
     user: {
       uid: DEMO_USER_UID,
+      username: usernameCandidate,
+      email: emailCandidate,
+      displayName,
+    },
+  };
+}
+
+export async function setDemoUserCredentialsByAdmin(input: {
+  password: string;
+  username?: string;
+  email?: string;
+  displayName?: string;
+}): Promise<
+  | { ok: true; user: { uid: string; username: string; email: string; displayName: string } }
+  | { ok: false; statusCode: number; error: string }
+> {
+  const password = typeof input.password === 'string' ? input.password : '';
+  if (password.length < 6 || password.length > 128) {
+    return {
+      ok: false,
+      statusCode: 400,
+      error: 'Kata sandi akun demo minimal 6 karakter (maksimal 128 karakter).',
+    };
+  }
+
+  const current = getDemoUserStatus();
+  const usernameCandidate = sanitizeUsername(input.username) || current.username || DEFAULT_DEMO_USERNAME;
+  const emailCandidate = sanitizeEmail(input.email) || current.email || DEFAULT_DEMO_EMAIL;
+  if (!isBasicValidEmail(emailCandidate)) {
+    return {
+      ok: false,
+      statusCode: 400,
+      error: 'Format email akun demo tidak valid.',
+    };
+  }
+  const displayName = sanitizeDisplayName(input.displayName) || current.displayName || DEFAULT_DEMO_NAME;
+  const passwordHash = hashDemoPassword(password);
+
+  await savePersistedDemoAccountAsync({
+    username: usernameCandidate,
+    email: emailCandidate,
+    displayName,
+    passwordHash,
+    claimedAt: new Date().toISOString(),
+    source: 'admin',
+  });
+
+  return {
+    ok: true,
+    user: {
+      uid: DEMO_USER_UID,
+      username: usernameCandidate,
       email: emailCandidate,
       displayName,
     },
@@ -209,63 +360,81 @@ export function claimDemoUserAccount(input: {
 }
 
 export function verifyDemoUserCredentials(input: {
-  email: string;
+  username?: string;
+  email?: string;
   password: string;
 }):
-  | { ok: true; user: { uid: string; email: string; displayName: string } }
+  | { ok: true; user: { uid: string; username: string; email: string; displayName: string } }
   | { ok: false; statusCode: number; error: string } {
   const envPassword = process.env.DEMO_USER_PASSWORD?.trim() || '';
+  const envUsername = sanitizeUsername(process.env.DEMO_USER_USERNAME) || DEFAULT_DEMO_USERNAME;
   const envEmail = sanitizeEmail(process.env.DEMO_USER_EMAIL) || DEFAULT_DEMO_EMAIL;
   const envName = sanitizeDisplayName(process.env.DEMO_USER_NAME) || DEFAULT_DEMO_NAME;
   const persisted = getPersistedDemoAccount();
 
-  const submittedEmail = sanitizeEmail(input.email);
+  const submittedIdentifier = sanitizeEmail(input.username || input.email);
   const submittedPassword = typeof input.password === 'string' ? input.password : '';
 
-  if (!submittedEmail || !submittedPassword) {
-    return { ok: false, statusCode: 400, error: 'Email dan kata sandi wajib diisi.' };
+  if (!submittedIdentifier || !submittedPassword) {
+    return { ok: false, statusCode: 400, error: 'Username atau email dan kata sandi wajib diisi.' };
   }
 
-  // Env DEMO_USER_PASSWORD always takes precedence over any claimed fallback hash
-  if (envPassword.length > 0) {
-    const emailMatches = timingSafeStringEqual(submittedEmail, envEmail);
-    const passwordMatches = timingSafeStringEqual(submittedPassword, envPassword);
-    if (!emailMatches || !passwordMatches) {
-      return { ok: false, statusCode: 401, error: 'Email atau kata sandi akun demo salah.' };
+  const verifyAgainstPersisted = ():
+    | { ok: true; user: { uid: string; username: string; email: string; displayName: string } }
+    | { ok: false; statusCode: number; error: string } => {
+    if (!persisted?.passwordHash) {
+      return {
+        ok: false,
+        statusCode: 403,
+        error: 'Akun demo belum diaktifkan. Silakan atur kata sandi akun demo terlebih dahulu.',
+      };
+    }
+    const expectedEmail = sanitizeEmail(persisted.email) || envEmail;
+    const expectedUsername = sanitizeUsername(persisted.username) || envUsername;
+    const emailMatches = timingSafeStringEqual(submittedIdentifier, expectedEmail);
+    const usernameMatches = timingSafeStringEqual(submittedIdentifier, expectedUsername);
+    const identifierMatches = emailMatches || usernameMatches;
+    const passwordMatches = verifyScryptPassword(submittedPassword, persisted.passwordHash);
+    if (!identifierMatches || !passwordMatches) {
+      return { ok: false, statusCode: 401, error: 'Username atau kata sandi akun demo salah.' };
     }
     return {
       ok: true,
       user: {
         uid: DEMO_USER_UID,
+        username: expectedUsername,
+        email: expectedEmail,
+        displayName: persisted.displayName || envName,
+      },
+    };
+  };
+
+  // Admin-rotated Cloud SQL demo credentials take precedence over stale env vars
+  if (persisted?.passwordHash && persisted.source === 'admin') {
+    return verifyAgainstPersisted();
+  }
+
+  // Otherwise env DEMO_USER_PASSWORD takes precedence over initial claimed fallback hash
+  if (envPassword.length > 0) {
+    const emailMatches = timingSafeStringEqual(submittedIdentifier, envEmail);
+    const usernameMatches = timingSafeStringEqual(submittedIdentifier, envUsername);
+    const identifierMatches = emailMatches || usernameMatches;
+    const passwordMatches = timingSafeStringEqual(submittedPassword, envPassword);
+    if (!identifierMatches || !passwordMatches) {
+      return { ok: false, statusCode: 401, error: 'Username atau kata sandi akun demo salah.' };
+    }
+    return {
+      ok: true,
+      user: {
+        uid: DEMO_USER_UID,
+        username: envUsername,
         email: envEmail,
         displayName: envName,
       },
     };
   }
 
-  if (!persisted?.passwordHash) {
-    return {
-      ok: false,
-      statusCode: 403,
-      error: 'Akun demo belum diaktifkan. Silakan atur kata sandi akun demo terlebih dahulu.',
-    };
-  }
-
-  const expectedEmail = sanitizeEmail(persisted.email) || envEmail;
-  const emailMatches = timingSafeStringEqual(submittedEmail, expectedEmail);
-  const passwordMatches = verifyScryptPassword(submittedPassword, persisted.passwordHash);
-  if (!emailMatches || !passwordMatches) {
-    return { ok: false, statusCode: 401, error: 'Email atau kata sandi akun demo salah.' };
-  }
-
-  return {
-    ok: true,
-    user: {
-      uid: DEMO_USER_UID,
-      email: expectedEmail,
-      displayName: persisted.displayName || envName,
-    },
-  };
+  return verifyAgainstPersisted();
 }
 
 export function issueDemoReaderToken(user: {
@@ -285,7 +454,7 @@ export function issueDemoReaderToken(user: {
   };
   const encodedPayload = Buffer.from(JSON.stringify(payload), 'utf8').toString('base64url');
   const sig = crypto
-    .createHmac('sha256', DEMO_SESSION_SIGNING_KEY)
+    .createHmac('sha256', demoSessionSigningKey)
     .update(encodedPayload)
     .digest('base64url');
   return `${DEMO_TOKEN_PREFIX}${encodedPayload}.${sig}`;
@@ -302,7 +471,7 @@ export function verifyDemoReaderToken(token: string): VerifiedDemoIdentity | nul
   if (!encodedPayload || !providedSig) return null;
 
   const expectedSig = crypto
-    .createHmac('sha256', DEMO_SESSION_SIGNING_KEY)
+    .createHmac('sha256', demoSessionSigningKey)
     .update(encodedPayload)
     .digest('base64url');
 

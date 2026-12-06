@@ -610,3 +610,105 @@ export async function saveAdminKvSetting<T>(key: string, value: T): Promise<void
   );
 }
 
+// ================= PERSISTENT MEDIA ASSETS (SURVIVES REDEPLOYS) =================
+
+interface StoredMediaAssetPayload {
+  mimeType: string;
+  base64: string;
+  updatedAt: string;
+}
+
+const MEDIA_ASSET_KEY_PREFIX = 'media_asset:';
+const memoryMediaAssets = new Map<string, { mimeType: string; buffer: Buffer }>();
+
+function normalizeMediaAssetPath(urlPath: string): string {
+  const clean = String(urlPath || '').trim().replace(/\\/g, '/');
+  if (!clean.startsWith('/uploads/') || clean.includes('..') || clean.includes('\0')) {
+    return '';
+  }
+  return clean.slice(0, 220);
+}
+
+export async function saveMediaAsset(
+  urlPath: string,
+  mimeType: string,
+  buffer: Buffer
+): Promise<boolean> {
+  const normalizedPath = normalizeMediaAssetPath(urlPath);
+  if (!normalizedPath || !buffer || buffer.length === 0) return false;
+  const cleanMime = String(mimeType || 'application/octet-stream').trim().slice(0, 80);
+  memoryMediaAssets.set(normalizedPath, { mimeType: cleanMime, buffer });
+  try {
+    await ensureDbInitialized();
+    const payload: StoredMediaAssetPayload = {
+      mimeType: cleanMime,
+      base64: buffer.toString('base64'),
+      updatedAt: new Date().toISOString(),
+    };
+    if (!usePostgres) {
+      memoryKvStore.set(`${MEDIA_ASSET_KEY_PREFIX}${normalizedPath}`, payload);
+      return true;
+    }
+    const pool = createPool();
+    await pool.query(
+      `INSERT INTO paham_admin_settings (key, data, updated_at)
+       VALUES ($1, $2::jsonb, NOW())
+       ON CONFLICT (key) DO UPDATE SET data = EXCLUDED.data, updated_at = NOW()`,
+      [`${MEDIA_ASSET_KEY_PREFIX}${normalizedPath}`, JSON.stringify(payload)]
+    );
+    return true;
+  } catch (err) {
+    console.warn(
+      '[AdminDB] Failed to persist media asset to PostgreSQL:',
+      normalizedPath,
+      err instanceof Error ? err.message : err
+    );
+    return false;
+  }
+}
+
+export async function getMediaAsset(
+  urlPath: string
+): Promise<{ mimeType: string; buffer: Buffer } | null> {
+  const normalizedPath = normalizeMediaAssetPath(urlPath);
+  if (!normalizedPath) return null;
+  const cached = memoryMediaAssets.get(normalizedPath);
+  if (cached) return cached;
+  try {
+    await ensureDbInitialized();
+    let payload: StoredMediaAssetPayload | null = null;
+    if (!usePostgres) {
+      payload =
+        (memoryKvStore.get(`${MEDIA_ASSET_KEY_PREFIX}${normalizedPath}`) as
+          | StoredMediaAssetPayload
+          | undefined) ?? null;
+    } else {
+      const pool = createPool();
+      const { rows } = await pool.query(
+        'SELECT data FROM paham_admin_settings WHERE key = $1 LIMIT 1',
+        [`${MEDIA_ASSET_KEY_PREFIX}${normalizedPath}`]
+      );
+      if (rows.length > 0 && rows[0].data) {
+        payload = rows[0].data as StoredMediaAssetPayload;
+      }
+    }
+    if (!payload || typeof payload.base64 !== 'string' || !payload.base64) return null;
+    const buffer = Buffer.from(payload.base64, 'base64');
+    if (buffer.length === 0) return null;
+    const result = {
+      mimeType: payload.mimeType || 'image/webp',
+      buffer,
+    };
+    memoryMediaAssets.set(normalizedPath, result);
+    return result;
+  } catch (err) {
+    console.warn(
+      '[AdminDB] Failed to load media asset from PostgreSQL:',
+      normalizedPath,
+      err instanceof Error ? err.message : err
+    );
+    return null;
+  }
+}
+
+

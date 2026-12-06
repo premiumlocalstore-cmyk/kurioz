@@ -134,7 +134,7 @@ const RAW_BATCH2_SPECS: RawBatch2Spec[] = [
   // 03 (K23) — Uang & Etika Sosial (Ringan)
   {
     code: 'K23',
-    category: 'Uang',
+    category: 'Keuangan',
     jenisKartu: 'RINGAN',
     kategoriIndustri: 'Lainnya',
     tujuanInsight: '',
@@ -183,7 +183,7 @@ const RAW_BATCH2_SPECS: RawBatch2Spec[] = [
   // 04 (K24) — Uang & Etika Sosial (Ringan)
   {
     code: 'K24',
-    category: 'Uang',
+    category: 'Keuangan',
     jenisKartu: 'RINGAN',
     kategoriIndustri: 'Fintech',
     tujuanInsight: '',
@@ -550,7 +550,7 @@ const RAW_BATCH2_SPECS: RawBatch2Spec[] = [
           teks: 'Survei Jakpat mencatat gratis ongkir dan diskon langsung tetap menjadi dua promo paling menentukan saat konsumen Indonesia belanja online.',
           sumber: 'Jakpat via Katadata',
           tahun: '2025',
-          url: 'https://katadata.co.id',
+          url: '',
         },
       ],
       argumenPerOpsi: [
@@ -619,7 +619,7 @@ const RAW_BATCH2_SPECS: RawBatch2Spec[] = [
           teks: 'Laporan perilaku e-commerce Indonesia menunjukkan kuota dan syarat minimal belanja sering mengubah jenis voucher yang dipakai saat checkout.',
           sumber: 'Katadata & Jakpat',
           tahun: '2025',
-          url: 'https://katadata.co.id',
+          url: '',
         },
       ],
       argumenPerOpsi: [
@@ -696,7 +696,7 @@ const RAW_BATCH2_SPECS: RawBatch2Spec[] = [
           teks: 'Survei Populix mencatat 42% anak muda Indonesia sudah memisahkan pos tabungan, namun 31% masih sering tergoda belanja impulsif.',
           sumber: 'Populix via Katadata',
           tahun: '2025',
-          url: 'https://katadata.co.id',
+          url: '',
         },
       ],
       argumenPerOpsi: [
@@ -773,7 +773,7 @@ const RAW_BATCH2_SPECS: RawBatch2Spec[] = [
           teks: 'Survei Nasional OJK dan BPS mencatat tingkat inklusi keuangan Indonesia sudah tinggi, namun kedisiplinan menabung rutin masih beragam.',
           sumber: 'OJK & BPS',
           tahun: '2025',
-          url: 'https://ojk.go.id',
+          url: '',
         },
       ],
       argumenPerOpsi: [
@@ -925,7 +925,7 @@ const RAW_BATCH2_SPECS: RawBatch2Spec[] = [
     code: 'K37',
     pairedCardCode: 'K38',
     pairRole: 'attitude',
-    category: 'Brand',
+    category: 'Gaya Hidup',
     jenisKartu: 'INSIGHT',
     kategoriIndustri: 'Ritel',
     tujuanInsight:
@@ -947,7 +947,7 @@ const RAW_BATCH2_SPECS: RawBatch2Spec[] = [
           teks: 'Riset konsumen ritel mencatat kualitas bahan dan kenyamanan masih menjadi pertimbangan utama pembeli pakaian di Indonesia selain harga.',
           sumber: 'Katadata Insight Center',
           tahun: '2025',
-          url: 'https://katadata.co.id',
+          url: '',
         },
       ],
       argumenPerOpsi: [
@@ -993,7 +993,7 @@ const RAW_BATCH2_SPECS: RawBatch2Spec[] = [
     code: 'K38',
     pairedCardCode: 'K37',
     pairRole: 'behavior',
-    category: 'Brand',
+    category: 'Gaya Hidup',
     jenisKartu: 'INSIGHT',
     kategoriIndustri: 'Ritel',
     tujuanInsight:
@@ -1016,7 +1016,7 @@ const RAW_BATCH2_SPECS: RawBatch2Spec[] = [
           teks: 'Laporan belanja fashion lokal menunjukkan promo ritel dan media sosial sering memengaruhi keputusan akhir pembeli di luar rencana awal.',
           sumber: 'GoodStats',
           tahun: '2025',
-          url: 'https://goodstats.id',
+          url: '',
         },
       ],
       argumenPerOpsi: [

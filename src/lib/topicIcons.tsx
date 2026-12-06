@@ -316,9 +316,17 @@ const DEBATE_CATEGORY_VISUAL_MAP: Record<string, DebateCategoryVisualMeta> = {
     ringColor: 'ring-[#3E5FD9]',
     gradientClass: 'from-[#1D316B] via-[#221F4B] to-[#231535]',
   },
+  'Gaya Hidup': {
+    Icon: Sparkles,
+    shortLabel: 'Gaya Hidup',
+    accentBg: 'bg-[#F3ECFF] dark:bg-[#2F214A]',
+    accentText: 'text-[#3F1F75] dark:text-[#DEC9FF]',
+    ringColor: 'ring-[#8B5CF6]',
+    gradientClass: 'from-[#442173] via-[#2D1A4D] to-[#1D1230]',
+  },
   Brand: {
     Icon: Sparkles,
-    shortLabel: 'Brand',
+    shortLabel: 'Gaya Hidup',
     accentBg: 'bg-[#F3ECFF] dark:bg-[#2F214A]',
     accentText: 'text-[#3F1F75] dark:text-[#DEC9FF]',
     ringColor: 'ring-[#8B5CF6]',
@@ -342,8 +350,8 @@ export function getDebateCategoryVisual(category: string): DebateCategoryVisualM
   if (lower.includes('makan') || lower.includes('kuliner')) {
     return DEBATE_CATEGORY_VISUAL_MAP.Makanan;
   }
-  if (lower.includes('uang') || lower.includes('etika')) {
-    return DEBATE_CATEGORY_VISUAL_MAP.Uang;
+  if (lower.includes('keuangan') || lower.includes('proteksi') || lower.includes('uang') || lower.includes('etika')) {
+    return DEBATE_CATEGORY_VISUAL_MAP.Keuangan;
   }
   if (lower.includes('kota') || lower.includes('kerja')) {
     return DEBATE_CATEGORY_VISUAL_MAP.Kerja;
@@ -357,14 +365,11 @@ export function getDebateCategoryVisual(category: string): DebateCategoryVisualM
   if (lower.includes('harga') || lower.includes('belanja')) {
     return DEBATE_CATEGORY_VISUAL_MAP.Belanja;
   }
-  if (lower.includes('keuangan') || lower.includes('proteksi')) {
-    return DEBATE_CATEGORY_VISUAL_MAP.Keuangan;
-  }
-  if (lower.includes('mobil') || lower.includes('gaya')) {
+  if (lower.includes('mobil')) {
     return DEBATE_CATEGORY_VISUAL_MAP.Mobilitas;
   }
-  if (lower.includes('nilai') || lower.includes('brand')) {
-    return DEBATE_CATEGORY_VISUAL_MAP.Brand;
+  if (lower.includes('gaya hidup') || lower.includes('nilai') || lower.includes('brand')) {
+    return DEBATE_CATEGORY_VISUAL_MAP['Gaya Hidup'];
   }
   if (lower.includes('tekno') || lower.includes('layanan')) {
     return DEBATE_CATEGORY_VISUAL_MAP.Teknologi;

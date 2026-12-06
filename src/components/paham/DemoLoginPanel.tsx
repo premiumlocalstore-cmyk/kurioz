@@ -25,6 +25,7 @@ interface DemoStatusResponse {
   enabled?: boolean;
   configured?: boolean;
   canClaim?: boolean;
+  username?: string;
   email?: string;
   displayName?: string;
 }
@@ -37,9 +38,10 @@ interface DemoLoginPanelProps {
 
 export function DemoLoginPanel({ onSuccess, onCancel, compact = false }: DemoLoginPanelProps) {
   const [statusLoading, setStatusLoading] = useState(true);
+  const [configured, setConfigured] = useState(false);
   const [canClaim, setCanClaim] = useState(false);
-  const [email, setEmail] = useState('demo@kurioz.id');
-  const [displayName, setDisplayName] = useState('Budi Demo');
+  const [identifier, setIdentifier] = useState('');
+  const [displayName, setDisplayName] = useState('Akun Demo');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -53,8 +55,11 @@ export function DemoLoginPanel({ onSuccess, onCancel, compact = false }: DemoLog
         const res = await fetch('/api/public/auth/demo-status');
         const data = (await res.json().catch(() => ({}))) as DemoStatusResponse;
         if (!cancelled && res.ok) {
+          setConfigured(Boolean(data.configured));
           setCanClaim(Boolean(data.canClaim));
-          if (data.email) setEmail(data.email);
+          if (data.canClaim && data.email) {
+            setIdentifier(data.email);
+          }
           if (data.displayName) setDisplayName(data.displayName);
         }
       } catch {
@@ -73,9 +78,9 @@ export function DemoLoginPanel({ onSuccess, onCancel, compact = false }: DemoLog
     if (submitting) return;
     setError(null);
 
-    const trimmedEmail = email.trim();
-    if (!trimmedEmail || !password) {
-      setError('Email dan kata sandi wajib diisi.');
+    const trimmedIdentifier = identifier.trim();
+    if (!trimmedIdentifier || !password) {
+      setError('Username atau email dan kata sandi wajib diisi.');
       return;
     }
 
@@ -94,11 +99,12 @@ export function DemoLoginPanel({ onSuccess, onCancel, compact = false }: DemoLog
     try {
       const endpoint = canClaim ? '/api/public/auth/demo-setup' : '/api/public/auth/demo-login';
       const body = canClaim
-        ? { email: trimmedEmail, password, displayName: displayName.trim() || undefined }
-        : { email: trimmedEmail, password };
+        ? { email: trimmedIdentifier, password, displayName: displayName.trim() || undefined }
+        : { username: trimmedIdentifier, email: trimmedIdentifier, password };
 
       const res = await fetch(endpoint, {
         method: 'POST',
+        credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
       });
@@ -131,6 +137,27 @@ export function DemoLoginPanel({ onSuccess, onCancel, compact = false }: DemoLog
     );
   }
 
+  if (!configured && !canClaim) {
+    return (
+      <div className="pt-2 border-t border-[#231535]/10 dark:border-white/10 space-y-2">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-[12.5px] font-semibold text-[#595270] dark:text-[#B8B0CE]">
+            Akun demo belum tersedia saat ini.
+          </span>
+          {onCancel && (
+            <button
+              type="button"
+              onClick={onCancel}
+              className="text-[12px] font-semibold text-[#595270] dark:text-[#B8B0CE] hover:underline cursor-pointer"
+            >
+              Tutup
+            </button>
+          )}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <form
       onSubmit={(e) => void handleSubmit(e)}
@@ -140,7 +167,7 @@ export function DemoLoginPanel({ onSuccess, onCancel, compact = false }: DemoLog
       <div className="flex items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-[#181326] dark:text-[#F8F7FB]">
           <KeyRound className="w-3.5 h-3.5 text-[#7646E2]" aria-hidden="true" />
-          <span>{canClaim ? 'Aktifkan akun demo end-user' : 'Masuk akun demo end-user'}</span>
+          <span>{canClaim ? 'Aktifkan akun demo' : 'Masuk akun demo'}</span>
         </span>
         {onCancel && (
           <button
@@ -175,16 +202,17 @@ export function DemoLoginPanel({ onSuccess, onCancel, compact = false }: DemoLog
             htmlFor="kurioz-demo-email"
             className="block text-[11.5px] font-semibold text-[#595270] dark:text-[#B8B0CE] mb-1"
           >
-            Email akun demo
+            {canClaim ? 'Email akun demo' : 'Username atau email'}
           </label>
           <input
             id="kurioz-demo-email"
             data-testid="demo-email-input"
-            type="email"
+            type={canClaim ? 'email' : 'text'}
             autoComplete="username"
             required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            value={identifier}
+            onChange={(e) => setIdentifier(e.target.value)}
+            placeholder={canClaim ? 'demo@kurioz.id' : 'Masukkan username atau email'}
             className="w-full min-h-[42px] px-3 rounded-xl bg-[#F7F6FC] dark:bg-white/[0.06] border border-[#231535]/12 dark:border-white/15 text-[13.5px] text-[#181326] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#7646E2]"
           />
         </div>
@@ -207,7 +235,7 @@ export function DemoLoginPanel({ onSuccess, onCancel, compact = false }: DemoLog
               maxLength={128}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder={canClaim ? 'Minimal 8 karakter' : 'Masukkan kata sandi demo'}
+              placeholder={canClaim ? 'Minimal 8 karakter' : 'Masukkan kata sandi'}
               className="w-full min-h-[42px] pl-3 pr-10 rounded-xl bg-[#F7F6FC] dark:bg-white/[0.06] border border-[#231535]/12 dark:border-white/15 text-[13.5px] text-[#181326] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#7646E2]"
             />
             <button
@@ -253,7 +281,7 @@ export function DemoLoginPanel({ onSuccess, onCancel, compact = false }: DemoLog
         className="w-full min-h-[42px] px-4 rounded-xl bg-[#181326] dark:bg-[#FFC83B] text-white dark:text-[#181326] text-[13.5px] font-bold cursor-pointer disabled:opacity-60 inline-flex items-center justify-center gap-2"
       >
         {submitting && <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />}
-        <span>{canClaim ? 'Aktifkan & Masuk Akun Demo' : 'Masuk Akun Demo'}</span>
+        <span>{canClaim ? 'Aktifkan dan masuk akun demo' : 'Masuk akun demo'}</span>
       </button>
     </form>
   );
